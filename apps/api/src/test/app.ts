@@ -9,6 +9,9 @@ export const testAdminOrigin = 'http://localhost:5173';
 /** The public site's origin in tests. */
 export const testSiteOrigin = 'http://localhost:4321';
 
+/** Where test file URLs point. */
+export const testMediaBaseUrl = 'http://localhost:4000/media';
+
 /** Random throwaway password for a test admin: never a real credential. */
 export const randomTestPassword = () => randomBytes(18).toString('base64url');
 
@@ -25,10 +28,13 @@ export function createTestApp(options: { logger?: Logger } = {}) {
     trustedOrigins: [testAdminOrigin],
   });
   const app = createApp({
+    db,
     auth,
     logger: options.logger ?? createLogger({ level: 'silent' }),
     corsOrigins: [testAdminOrigin, testSiteOrigin],
     trustProxyHops: 0,
+    mediaPublicBaseUrl: testMediaBaseUrl,
+    ipHashKey: randomBytes(16).toString('hex'),
   });
   return { app, auth, db, close };
 }

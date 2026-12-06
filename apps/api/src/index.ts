@@ -21,10 +21,13 @@ const auth = createAuth({
 });
 const logger = createLogger({ level: env.LOG_LEVEL, pretty: env.NODE_ENV === 'development' });
 const app = createApp({
+  db,
   auth,
   logger,
   corsOrigins: env.CORS_ORIGINS,
   trustProxyHops: env.TRUST_PROXY,
+  mediaPublicBaseUrl: env.MEDIA_PUBLIC_BASE_URL ?? `${env.BETTER_AUTH_URL}/media`,
+  ipHashKey: env.IP_HASH_SALT ?? `ip-hash:${env.BETTER_AUTH_SECRET}`,
 });
 
 app.listen(env.PORT, () => {

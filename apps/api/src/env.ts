@@ -25,6 +25,10 @@ const envSchema = z.object({
     .pipe(z.array(z.url())),
   /** Number of proxies in front of the API (0 locally; 1 on Render/Railway). */
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
+  /** Where uploaded files are served from. Defaults to `${BETTER_AUTH_URL}/media`. */
+  MEDIA_PUBLIC_BASE_URL: z.url().optional(),
+  /** Key for hashing contact-form IPs (16+ chars). Defaults to a key derived from BETTER_AUTH_SECRET. */
+  IP_HASH_SALT: z.string().min(16).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'silent']).default('info'),
 });
 
