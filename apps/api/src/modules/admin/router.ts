@@ -23,6 +23,8 @@ import { heroSectionRouter } from '../hero-section/router';
 import { orderedListRouter } from '../ordered-list/router';
 import type { OrderedListResource } from '../ordered-list/service';
 import { getOverview } from '../overview/service';
+import type { DeployHook } from '../publish/deploy-hook';
+import { publishRouter } from '../publish/router';
 import { sectionTextsRouter } from '../section-texts/router';
 import { singleRowRouter } from '../single-row/router';
 import { socialMediaLinksRouter } from '../social-media-links/router';
@@ -32,7 +34,12 @@ import { workExperienceRouter } from '../work-experience/router';
  * Everything under `/api/admin` (docs/PLAN.md §5). `requireAdmin` runs first for every route,
  * so nothing here is reachable without a signed-in admin.
  */
-export function adminRouter(db: Database, auth: Auth, media: MediaOptions): Router {
+export function adminRouter(
+  db: Database,
+  auth: Auth,
+  media: MediaOptions,
+  deployHook?: DeployHook,
+): Router {
   const router = Router();
   router.use(requireAdmin(auth));
 
@@ -87,6 +94,9 @@ export function adminRouter(db: Database, auth: Auth, media: MediaOptions): Rout
 
   // Media library
   router.use('/uploaded-files', uploadedFilesRouter(db, media));
+
+  // Publish changes (rebuilds the public site)
+  router.use('/publish', publishRouter(db, deployHook));
 
   // Messages from the Contact form
   router.use('/contact-form-messages', contactFormMessagesRouter(db));

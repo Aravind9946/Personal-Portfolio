@@ -4,6 +4,7 @@ import { createAuth } from './auth';
 import { createDatabase } from './db/client';
 import { loadEnv } from './env';
 import { createLogger } from './logger';
+import { createDeployHook } from './modules/publish/deploy-hook';
 import { createLocalStorage } from './storage/local';
 import { createR2Storage } from './storage/r2';
 
@@ -44,6 +45,7 @@ const app = createApp({
   corsOrigins: env.CORS_ORIGINS,
   trustProxyHops: env.TRUST_PROXY,
   storage,
+  deployHook: env.DEPLOY_HOOK_URL ? createDeployHook(env.DEPLOY_HOOK_URL) : undefined,
   mediaPublicBaseUrl: env.MEDIA_PUBLIC_BASE_URL ?? new URL(env.BETTER_AUTH_URL).origin,
   ipHashKey: env.IP_HASH_SALT ?? `ip-hash:${env.BETTER_AUTH_SECRET}`,
 });

@@ -39,6 +39,8 @@ const envSchema = z.object({
   R2_ACCESS_KEY_ID: z.string().min(1).optional(),
   R2_SECRET_ACCESS_KEY: z.string().min(1).optional(),
   R2_BUCKET: z.string().min(1).optional(),
+  /** The host's deploy hook that rebuilds the public site (treat it like a password). */
+  DEPLOY_HOOK_URL: z.url().optional(),
   /** Key for hashing contact-form IPs (16+ chars). Defaults to a key derived from BETTER_AUTH_SECRET. */
   IP_HASH_SALT: z.string().min(16).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'silent']).default('info'),

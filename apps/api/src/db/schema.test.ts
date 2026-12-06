@@ -27,6 +27,7 @@ const expectedTables = [
   'login_passwords',
   'login_sessions',
   'my_profile',
+  'publish_history',
   'section_texts',
   'skill_groups',
   'skills',

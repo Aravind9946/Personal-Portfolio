@@ -3,6 +3,7 @@ import {
   chipColourValues,
   creatorLinkTypeValues,
   fileTypeValues,
+  publishRunStatusValues,
   publishStatusValues,
   readStatusValues,
   reasonForContactValues,
@@ -31,3 +32,4 @@ export const storedIn = pgEnum('stored_in', storedInValues);
 export const uploadStatus = pgEnum('upload_status', uploadStatusValues);
 export const reasonForContact = pgEnum('reason_for_contact', reasonForContactValues);
 export const readStatus = pgEnum('read_status', readStatusValues);
+export const publishRunStatus = pgEnum('publish_run_status', publishRunStatusValues);

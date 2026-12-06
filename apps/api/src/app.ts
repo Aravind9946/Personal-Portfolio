@@ -9,6 +9,7 @@ import { errorHandler, notFound } from './middleware/errors';
 import { signInLimiter } from './middleware/rate-limits';
 import { corsAllowlist, globalRateLimit, noIndex, requireJsonBody } from './middleware/security';
 import { adminRouter } from './modules/admin/router';
+import type { DeployHook } from './modules/publish/deploy-hook';
 import { publicRouter } from './modules/public/router';
 import { isLocalDriver, type StorageDriver } from './storage/driver';
 
@@ -24,6 +25,8 @@ export interface AppOptions {
   mediaPublicBaseUrl: string;
   /** Where uploaded files are kept (local folder or Cloudflare R2). */
   storage: StorageDriver;
+  /** Rebuilds the public site (from DEPLOY_HOOK_URL); without it, Publish answers 503. */
+  deployHook?: DeployHook;
   /** Key for hashing contact-form IPs (IP_HASH_SALT, else the auth secret). */
   ipHashKey: string;
 }
@@ -68,7 +71,7 @@ export function createApp(options: AppOptions): Express {
   app.use('/api/public', publicRouter({ db, mediaPublicBaseUrl, ipHashKey }));
 
   // --- Admin (signed-in only) ------------------------------------------------------------------
-  app.use('/api/admin', adminRouter(db, auth, { storage, mediaPublicBaseUrl }));
+  app.use('/api/admin', adminRouter(db, auth, { storage, mediaPublicBaseUrl }, options.deployHook));
 
   app.use(notFound);
   app.use(errorHandler);

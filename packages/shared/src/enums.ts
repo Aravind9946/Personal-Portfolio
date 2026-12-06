@@ -68,3 +68,7 @@ export type ReasonForContact = (typeof reasonForContactValues)[number];
 
 export const readStatusValues = ['new', 'read', 'archived'] as const;
 export type ReadStatus = (typeof readStatusValues)[number];
+
+/** One click on "Publish changes": the site rebuild was started, accepted by the host, or refused. */
+export const publishRunStatusValues = ['started', 'succeeded', 'failed'] as const;
+export type PublishRunStatus = (typeof publishRunStatusValues)[number];

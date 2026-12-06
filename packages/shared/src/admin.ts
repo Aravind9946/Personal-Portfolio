@@ -242,7 +242,7 @@ export const overviewResponseSchema = z.object({
   numberOfSkills: z.number().int(),
   numberOfFiles: z.number().int(),
   newMessages: z.number().int(),
-  /** Set once publishing exists (milestone 9). */
+  /** When the latest successful "Publish changes" finished; null before the first one. */
   lastPublishedAt: z.string().nullable(),
 });
 export type OverviewResponse = z.infer<typeof overviewResponseSchema>;

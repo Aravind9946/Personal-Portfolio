@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createApp } from '../app';
 import { createAuth } from '../auth';
 import { createLogger, type Logger } from '../logger';
+import type { DeployHook } from '../modules/publish/deploy-hook';
 import { createLocalStorage } from '../storage/local';
 import { createTestDatabase } from './database';
 
@@ -23,7 +24,7 @@ export const randomTestPassword = () => randomBytes(18).toString('base64url');
  * A full app wired to the test database, with a random auth secret.
  * Each call gets fresh rate-limit counters and its own temporary uploads folder.
  */
-export function createTestApp(options: { logger?: Logger } = {}) {
+export function createTestApp(options: { logger?: Logger; deployHook?: DeployHook } = {}) {
   const { db, close } = createTestDatabase();
   const auth = createAuth({
     db,
@@ -44,6 +45,7 @@ export function createTestApp(options: { logger?: Logger } = {}) {
     trustProxyHops: 0,
     mediaPublicBaseUrl: testMediaBaseUrl,
     storage,
+    deployHook: options.deployHook,
     ipHashKey: randomBytes(16).toString('hex'),
   });
   return { app, auth, db, close, storage, uploadsFolder };
