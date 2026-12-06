@@ -411,6 +411,13 @@ are listed with proposed contents derived from the public site.
 - **Experience** card: `+ Add entry`; table ROLE · COMPANY · PERIOD · STATUS:
   - Software Developer · RealSoft (formerly Coral Business Solution) · 2.8 yrs · ● Live
   - Independent builder · Node.js & AI projects · Ongoing · ● Live
+- **Built as (decisions, M11):**
+  - Tagline is two fields, `Developer tagline` and `Creator tagline` (each side's hero headline, Q7).
+  - No Save button: text fields save when you leave them (or press Enter), the checkbox on click; a short `Saved` note appears by the card title. The badge label uses the saved badge text.
+  - A skill added here is a Developer skill in scrolling row 1 (group/card set on the Skills page).
+  - `Last published`: `Today` · `Yesterday` · `5 Dec` · `Never`. Experience PERIOD: years from the start date (`2.8 yrs`), `Ongoing` for a current job without dates.
+  - Media card shows the 9 newest files; `+ Add entry` opens the Experience page.
+  - Toasts (not designed): `Publishing started. Your site updates in about a minute.` · `Publishing failed: the site host did not accept the rebuild. Try again.` · errors show the API's message.
 
 ### 4.4 Screens to build (not designed: proposed from public content, same components)
 

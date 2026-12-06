@@ -4,6 +4,7 @@ import {
   type PublicViewContent,
   type View,
   viewValues,
+  yearsBetween,
 } from '@portfolio/shared';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { Database } from '../../db/client';
@@ -16,13 +17,7 @@ export interface ContentOptions {
   today?: Date;
 }
 
-/** "2.8", "3": years between the earliest start date and today/end, rounded down to 0.1. */
-export function yearsBetween(startDates: string[], today: Date): string | null {
-  const earliest = startDates.map((date) => new Date(`${date}T00:00:00Z`).getTime()).sort()[0];
-  if (earliest === undefined) return null;
-  const years = (today.getTime() - earliest) / (365.25 * 24 * 60 * 60 * 1000);
-  return String(Math.max(0, Math.floor(years * 10) / 10));
-}
+export { yearsBetween };
 
 /**
  * Builds the whole `GET /api/public/content` response: live rows only, ordered by display_order,

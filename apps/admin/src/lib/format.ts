@@ -1,0 +1,33 @@
+import { yearsBetween } from '@portfolio/shared';
+import type { WorkExperience } from './types';
+
+const dayStart = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+
+/** "Last published" stat: Today · Yesterday · 5 Dec · Never (DESIGN.md §4.3 shows "Today"). */
+export function formatPublishedAt(iso: string | null, now = new Date()): string {
+  if (!iso) return 'Never';
+  const date = new Date(iso);
+  const days = Math.round((dayStart(now).getTime() - dayStart(date).getTime()) / 86_400_000);
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    ...(date.getFullYear() !== now.getFullYear() && { year: 'numeric' }),
+  });
+}
+
+/** Experience table PERIOD: "2.8 yrs" from the dates, or "Ongoing" for a current job without one. */
+export function formatPeriod(job: WorkExperience, now = new Date()): string {
+  if (!job.startDate) return job.isCurrentJob ? 'Ongoing' : '—';
+  const until = job.isCurrentJob || !job.endDate ? now : new Date(`${job.endDate}T00:00:00Z`);
+  return `${yearsBetween([job.startDate], until)} yrs`;
+}
+
+/** Experience table COMPANY: "RealSoft (formerly Coral Business Solution)" or just the note. */
+export function formatCompany(job: WorkExperience): string {
+  const note = job.companyNote.trim();
+  if (!job.companyName) return note;
+  if (!note) return job.companyName;
+  return `${job.companyName} (${note.charAt(0).toLowerCase()}${note.slice(1)})`;
+}

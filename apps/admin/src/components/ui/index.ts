@@ -7,3 +7,6 @@ export { Field } from './Field';
 export { Input } from './Input';
 export { Logo } from './Logo';
 export { Spinner } from './Spinner';
+export { SegmentedControl } from './SegmentedControl';
+export { Tag } from './Tag';
+export { ToastProvider, useToast } from './Toast';

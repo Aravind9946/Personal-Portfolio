@@ -1,6 +1,7 @@
 import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { createBrowserRouter, type RouteObject, RouterProvider } from 'react-router';
+import { ToastProvider } from './components/ui';
 import { ApiError } from './lib/api';
 import { sessionQuery } from './lib/queries/session';
 import { createRoutes } from './router';
@@ -46,7 +47,9 @@ export function App({
   });
   return (
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <ToastProvider>
+        <RouterProvider router={router} />
+      </ToastProvider>
     </QueryClientProvider>
   );
 }
