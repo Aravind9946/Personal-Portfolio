@@ -1,9 +1,223 @@
 /*
- * Design tokens (CSS variables) from docs/DESIGN.md §1.
- * Filled in milestone 2. Only the page ground and text colours are here so the
- * scaffolded apps don't flash white in the meantime.
+ * Design tokens from docs/DESIGN.md §1, as CSS variables.
+ *
+ * Two independent switches, set as attributes on <html> (or on any wrapper, e.g. the style guide):
+ *   data-theme = "dark" (default) | "light"
+ *   data-view  = "developer" (default) | "creator"
+ * Neutrals depend on the theme; the accent family depends on theme + view.
+ * The admin always uses the developer (blue) accent.
+ *
+ * (est.) = estimated, not measured from the design. See DESIGN.md §6 for the open questions.
  */
+
+/* ── Shared, theme-independent tokens ─────────────────────────────────────── */
 :root {
-  --bg: #050816;
+  /* fonts (DESIGN §1.4) */
+  --type-display: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --type-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --type-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* radius (DESIGN §1.5) */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 32px;
+
+  /* layout */
+  --container-max: 1200px;
+  --gutter: 20px;
+  --nav-height: 64px;
+  --admin-sidebar-width: 240px;
+  --section-padding-y: 72px;
+
+  /* motion (DESIGN §3.9) */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-reveal: 600ms;
+  --reveal-distance: 24px;
+  --reveal-stagger: 60ms;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 24px;
+    --nav-height: 72px;
+    --section-padding-y: 128px;
+  }
+}
+
+/* ── Dark theme (default) + Developer accent ──────────────────────────────── */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* neutrals */
+  --bg: #050816; /* Space */
+  --bg-sunken: #060b1f;
+  --surface: #0a1028;
+  --surface-orbit: #0e1433; /* Orbit: glass panels */
+  --surface-2: #121a41;
+  --surface-3: #16215b;
+  --selected: #1d275f;
+  --border: #1c2142;
+  --border-strong: #284087;
   --text: #e8edff;
+  --text-muted: #a0a6c8;
+  --text-subtle: #8e93b3;
+  --placeholder: #696c72;
+
+  /* status */
+  --success: #3fdb97;
+  --danger: #ff6b6b; /* (est.) */
+  --warning: #f4b36a; /* (est.) re-uses Ember */
+  --ember: #f4b36a; /* Ember: creative touches only */
+  --ember-tint: #363346;
+  --ember-text: #dfb78c;
+
+  /* terminal widget */
+  --term-prompt: #7bdab2;
+  --term-red: #ff6b65;
+  --term-yellow: #fdca54;
+  --term-green: #3fdb97;
+
+  /* decoration */
+  --stars: #9db4ff;
+  --dot-grid: rgb(157 180 255 / 0.1); /* (est.) */
+
+  /* elevation: dark uses glow, not drop shadows */
+  --elev-sm: none;
+  --elev-md: none;
+  --elev-lg: none;
+  --elev-hover: 0 0 0 1px var(--border-strong), 0 12px 32px rgb(0 0 0 / 0.35); /* (est.) */
+
+  /* accent: Developer (Lumen / Halo) */
+  --accent: #4f7cff; /* Lumen */
+  --accent-text: #9db4ff; /* Halo */
+  --accent-grad-from: #a6b9ff;
+  --accent-grad-to: #829eff;
+  --accent-tint: #121a41; /* nav active pill, tags */
+  --accent-tint-2: #101636; /* drop zone fill */
+  --accent-tint-border: #23306d; /* drop zone dashed border */
+  --accent-border: #3f6ad4; /* selected chip outline */
+  --pill-selected-bg: #e7ecff; /* selected toggle / tab */
+  --pill-selected-fg: #0f1426;
+  --timeline-line: #4f7cff;
+  --timeline-dot: #4f7cff;
+  --hero-glow: #4f7cff;
+  --hero-rim: #9db4ff;
+  --btn-primary-bg: linear-gradient(180deg, #e2e8ff 0%, #b9c8ff 100%);
+  --btn-primary-fg: #141b2f;
+  --btn-primary-shadow: 0 0 24px rgb(79 124 255 / 0.45); /* (est.) */
+  --focus-ring: #4f7cff;
+}
+
+/* ── Light theme + Developer / admin accent (blue) ───────────────────────── */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* neutrals */
+  --bg: #f6f7fc;
+  --bg-sunken: #f6f7fc;
+  --surface: #ffffff;
+  --surface-orbit: #ffffff;
+  --surface-2: #eef2fb;
+  --surface-3: #eaf0ff;
+  --selected: #eaf0ff;
+  --border: #e5e8f1;
+  --border-strong: #c1ccea;
+  --text: #0a0f22;
+  --text-muted: #5a5e79;
+  --text-subtle: #6b6f86;
+  --placeholder: #818284;
+
+  /* status */
+  --success: #41dc99;
+  --danger: #d93a3a; /* (est.) */
+  --warning: #c2701e; /* (est.) re-uses light Ember */
+  --ember: #c2701e;
+  --ember-tint: #fff1de;
+  --ember-text: #a06839;
+
+  /* terminal widget (not designed in light; keeps dark-terminal colours) */
+  --term-prompt: #1f9d6c; /* (est.) */
+  --term-red: #ff6b65;
+  --term-yellow: #fdca54;
+  --term-green: #3fdb97;
+
+  /* decoration */
+  --stars: transparent;
+  --dot-grid: rgb(165 169 185 / 0.35); /* (est.) */
+
+  /* elevation */
+  --elev-sm: 0 1px 2px rgb(16 20 50 / 0.04);
+  --elev-md: 0 8px 24px rgb(20 24 60 / 0.06);
+  --elev-lg: 0 24px 60px rgb(40 30 90 / 0.1);
+  --elev-hover: 0 12px 32px rgb(20 24 60 / 0.1);
+
+  /* accent: Developer / admin (blue) */
+  --accent: #3455e0;
+  --accent-text: #3e51af;
+  --accent-grad-from: #3455e0; /* (est.) light Developer not designed */
+  --accent-grad-to: #5b7bff; /* (est.) */
+  --accent-tint: #eaf0ff;
+  --accent-tint-2: #f3f6ff;
+  --accent-tint-border: #c1ccea;
+  --accent-border: #3455e0;
+  --pill-selected-bg: #0a0f23; /* (est.) */
+  --pill-selected-fg: #f9fafb;
+  --timeline-line: #3455e0;
+  --timeline-dot: #3455e0;
+  --hero-glow: #c9d6ff; /* (est.) */
+  --hero-rim: #3455e0;
+  --btn-primary-bg: linear-gradient(180deg, #4162e4 0%, #3454db 100%);
+  --btn-primary-fg: #ffffff;
+  --btn-primary-shadow: 0 8px 20px rgb(52 85 224 / 0.25);
+  --focus-ring: #3455e0;
+}
+
+/* ── Dark theme + Creator accent (violet, not designed: all est., DESIGN Q2) ─ */
+[data-theme='dark'][data-view='creator'],
+:root:not([data-theme='light'])[data-view='creator'] {
+  --accent: #8b6cff;
+  --accent-text: #b9a6ff;
+  --accent-grad-from: #b9a6ff;
+  --accent-grad-to: #9c7bff;
+  --accent-tint: #1e1846;
+  --accent-tint-2: #171338;
+  --accent-tint-border: #2e2668;
+  --accent-border: #7b5cf0;
+  --pill-selected-bg: #ede7ff;
+  --pill-selected-fg: #160f33;
+  --timeline-line: #8b6cff;
+  --timeline-dot: #8b6cff;
+  --hero-glow: #8b6cff;
+  --hero-rim: #b9a6ff;
+  --btn-primary-bg: linear-gradient(180deg, #ede7ff 0%, #c9b8ff 100%);
+  --btn-primary-fg: #1a1233;
+  --btn-primary-shadow: 0 0 24px rgb(139 108 255 / 0.45);
+  --focus-ring: #8b6cff;
+}
+
+/* ── Light theme + Creator accent (violet) ────────────────────────────────── */
+[data-theme='light'][data-view='creator'] {
+  --accent: #6e3fd6;
+  --accent-text: #6e3fd6;
+  --accent-grad-from: #6f3fd5;
+  --accent-grad-to: #a14bd7;
+  --accent-tint: #f1edfe;
+  --accent-tint-2: #f1edfe;
+  --accent-tint-border: #e5dcf5;
+  --accent-border: #8769ec;
+  --pill-selected-bg: #1b0f3d; /* ink-deep */
+  --pill-selected-fg: #faf9f9;
+  --timeline-line: #bca8f6;
+  --timeline-dot: #7b4cf0;
+  --hero-glow: #d9d1ff;
+  --hero-rim: #c9b7f7;
+  --btn-primary-bg: #0a0f23;
+  --btn-primary-fg: #f9fafb;
+  --btn-primary-shadow: 0 8px 20px rgb(10 15 35 / 0.25);
+  --focus-ring: #6e3fd6;
 }

@@ -1,8 +1,4 @@
+@import 'tailwindcss';
+@import '@portfolio/tokens/fonts.css';
 @import '@portfolio/tokens/tokens.css';
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-}
+@import '@portfolio/tokens/theme.css';

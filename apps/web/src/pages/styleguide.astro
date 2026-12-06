@@ -1,0 +1,41 @@
+---
+/**
+ * Dev-only style guide: every token, type level and base control in all four
+ * theme × view combinations, for checking against docs/DESIGN.md.
+ * Not linked from the site and marked noindex. (Astro ignores `_`-prefixed pages,
+ * so it lives at /styleguide rather than /_styleguide.)
+ */
+import Panel from '../components/styleguide/Panel.astro';
+import '../styles/global.css';
+---
+
+<html lang="en" data-theme="dark" data-view="developer">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Style guide · Aravind</title>
+  </head>
+  <body class="bg-bg text-text">
+    <nav class="container-site flex flex-wrap gap-4 py-6 t-small text-muted" aria-label="Combinations">
+      <a class="hover:text-text" href="#dark-developer">Dark · Developer</a>
+      <a class="hover:text-text" href="#light-creator">Light · Creator</a>
+      <a class="hover:text-text" href="#dark-creator">Dark · Creator (est.)</a>
+      <a class="hover:text-text" href="#light-developer">Light · Developer / admin</a>
+    </nav>
+    <div id="dark-developer"><Panel theme="dark" view="developer" designed={true} /></div>
+    <div id="light-creator"><Panel theme="light" view="creator" designed={true} /></div>
+    <div id="dark-creator"><Panel theme="dark" view="creator" designed={false} /></div>
+    <div id="light-developer"><Panel theme="light" view="developer" designed={false} /></div>
+
+    <script>
+      // Show each swatch's resolved value (hex or gradient) next to it.
+      document.querySelectorAll<HTMLElement>('[data-styleguide-panel]').forEach((panel) => {
+        const styles = getComputedStyle(panel);
+        panel.querySelectorAll<HTMLElement>('[data-swatch-value]').forEach((el) => {
+          el.textContent = styles.getPropertyValue(el.dataset.swatchValue ?? '').trim() || '—';
+        });
+      });
+    </script>
+  </body>
+</html>

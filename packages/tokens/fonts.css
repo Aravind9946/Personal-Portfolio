@@ -1,0 +1,7 @@
+/*
+ * Self-hosted variable fonts (DESIGN §1.4).
+ * Each file declares several unicode-range subsets; browsers only download the ones a page uses.
+ */
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';

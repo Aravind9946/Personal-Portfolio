@@ -1,0 +1,258 @@
+---
+/**
+ * One theme × view combination of the style guide (dev-only page, see pages/styleguide.astro).
+ * Every value comes from the tokens; swatch hex values are read back from the computed styles.
+ */
+interface Props {
+  theme: 'dark' | 'light';
+  view: 'developer' | 'creator';
+  designed: boolean;
+}
+
+const { theme, view, designed } = Astro.props;
+
+const swatches = [
+  ['--bg', 'Page ground'],
+  ['--bg-sunken', 'Inputs, nav'],
+  ['--surface', 'Cards'],
+  ['--surface-orbit', 'Glass panels'],
+  ['--surface-2', 'Nested cards, tags'],
+  ['--surface-3', 'Admin active nav'],
+  ['--selected', 'Selected chip'],
+  ['--border', 'Hairline'],
+  ['--border-strong', 'Open card outline'],
+  ['--text', 'Headings, text'],
+  ['--text-muted', 'Body copy'],
+  ['--text-subtle', 'Labels, captions'],
+  ['--placeholder', 'Placeholder'],
+  ['--accent', 'Accent, focus'],
+  ['--accent-text', 'Accent text'],
+  ['--accent-tint', 'Accent tint'],
+  ['--accent-border', 'Selected outline'],
+  ['--pill-selected-bg', 'Selected pill'],
+  ['--timeline-dot', 'Timeline dot'],
+  ['--hero-glow', 'Horizon glow'],
+  ['--success', 'Live'],
+  ['--danger', 'Error (est.)'],
+  ['--ember', 'Ember'],
+  ['--term-prompt', 'Terminal prompt'],
+] as const;
+
+const typeScale = [
+  ['t-display', 'display', 'Hi, I’m Aravind.'],
+  ['t-h1', 'h1', 'Your site, your story.'],
+  ['t-h2', 'h2', 'Where I’ve been building'],
+  ['t-h3', 'h3', 'Software Developer · RealSoft'],
+  ['t-h4', 'h4', 'SQL functions behind APIs'],
+  ['t-page-title', 'admin page title', 'Overview'],
+  ['t-card-title', 'admin card title', 'Profile & hero'],
+  [
+    't-lead',
+    'lead',
+    'A software developer with 2.8 years of building ERP systems, Node.js apps and AI-assisted tools.',
+  ],
+  [
+    't-body',
+    'body',
+    'In the AI era, the language is no longer the limit. I pick up new stacks quickly and use ChatGPT, Claude and Gemini every day.',
+  ],
+  ['t-body-sm', 'body-sm', 'Writing the database functions the application’s APIs call.'],
+  ['t-small', 'small', 'Professional experience'],
+  ['t-label', 'field label', 'Email'],
+  ['t-nav', 'nav link', 'Experience'],
+  ['t-mono', 'mono', 'Aravind — software developer, 2.8 years'],
+] as const;
+
+const headline = view === 'developer' ? ['I build ', 'with code.'] : ['', 'I tell stories.'];
+const chipBase =
+  't-chip inline-flex h-9 items-center rounded-full border px-4 motion-safe:transition-colors';
+const buttonBase =
+  't-button inline-flex h-11 items-center justify-center gap-2 rounded-sm px-5 motion-safe:transition';
+---
+
+<section
+  data-theme={theme}
+  data-view={view}
+  class:list={['bg-bg text-text', theme === 'light' && 'bg-dot-grid']}
+  data-styleguide-panel
+>
+  <div class="container-site py-16">
+    <header class="mb-10 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <p class="t-eyebrow text-accent-text">Style guide</p>
+      <h2 class="t-h2">{theme === 'dark' ? 'Dark' : 'Light'} · {view === 'developer' ? 'Developer' : 'Creator'}</h2>
+      {
+        !designed && (
+          <p class="t-small text-subtle">Not in the designs: accent colours are estimates (DESIGN.md Q2).</p>
+        )
+      }
+    </header>
+
+    <!-- Colours -->
+    <h3 class="t-eyebrow mb-4 text-subtle">Colours</h3>
+    <ul class="mb-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {
+        swatches.map(([name, role]) => (
+          <li class="overflow-hidden rounded-md border border-border bg-surface">
+            <div class="h-14 border-b border-border" style={`background:var(${name})`} />
+            <div class="p-3">
+              <p class="t-small font-medium text-text">{name}</p>
+              <p class="t-small text-subtle">{role}</p>
+              <p class="t-small font-mono text-muted" data-swatch-value={name}>
+                …
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Type -->
+    <h3 class="t-eyebrow mb-4 text-subtle">Type scale</h3>
+    <div class="mb-14 space-y-6">
+      <p class="t-display">
+        Hi, I’m Aravind.<br />{headline[0]}<span class="text-gradient">{headline[1]}</span>
+      </p>
+      <p class="t-eyebrow text-accent-text">About the developer</p>
+      {
+        typeScale.slice(1).map(([cls, label, sample]) => (
+          <div class="grid gap-1 border-t border-border pt-4 md:grid-cols-[180px_1fr] md:gap-6">
+            <p class="t-small font-mono text-subtle">.{cls}<br />{label}</p>
+            <p class:list={[cls, cls.startsWith('t-h') || cls.includes('title') ? 'text-text' : 'text-muted']}>
+              {sample}
+            </p>
+          </div>
+        ))
+      }
+      <div class="border-t border-border pt-4">
+        <p class="t-stat">
+          2.8<span class="text-accent-text">yrs</span>
+        </p>
+        <p class="t-small text-muted">Professional experience</p>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <h3 class="t-eyebrow mb-4 text-subtle">Buttons</h3>
+    <div class="mb-14 flex flex-wrap items-center gap-3">
+      <button class={`${buttonBase} bg-btn-primary text-btn-fg shadow-btn hover:brightness-105 active:scale-[0.98]`}>
+        Let’s talk
+      </button>
+      <button
+        class={`${buttonBase} border border-border bg-surface text-text hover:border-border-strong active:scale-[0.98]`}
+      >
+        View work
+      </button>
+      <button class={`${buttonBase} text-muted hover:text-text`}>Remove</button>
+      <button
+        class="inline-flex size-11 items-center justify-center rounded-sm border border-border bg-surface text-text hover:border-border-strong"
+        aria-label="Switch theme"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+      <button class={`${buttonBase} bg-btn-primary text-btn-fg opacity-40`} disabled>Disabled</button>
+    </div>
+
+    <!-- Toggle, chips, badges -->
+    <h3 class="t-eyebrow mb-4 text-subtle">Toggle, chips, badges</h3>
+    <div class="mb-14 space-y-5">
+      <div class="inline-flex rounded-full border border-border bg-surface p-1" role="radiogroup" aria-label="View">
+        <span
+          role="radio"
+          aria-checked={view === 'developer'}
+          class:list={[
+            't-button inline-flex h-9 items-center rounded-full px-5',
+            view === 'developer' ? 'bg-pill text-pill-fg' : 'text-muted',
+          ]}
+        >
+          &lt;/&gt; Developer
+        </span>
+        <span
+          role="radio"
+          aria-checked={view === 'creator'}
+          class:list={[
+            't-button inline-flex h-9 items-center rounded-full px-5',
+            view === 'creator' ? 'bg-pill text-pill-fg' : 'text-muted',
+          ]}
+        >
+          ✦ Creator
+        </span>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <span class={`${chipBase} border-border bg-surface text-text`}>Node.js</span>
+        <span class={`${chipBase} border-border bg-surface text-text`}>PostgreSQL</span>
+        <span class={`${chipBase} border-accent-border bg-accent-tint text-accent-text`}>Job opportunity</span>
+        <span class={`${chipBase} border-transparent bg-pill text-pill-fg`}>Singing</span>
+        <span class={`${chipBase} border-accent-tint-border bg-accent-tint text-accent-text`}>Higgsfield</span>
+        <span class={`${chipBase} border-ember/40 bg-ember-tint text-ember-text`}>Photography</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="t-small inline-flex items-center gap-1.5 text-success">
+          <span class="size-1.5 rounded-full bg-success"></span>Live
+        </span>
+        <span class="t-small inline-flex size-5 items-center justify-center rounded-full bg-accent font-semibold text-white">3</span>
+        <span class="t-small rounded-xs bg-accent-tint px-2 py-0.5 text-accent-text">Image</span>
+        <span class="t-small rounded-xs bg-ember-tint px-2 py-0.5 text-ember-text">Video</span>
+        <span class="t-small rounded-full bg-accent-tint px-3 py-1 font-medium text-accent-text">Freelance</span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <h3 class="t-eyebrow mb-4 text-subtle">Form fields</h3>
+    <form class="mb-14 grid max-w-xl gap-4" onsubmit="return false">
+      <label class="grid gap-2">
+        <span class="t-label text-muted">Email</span>
+        <input
+          type="email"
+          placeholder="you@example.com"
+          class="t-body-sm h-11 rounded-sm border border-border bg-sunken px-4 text-text focus:border-accent-border focus:outline-none focus-visible:ring-2 focus-visible:ring-focus/40"
+        />
+      </label>
+      <label class="grid gap-2">
+        <span class="t-label text-muted">Message</span>
+        <textarea
+          rows="3"
+          placeholder="Tell me about the role, the stack and your team…"
+          class="t-body-sm rounded-sm border border-border bg-sunken px-4 py-3 text-text focus:border-accent-border focus:outline-none focus-visible:ring-2 focus-visible:ring-focus/40"
+        ></textarea>
+      </label>
+      <label class="t-body-sm flex items-center gap-3 text-muted">
+        <input type="checkbox" checked class="size-4 accent-(--accent)" />
+        Keep me signed in
+      </label>
+      <p class="t-small text-danger">Example error message (colour est.)</p>
+    </form>
+
+    <!-- Cards -->
+    <h3 class="t-eyebrow mb-4 text-subtle">Cards</h3>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div
+        class="glass rounded-lg border border-border p-6 shadow-md motion-safe:transition motion-safe:duration-300 hover:shadow-hover motion-safe:hover:-translate-y-0.5"
+      >
+        <p class="t-body-sm text-muted">Glass card · 1px hairline, soft lift on hover</p>
+      </div>
+      <div class="rounded-lg border border-border-strong bg-surface p-6">
+        <p class="t-h3">Software Developer · RealSoft</p>
+        <p class="t-small mb-4 text-muted">Formerly Coral Business Solution · ERP software</p>
+        <div class="rounded-md bg-surface-2 p-4">
+          <p class="t-h4">Front end</p>
+          <p class="t-body-sm text-muted">ERP screens and modules in HTML, CSS, JavaScript and jQuery.</p>
+        </div>
+      </div>
+      <div class="t-mono rounded-lg border border-border bg-surface p-5 md:col-span-2">
+        <div class="mb-3 flex gap-2">
+          <span class="size-2.5 rounded-full bg-term-red"></span>
+          <span class="size-2.5 rounded-full bg-term-yellow"></span>
+          <span class="size-2.5 rounded-full bg-term-green"></span>
+        </div>
+        <p><span class="text-term-prompt">➜ ~</span> whoami</p>
+        <p class="text-muted">Aravind — software developer, 2.8 years</p>
+        <p class="text-muted">Node.js by choice · SQL by experience</p>
+      </div>
+    </div>
+  </div>
+</section>
