@@ -16,6 +16,8 @@ import type { Auth } from '../../auth';
 import type { Database } from '../../db/client';
 import * as t from '../../db/schema';
 import { type AdminLocals, requireAdmin } from '../../middleware/require-admin';
+import type { MediaOptions } from '../uploaded-files/service';
+import { uploadedFilesRouter } from '../uploaded-files/router';
 import { contactFormMessagesRouter } from '../contact-form-messages/router';
 import { heroSectionRouter } from '../hero-section/router';
 import { orderedListRouter } from '../ordered-list/router';
@@ -30,7 +32,7 @@ import { workExperienceRouter } from '../work-experience/router';
  * Everything under `/api/admin` (docs/PLAN.md §5). `requireAdmin` runs first for every route,
  * so nothing here is reachable without a signed-in admin.
  */
-export function adminRouter(db: Database, auth: Auth): Router {
+export function adminRouter(db: Database, auth: Auth, media: MediaOptions): Router {
   const router = Router();
   router.use(requireAdmin(auth));
 
@@ -82,6 +84,9 @@ export function adminRouter(db: Database, auth: Auth): Router {
     { table: t.creativeWorks, label: 'Work', exclusiveFlag: 'isNowSinging' },
     creativeWorkInputSchema,
   );
+
+  // Media library
+  router.use('/uploaded-files', uploadedFilesRouter(db, media));
 
   // Messages from the Contact form
   router.use('/contact-form-messages', contactFormMessagesRouter(db));

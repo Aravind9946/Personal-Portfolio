@@ -44,11 +44,18 @@ export function globalRateLimit(): RequestHandler {
   });
 }
 
+const localUploadPath = /^\/api\/admin\/uploaded-files\/[^/]+\/content$/;
+
 /**
  * Changes must be sent as JSON (part of the CSRF defence: a plain HTML form can't send it).
  * Applies to POST / PUT / PATCH / DELETE that carry a body.
  */
 export const requireJsonBody: RequestHandler = (req, _res, next) => {
+  // The one exception: the file bytes of a local upload (checked again on finish).
+  if (req.method === 'PUT' && localUploadPath.test(req.path)) {
+    next();
+    return;
+  }
   const changes = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
   const hasBody =
     Number(req.headers['content-length'] ?? 0) > 0 || 'transfer-encoding' in req.headers;

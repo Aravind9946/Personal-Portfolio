@@ -33,6 +33,13 @@ describe('loadEnv', () => {
     expect(() => loadEnv(bad)).not.toThrow(/not-a-number|too-short/);
   });
 
+  it('uses local storage by default and needs every R2 variable for r2', () => {
+    expect(loadEnv(valid).STORAGE_DRIVER).toBe('local');
+    expect(() => loadEnv({ ...valid, STORAGE_DRIVER: 'r2', R2_BUCKET: 'media' })).toThrow(
+      'Missing or invalid environment variables: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, MEDIA_PUBLIC_BASE_URL',
+    );
+  });
+
   it('requires the database and auth variables', () => {
     expect(() => loadEnv({})).toThrow(/DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL/);
   });

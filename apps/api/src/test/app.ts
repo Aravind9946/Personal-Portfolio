@@ -1,7 +1,11 @@
 import { randomBytes } from 'node:crypto';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { createApp } from '../app';
 import { createAuth } from '../auth';
 import { createLogger, type Logger } from '../logger';
+import { createLocalStorage } from '../storage/local';
 import { createTestDatabase } from './database';
 
 /** The admin app's origin in tests (sent as `Origin` on sign-in requests). */
@@ -10,14 +14,14 @@ export const testAdminOrigin = 'http://localhost:5173';
 export const testSiteOrigin = 'http://localhost:4321';
 
 /** Where test file URLs point. */
-export const testMediaBaseUrl = 'http://localhost:4000/media';
+export const testMediaBaseUrl = 'http://localhost:4000';
 
 /** Random throwaway password for a test admin: never a real credential. */
 export const randomTestPassword = () => randomBytes(18).toString('base64url');
 
 /**
  * A full app wired to the test database, with a random auth secret.
- * Each call gets fresh rate-limit counters.
+ * Each call gets fresh rate-limit counters and its own temporary uploads folder.
  */
 export function createTestApp(options: { logger?: Logger } = {}) {
   const { db, close } = createTestDatabase();
@@ -27,6 +31,11 @@ export function createTestApp(options: { logger?: Logger } = {}) {
     baseURL: 'http://localhost:4000',
     trustedOrigins: [testAdminOrigin],
   });
+  const uploadsFolder = mkdtempSync(path.join(tmpdir(), 'portfolio-uploads-'));
+  const storage = createLocalStorage({
+    folder: uploadsFolder,
+    apiBaseUrl: 'http://localhost:4000',
+  });
   const app = createApp({
     db,
     auth,
@@ -34,9 +43,10 @@ export function createTestApp(options: { logger?: Logger } = {}) {
     corsOrigins: [testAdminOrigin, testSiteOrigin],
     trustProxyHops: 0,
     mediaPublicBaseUrl: testMediaBaseUrl,
+    storage,
     ipHashKey: randomBytes(16).toString('hex'),
   });
-  return { app, auth, db, close };
+  return { app, auth, db, close, storage, uploadsFolder };
 }
 
 /**

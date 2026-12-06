@@ -30,7 +30,11 @@ function discoverRoutes(stack: Layer[], prefix = '/api/admin'): [string, string]
 }
 
 const routes = discoverRoutes(
-  (adminRouter(ctx.db, ctx.auth) as Router & { stack: Layer[] }).stack,
+  (
+    adminRouter(ctx.db, ctx.auth, { storage: ctx.storage, mediaPublicBaseUrl: '' }) as Router & {
+      stack: Layer[];
+    }
+  ).stack,
 ).map(([method, path]): [string, string] => [
   method,
   path

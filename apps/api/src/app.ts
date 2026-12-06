@@ -10,6 +10,7 @@ import { signInLimiter } from './middleware/rate-limits';
 import { corsAllowlist, globalRateLimit, noIndex, requireJsonBody } from './middleware/security';
 import { adminRouter } from './modules/admin/router';
 import { publicRouter } from './modules/public/router';
+import { isLocalDriver, type StorageDriver } from './storage/driver';
 
 export interface AppOptions {
   db: Database;
@@ -21,6 +22,8 @@ export interface AppOptions {
   trustProxyHops: number;
   /** MEDIA_PUBLIC_BASE_URL: where uploaded files are served from. */
   mediaPublicBaseUrl: string;
+  /** Where uploaded files are kept (local folder or Cloudflare R2). */
+  storage: StorageDriver;
   /** Key for hashing contact-form IPs (IP_HASH_SALT, else the auth secret). */
   ipHashKey: string;
 }
@@ -31,7 +34,8 @@ export interface AppOptions {
  * public and admin routes → 404 → error handler.
  */
 export function createApp(options: AppOptions): Express {
-  const { db, auth, logger, corsOrigins, trustProxyHops, mediaPublicBaseUrl, ipHashKey } = options;
+  const { db, auth, logger, corsOrigins, trustProxyHops, mediaPublicBaseUrl, ipHashKey, storage } =
+    options;
   const app = express();
   app.disable('x-powered-by');
   // Needed for correct client IPs (rate limits) behind a hosting proxy.
@@ -41,6 +45,8 @@ export function createApp(options: AppOptions): Express {
   app.use(helmet());
   app.use(noIndex);
   app.use(corsAllowlist(corsOrigins));
+  // Local storage only: serve uploaded files the way R2 would (before the rate limit, like a CDN).
+  if (isLocalDriver(storage)) app.use('/media', serveMedia(storage.mediaFolder));
   app.use(globalRateLimit());
   app.use(requireJsonBody);
 
@@ -62,10 +68,23 @@ export function createApp(options: AppOptions): Express {
   app.use('/api/public', publicRouter({ db, mediaPublicBaseUrl, ipHashKey }));
 
   // --- Admin (signed-in only) ------------------------------------------------------------------
-  app.use('/api/admin', adminRouter(db, auth));
+  app.use('/api/admin', adminRouter(db, auth, { storage, mediaPublicBaseUrl }));
 
   app.use(notFound);
   app.use(errorHandler);
 
   return app;
+}
+
+/** Static file serving for local uploads: never sniffed as HTML, embeddable by the site. */
+function serveMedia(folder: string) {
+  return express.static(folder, {
+    index: false,
+    dotfiles: 'deny',
+    setHeaders: (res) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    },
+  });
 }

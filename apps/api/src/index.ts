@@ -1,8 +1,11 @@
+import { fileURLToPath } from 'node:url';
 import { createApp } from './app';
 import { createAuth } from './auth';
 import { createDatabase } from './db/client';
 import { loadEnv } from './env';
 import { createLogger } from './logger';
+import { createLocalStorage } from './storage/local';
+import { createR2Storage } from './storage/r2';
 
 // Load apps/api/.env when present (local development). Hosting platforms set real env vars instead.
 try {
@@ -19,6 +22,20 @@ const auth = createAuth({
   baseURL: env.BETTER_AUTH_URL,
   trustedOrigins: env.CORS_ORIGINS,
 });
+const storage =
+  env.STORAGE_DRIVER === 'r2'
+    ? createR2Storage({
+        // loadEnv guarantees these are set when STORAGE_DRIVER=r2.
+        accountId: env.R2_ACCOUNT_ID!,
+        accessKeyId: env.R2_ACCESS_KEY_ID!,
+        secretAccessKey: env.R2_SECRET_ACCESS_KEY!,
+        bucket: env.R2_BUCKET!,
+      })
+    : createLocalStorage({
+        // apps/api/uploads (git-ignored), from both src/ and dist/.
+        folder: fileURLToPath(new URL('../uploads', import.meta.url)),
+        apiBaseUrl: env.BETTER_AUTH_URL,
+      });
 const logger = createLogger({ level: env.LOG_LEVEL, pretty: env.NODE_ENV === 'development' });
 const app = createApp({
   db,
@@ -26,7 +43,8 @@ const app = createApp({
   logger,
   corsOrigins: env.CORS_ORIGINS,
   trustProxyHops: env.TRUST_PROXY,
-  mediaPublicBaseUrl: env.MEDIA_PUBLIC_BASE_URL ?? `${env.BETTER_AUTH_URL}/media`,
+  storage,
+  mediaPublicBaseUrl: env.MEDIA_PUBLIC_BASE_URL ?? new URL(env.BETTER_AUTH_URL).origin,
   ipHashKey: env.IP_HASH_SALT ?? `ip-hash:${env.BETTER_AUTH_SECRET}`,
 });
 
