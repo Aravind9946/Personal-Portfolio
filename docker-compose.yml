@@ -1,0 +1,30 @@
+# Local Postgres for development and tests. Not used in production (see docs/PLAN.md §14).
+#
+# Local-only setup: the port is bound to 127.0.0.1 and uses "trust" auth, so there is no password to keep
+# in git. Never expose this container on a network.
+#
+# Host port defaults to 5433 (5432 is often taken by a native Postgres install). Override with
+# POSTGRES_HOST_PORT. Two databases are created on first start: `portfolio` (dev) and `portfolio_test` (tests).
+name: portfolio
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_DB: portfolio
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - '127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./apps/api/docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U portfolio -d portfolio']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

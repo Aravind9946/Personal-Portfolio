@@ -47,15 +47,15 @@ design/         source PDFs (do not modify)
 
 ```
 pnpm install
-docker compose up -d          # local Postgres
+docker compose up -d          # local Postgres on 127.0.0.1:5433 (dbs: portfolio, portfolio_test)
 pnpm dev                      # api :4000, admin :5173, web :4321
 pnpm lint                     # eslint + prettier --check
 pnpm typecheck                # tsc -b + astro check
-pnpm test                     # vitest across workspaces (needs Postgres for api)
+pnpm test                     # vitest across workspaces (api needs TEST_DATABASE_URL)
 pnpm build
 pnpm db:generate              # drizzle-kit generate (after schema changes)
 pnpm db:migrate
-pnpm db:seed
+pnpm db:seed                  # empty db only; `pnpm db:seed --reset` replaces content (keeps messages, media)
 pnpm --filter api create-admin   # reads ADMIN_EMAIL / ADMIN_PASSWORD from env
 pnpm --filter <app> <script>     # run one app's script
 ```

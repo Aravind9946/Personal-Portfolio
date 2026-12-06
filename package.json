@@ -13,7 +13,10 @@
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",
     "build": "pnpm -r --if-present run build",
-    "dev": "pnpm -r --parallel --if-present run dev"
+    "dev": "pnpm -r --parallel --if-present run dev",
+    "db:generate": "pnpm --filter @portfolio/api db:generate",
+    "db:migrate": "pnpm --filter @portfolio/api db:migrate",
+    "db:seed": "pnpm --filter @portfolio/api db:seed"
   },
   "devDependencies": {
     "@portfolio/config": "workspace:*",
