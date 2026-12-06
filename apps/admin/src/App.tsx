@@ -1,8 +1,52 @@
-/** Scaffold placeholder. Replaced by the router and admin shell in milestone 10. */
-export function App() {
+import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
+import { createBrowserRouter, type RouteObject, RouterProvider } from 'react-router';
+import { ApiError } from './lib/api';
+import { sessionQuery } from './lib/queries/session';
+import { createRoutes } from './router';
+
+type Router = ReturnType<typeof createBrowserRouter>;
+
+/** One QueryClient per app. A 401 from any query means the session ended: back to sign-in. */
+export function createQueryClient(getRouter: () => Router | undefined) {
+  const queryClient: QueryClient = new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error) => {
+        if (error instanceof ApiError && error.status === 401) {
+          queryClient.setQueryData(sessionQuery.queryKey, null);
+          const router = getRouter();
+          const { pathname, search } = window.location;
+          void router?.navigate(`/sign-in?next=${encodeURIComponent(pathname + search)}`);
+        }
+      },
+    }),
+    defaultOptions: {
+      queries: {
+        retry: (count, error) => !(error instanceof ApiError && error.status < 500) && count < 2,
+        refetchOnWindowFocus: false,
+      },
+    },
+  });
+  return queryClient;
+}
+
+/** The admin app. `createRouter` lets tests swap in a memory router. */
+export function App({
+  createRouter = (routes: RouteObject[]) => createBrowserRouter(routes),
+}: {
+  createRouter?: (routes: RouteObject[]) => Router;
+}) {
+  const [{ queryClient, router }] = useState(() => {
+    // The query client needs the router (to redirect on 401) and the router needs the client.
+    const holder: { router?: Router } = {};
+    const queryClient = createQueryClient(() => holder.router);
+    const router = createRouter(createRoutes(queryClient));
+    holder.router = router;
+    return { queryClient, router };
+  });
   return (
-    <main className="min-h-dvh bg-bg p-7 text-text">
-      <h1 className="t-page-title">ARAVIND Studio</h1>
-    </main>
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
   );
 }

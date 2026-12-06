@@ -644,7 +644,7 @@ Pagination: cursor-based (`?cursor=&limit=` ≤ 50) → `{ items, nextCursor }`.
 
 - `docker compose up -d` → Postgres 16 on `127.0.0.1:5433` (port 5432 is often taken by a native install; override with `POSTGRES_HOST_PORT`), trust auth (local only, no password), volume `pgdata`. Creates two databases: `portfolio` (dev, `DATABASE_URL`) and `portfolio_test` (tests, `TEST_DATABASE_URL`).
 - `pnpm i` → `pnpm db:migrate` → `pnpm db:seed` → `pnpm --filter api create-admin` → `pnpm dev` (runs api :4000, admin :5173, web :4321 in parallel).
-- `.env.example` per app. Variable names: **api** `DATABASE_URL, TEST_DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL, CORS_ORIGINS, ADMIN_EMAIL, ADMIN_PASSWORD, STORAGE_DRIVER, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, MEDIA_PUBLIC_BASE_URL, DEPLOY_HOOK_URL, IP_HASH_SALT, PORT`; **web** `PUBLIC_API_URL, PUBLIC_SITE_URL`; **admin** `VITE_API_URL` (empty in dev: proxy).
+- `.env.example` per app. Variable names: **api** `DATABASE_URL, TEST_DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL, CORS_ORIGINS, ADMIN_EMAIL, ADMIN_PASSWORD, STORAGE_DRIVER, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, MEDIA_PUBLIC_BASE_URL, DEPLOY_HOOK_URL, IP_HASH_SALT, PORT`; **web** `PUBLIC_API_URL, PUBLIC_SITE_URL`; **admin** `VITE_API_URL` (empty in dev: proxy), `VITE_SITE_URL` (for "View site", default `http://localhost:4321`).
 
 ## 12. Testing
 

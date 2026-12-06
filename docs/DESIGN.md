@@ -148,26 +148,26 @@ Used when a work has no poster image. Direction ≈ 135° (top-left → bottom-r
 
 Type scale (desktop @1440 / mobile @390). Line-heights and sizes are **(est.)** unless noted:
 
-| Level                       | Font               | Desktop               | Mobile | Line-height | Tracking          | Example                                         |
-| --------------------------- | ------------------ | --------------------- | ------ | ----------- | ----------------- | ----------------------------------------------- |
-| display                     | Manrope 700        | 80 px                 | 42 px  | 1.05        | −0.03em           | "Hi, I'm Aravind. / I build with code."         |
-| h1 (moodboard / admin hero) | Manrope 700        | 64 px                 | 40 px  | 1.05        | −0.03em           | "Night-sky horizon." / "Your site, your story." |
-| h2 (section)                | Manrope 700        | 56 px                 | 34 px  | 1.08        | −0.03em           | "Where I've been building"                      |
-| h3 (card title)             | Manrope 600        | 22 px                 | 20 px  | 1.3         | −0.01em           | "Software Developer · RealSoft"                 |
-| h4 (sub-card / tile title)  | Inter 600          | 16 px                 | 16 px  | 1.4         | 0                 | "Front end", "Node.js"                          |
-| stat number                 | Manrope 600        | 32 px                 | 30 px  | 1.1         | −0.02em           | "2.8yrs", "15+"                                 |
-| admin page title            | Manrope 700        | 28 px                 | 24 px  | 1.2         | −0.02em           | "Overview"                                      |
-| admin card title            | Manrope 600        | 18 px                 | 18 px  | 1.3         | 0                 | "Profile & hero"                                |
-| body-lg (hero lead)         | Inter 400          | 18 px                 | 17 px  | 1.65        | 0                 | Hero description                                |
-| body                        | Inter 400          | 17 px                 | 16 px  | 1.7         | 0                 | About paragraphs                                |
-| body-sm                     | Inter 400          | 15 px                 | 15 px  | 1.55        | 0                 | Card descriptions, form text                    |
-| small / caption             | Inter 400          | 13 px                 | 13 px  | 1.5         | 0                 | Stat labels, meta lines, footer                 |
-| label (eyebrow)             | Inter 600          | 12 px                 | 12 px  | 1.4         | 0.18em, uppercase | "ABOUT THE DEVELOPER"                           |
-| field label                 | Inter 500          | 13 px                 | 14 px  | 1.4         | 0                 | "Name", "Email"                                 |
-| button                      | Inter 600          | 15 px                 | 16 px  | 1           | 0                 | "Explore my dev work"                           |
-| nav link                    | Inter 500          | 14 px                 | —      | 1           | 0                 | "Home"                                          |
-| chip                        | Inter 500          | 14 px (marquee 16 px) | 15 px  | 1           | 0                 | "Node.js"                                       |
-| mono                        | JetBrains Mono 400 | 13 px                 | 13 px  | 1.9         | 0                 | Terminal lines                                  |
+| Level                       | Font               | Desktop                                                      | Mobile | Line-height | Tracking          | Example                                         |
+| --------------------------- | ------------------ | ------------------------------------------------------------ | ------ | ----------- | ----------------- | ----------------------------------------------- |
+| display                     | Manrope 700        | 80 px                                                        | 42 px  | 1.05        | −0.03em           | "Hi, I'm Aravind. / I build with code."         |
+| h1 (moodboard / admin hero) | Manrope 700        | 64 px (admin sign-in measures ~44 px; "Welcome back" ~32 px) | 40 px  | 1.05        | −0.03em           | "Night-sky horizon." / "Your site, your story." |
+| h2 (section)                | Manrope 700        | 56 px                                                        | 34 px  | 1.08        | −0.03em           | "Where I've been building"                      |
+| h3 (card title)             | Manrope 600        | 22 px                                                        | 20 px  | 1.3         | −0.01em           | "Software Developer · RealSoft"                 |
+| h4 (sub-card / tile title)  | Inter 600          | 16 px                                                        | 16 px  | 1.4         | 0                 | "Front end", "Node.js"                          |
+| stat number                 | Manrope 600        | 32 px                                                        | 30 px  | 1.1         | −0.02em           | "2.8yrs", "15+"                                 |
+| admin page title            | Manrope 700        | 28 px                                                        | 24 px  | 1.2         | −0.02em           | "Overview"                                      |
+| admin card title            | Manrope 600        | 18 px                                                        | 18 px  | 1.3         | 0                 | "Profile & hero"                                |
+| body-lg (hero lead)         | Inter 400          | 18 px                                                        | 17 px  | 1.65        | 0                 | Hero description                                |
+| body                        | Inter 400          | 17 px                                                        | 16 px  | 1.7         | 0                 | About paragraphs                                |
+| body-sm                     | Inter 400          | 15 px                                                        | 15 px  | 1.55        | 0                 | Card descriptions, form text                    |
+| small / caption             | Inter 400          | 13 px                                                        | 13 px  | 1.5         | 0                 | Stat labels, meta lines, footer                 |
+| label (eyebrow)             | Inter 600          | 12 px                                                        | 12 px  | 1.4         | 0.18em, uppercase | "ABOUT THE DEVELOPER"                           |
+| field label                 | Inter 500          | 13 px                                                        | 14 px  | 1.4         | 0                 | "Name", "Email"                                 |
+| button                      | Inter 600          | 15 px                                                        | 16 px  | 1           | 0                 | "Explore my dev work"                           |
+| nav link                    | Inter 500          | 14 px                                                        | —      | 1           | 0                 | "Home"                                          |
+| chip                        | Inter 500          | 14 px (marquee 16 px)                                        | 15 px  | 1           | 0                 | "Node.js"                                       |
+| mono                        | JetBrains Mono 400 | 13 px                                                        | 13 px  | 1.9         | 0                 | Terminal lines                                  |
 
 Emphasis inside headings: second hero line uses the accent gradient. In stat numbers the unit/suffix
 (`yrs`, `+`) uses `--accent-text`.
@@ -193,7 +193,7 @@ Emphasis inside headings: second hero line uses the accent gradient. In stat num
   - Stats strip: 4 equal cells (desktop, max-width ~780 px, centred) → 2×2 (mobile).
   - Experience highlights: 2 cols → 1 col. Skill cards: 3 cols → 2 cols. Gallery: 3 cols → horizontal swipe. Toolkit cards: 4 + 2 (wide) → 2 cols.
 - **Nav height:** 72 px desktop / 64 px mobile. Sticky, translucent with blur, 1 px bottom border, **scroll-progress bar** (2 px, accent) on the bottom edge.
-- **Admin:** sidebar 240 px; content max-width ~ 960 px with 28 px padding; sign-in is a 50 / 50 split.
+- **Admin:** sidebar 240 px; content fills the rest (measured ~1130 px at 1440) up to 1160 px, with 28 px padding; sign-in is a 50 / 50 split. Below 1024 px the sidebar becomes a drawer behind a menu button (Q16).
 
 ### 1.6 Iconography & imagery
 
@@ -391,9 +391,10 @@ are listed with proposed contents derived from the public site.
 ### 4.1 Sign in (dark)
 
 - Split 50/50 with a vertical hairline.
-- **Left (brand):** logo; horizon arc; eyebrow `STUDIO`; h1 `Your site, your story.` / `Keep it fresh.`; text "Update your photo, skills, experience and videos. Changes go live on your website instantly."
-- **Right (form):** h2 `Welcome back`; sub `Sign in to manage your website.`; `Email` (placeholder `you@example.com`); `Password` (masked); checkbox `Keep me signed in`; link `Forgot password?`; primary full-width `Sign in`; info box with lock icon `Private area: only you can sign in here.`; link `← Back to website`.
-- States not designed: invalid credentials, rate-limited, loading.
+- **Left (brand):** logo; horizon arc; eyebrow `STUDIO`; h1 `Your site, your story.` / `Keep it fresh.`; text "Update your photo, skills, experience and videos. Changes go live when you publish." (design said "…on your website instantly"; changed to match the Publish model, Q14)
+- **Right (form):** h2 `Welcome back`; sub `Sign in to manage your website.`; `Email` (placeholder `you@example.com`); `Password` (masked); checkbox `Keep me signed in`; ~~link `Forgot password?`~~ (hidden until an email provider exists, Q15; reset with `pnpm --filter api create-admin`); primary full-width `Sign in`; info box with lock icon `Private area: only you can sign in here.`; link `← Back to website`.
+- States not designed: invalid credentials, rate-limited, loading. Built as: the API's message in a danger-outlined alert above the fields (`Invalid email or password`, `Too many sign-in attempts. Try again in 15 minutes.`), fallback `Something went wrong. Please try again.`; field errors under each field; spinner in the button while signing in.
+- Below 1024 px the split stacks: form first, brand panel under it (Q16).
 
 ### 4.2 Shell (all admin screens)
 

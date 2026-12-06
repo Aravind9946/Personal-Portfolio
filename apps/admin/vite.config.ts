@@ -13,6 +13,17 @@ export default defineConfig({
       '/api': 'http://localhost:4000',
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Libraries change less often than the app: separate files cache better.
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router'],
+          data: ['@tanstack/react-query', 'better-auth/react', 'react-hook-form', 'zod'],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

@@ -6,6 +6,10 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "web", "dev"],
       "port": 4321
+    },
+    {
+      "name": "admin",
+      "url": "http://localhost:5173"
     }
   ]
 }
