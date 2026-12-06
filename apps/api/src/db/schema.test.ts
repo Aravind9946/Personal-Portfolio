@@ -14,6 +14,7 @@ afterAll(close);
 /** docs/PLAN.md §4: every content table, by its plain-English name. */
 const expectedTables = [
   'about_terminal_commands',
+  'admin_users',
   'before_after_showcase',
   'contact_form_messages',
   'creative_works',
@@ -23,12 +24,15 @@ const expectedTables = [
   'hero_numbers',
   'hero_rotating_words',
   'hero_section',
+  'login_passwords',
+  'login_sessions',
   'my_profile',
   'section_texts',
   'skill_groups',
   'skills',
   'social_media_links',
   'uploaded_files',
+  'verification_codes',
   'website_settings',
   'work_experience',
   'work_experience_highlights',

@@ -7,6 +7,22 @@ import { z } from 'zod';
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
+  DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//),
+  /** Signs session cookies. At least 32 characters; generate with `openssl rand -hex 32`. */
+  BETTER_AUTH_SECRET: z.string().min(32),
+  /** Public URL of this API, e.g. http://localhost:4000. */
+  BETTER_AUTH_URL: z.url(),
+  /** Comma-separated origins allowed to call the API with cookies (the admin, the site). */
+  CORS_ORIGINS: z
+    .string()
+    .default('')
+    .transform((value) =>
+      value
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+    )
+    .pipe(z.array(z.url())),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -14,8 +30,8 @@ export type Env = z.infer<typeof envSchema>;
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   const result = envSchema.safeParse(source);
   if (!result.success) {
-    const names = result.error.issues.map((issue) => issue.path.join('.')).join(', ');
-    throw new Error(`Invalid environment variables: ${names}`);
+    const names = [...new Set(result.error.issues.map((issue) => issue.path[0]))].join(', ');
+    throw new Error(`Missing or invalid environment variables: ${names}`);
   }
   return result.data;
 }
