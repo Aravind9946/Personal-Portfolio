@@ -1,11 +1,11 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Node (API, scripts)",
+  "display": "Node (API, scripts). Bundled by tsup and run by tsx, so Bundler resolution (no .js extensions needed).",
   "extends": "./base.json",
   "compilerOptions": {
     "lib": ["ES2023"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "types": ["node"]
   }
 }

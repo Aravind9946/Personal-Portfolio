@@ -1,0 +1,9 @@
+/*
+ * Design tokens (CSS variables) from docs/DESIGN.md §1.
+ * Filled in milestone 2. Only the page ground and text colours are here so the
+ * scaffolded apps don't flash white in the meantime.
+ */
+:root {
+  --bg: #050816;
+  --text: #e8edff;
+}

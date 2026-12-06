@@ -1,0 +1,10 @@
+{
+  "name": "@portfolio/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Design tokens from docs/DESIGN.md as CSS variables, plus the Tailwind v4 @theme mapping (filled in milestone 2)",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./theme.css": "./theme.css"
+  }
+}
