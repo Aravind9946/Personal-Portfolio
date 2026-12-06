@@ -7,8 +7,8 @@ import type { Database } from './db/client';
 import { type Logger, requestLogger } from './logger';
 import { errorHandler, notFound } from './middleware/errors';
 import { signInLimiter } from './middleware/rate-limits';
-import { type AdminLocals, requireAdmin } from './middleware/require-admin';
 import { corsAllowlist, globalRateLimit, noIndex, requireJsonBody } from './middleware/security';
+import { adminRouter } from './modules/admin/router';
 import { publicRouter } from './modules/public/router';
 
 export interface AppOptions {
@@ -28,7 +28,7 @@ export interface AppOptions {
 /**
  * Builds the Express app. Kept separate from `index.ts` so tests can use it without opening a port.
  * Order matters: logging → security headers → origin allowlist → rate limit → login → JSON body →
- * admin routes → 404 → error handler.
+ * public and admin routes → 404 → error handler.
  */
 export function createApp(options: AppOptions): Express {
   const { db, auth, logger, corsOrigins, trustProxyHops, mediaPublicBaseUrl, ipHashKey } = options;
@@ -62,12 +62,7 @@ export function createApp(options: AppOptions): Express {
   app.use('/api/public', publicRouter({ db, mediaPublicBaseUrl, ipHashKey }));
 
   // --- Admin (signed-in only) ------------------------------------------------------------------
-  const admin = express.Router();
-  admin.use(requireAdmin(auth));
-  admin.get('/me', (_req, res: express.Response<unknown, AdminLocals>) => {
-    res.json({ admin: res.locals.admin });
-  });
-  app.use('/api/admin', admin);
+  app.use('/api/admin', adminRouter(db, auth));
 
   app.use(notFound);
   app.use(errorHandler);

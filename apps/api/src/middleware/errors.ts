@@ -40,6 +40,32 @@ function bodyParserError(error: unknown): { type: string } | undefined {
   return undefined;
 }
 
+/** Postgres error code, from the error itself or the driver error Drizzle wraps. */
+function postgresCode(error: unknown): string | undefined {
+  for (let current = error, depth = 0; current && depth < 3; depth += 1) {
+    if (typeof current !== 'object') return undefined;
+    const { code, cause } = current as { code?: unknown; cause?: unknown };
+    if (typeof code === 'string' && /^[0-9A-Z]{5}$/.test(code)) return code;
+    current = cause;
+  }
+  return undefined;
+}
+
+/** Database rule violations become client errors instead of a 500. */
+export function fromDatabaseError(error: unknown): HttpError | undefined {
+  switch (postgresCode(error)) {
+    case '23505':
+      return new HttpError(409, 'ALREADY_EXISTS', 'Something with this value already exists.');
+    case '23503':
+      return new HttpError(400, 'INVALID_REFERENCE', 'A linked item does not exist.');
+    case '23514':
+    case '22P02':
+      return new HttpError(400, 'INVALID_VALUE', 'One of the values is not allowed.');
+    default:
+      return undefined;
+  }
+}
+
 /**
  * Last middleware: turns any error into the shared shape. Unexpected errors are logged in full
  * (with the request id) but the client only ever sees a generic message, never a stack trace.
@@ -52,6 +78,12 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, next
 
   if (error instanceof HttpError) {
     res.status(error.status).json(errorBody(error.code, error.message, error.fields));
+    return;
+  }
+
+  const databaseError = fromDatabaseError(error);
+  if (databaseError) {
+    res.status(databaseError.status).json(errorBody(databaseError.code, databaseError.message));
     return;
   }
 

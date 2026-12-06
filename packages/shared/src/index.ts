@@ -1,3 +1,4 @@
+export * from './admin';
 export * from './contact';
 export * from './enums';
 export * from './health';

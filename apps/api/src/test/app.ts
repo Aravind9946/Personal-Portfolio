@@ -38,3 +38,24 @@ export function createTestApp(options: { logger?: Logger } = {}) {
   });
   return { app, auth, db, close };
 }
+
+/**
+ * Creates the test admin (if needed) and signs in. Returns the `Cookie` header value.
+ * Uses a random password each time: never a real credential.
+ */
+export async function signInAsAdmin(ctx: ReturnType<typeof createTestApp>): Promise<string> {
+  const { createOrUpdateAdmin } = await import('../admin-account');
+  const supertest = (await import('supertest')).default;
+  const email = 'admin@example.com';
+  const password = randomTestPassword();
+  await createOrUpdateAdmin(ctx.auth, { email, password, name: 'Aravind' });
+  const res = await supertest(ctx.app)
+    .post('/api/auth/sign-in/email')
+    .set('Origin', testAdminOrigin)
+    .send({ email, password });
+  if (res.status !== 200) throw new Error(`Test sign-in failed with ${res.status}`);
+  return ([] as string[])
+    .concat(res.headers['set-cookie'] ?? [])
+    .map((cookie) => cookie.split(';')[0])
+    .join('; ');
+}
