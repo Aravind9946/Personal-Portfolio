@@ -5,9 +5,16 @@ import { Spinner } from './components/ui';
 import { navItems } from './components/layout/nav-items';
 import { sessionQuery } from './lib/queries/session';
 import { safeNextPath } from './lib/safe-next';
+import { About } from './routes/About';
 import { ComingSoon } from './routes/ComingSoon';
+import { Experience } from './routes/Experience';
+import { ExperienceEntryPage } from './routes/ExperienceEntry';
 import { Overview } from './routes/Overview';
+import { ProfileHero } from './routes/ProfileHero';
 import { SignIn } from './routes/SignIn';
+
+/** Pages that exist; the other sidebar links show "Coming soon" until their milestone. */
+const built = new Set<string>(['/', '/profile-and-hero', '/about', '/experience']);
 
 /**
  * Route table. The signed-in area checks the session first and sends visitors to
@@ -44,8 +51,13 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
       element: <AppShell />,
       children: [
         { index: true, element: <Overview /> },
+        { path: 'profile-and-hero', element: <ProfileHero /> },
+        { path: 'about', element: <About /> },
+        { path: 'experience', element: <Experience /> },
+        { path: 'experience/new', element: <ExperienceEntryPage /> },
+        { path: 'experience/:id', element: <ExperienceEntryPage /> },
         ...navItems
-          .filter((item) => item.path !== '/')
+          .filter((item) => !built.has(item.path))
           .map((item) => ({
             path: item.path.slice(1),
             element: <ComingSoon title={item.label} />,

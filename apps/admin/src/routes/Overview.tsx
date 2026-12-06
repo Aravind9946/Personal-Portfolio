@@ -3,7 +3,6 @@ import { PageHeader } from '../components/layout/PageHeader';
 import { ExperienceCard } from '../components/overview/ExperienceCard';
 import { MediaLibraryCard } from '../components/overview/MediaLibraryCard';
 import { ProfileHeroCard } from '../components/overview/ProfileHeroCard';
-import { PublishButton } from '../components/overview/PublishButton';
 import { SkillsCard } from '../components/overview/SkillsCard';
 import { StatCards } from '../components/overview/StatCards';
 import { timeOfDayGreeting } from '../lib/greeting';
@@ -17,7 +16,6 @@ export function Overview() {
       <PageHeader
         title="Overview"
         subtitle={`${timeOfDayGreeting()}, ${admin?.name ?? ''}. Everything here updates your public site.`}
-        actions={<PublishButton />}
       />
       <StatCards />
       <div className="grid gap-4 lg:grid-cols-2">

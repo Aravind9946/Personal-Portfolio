@@ -63,6 +63,11 @@ function freshContent() {
         endDate: null,
         isCurrentJob: true,
         publishStatus: 'live',
+        extraInfo: '',
+        shortDescription: '',
+        badgeText: '',
+        isOpenByDefault: false,
+        highlights: [] as { id: string; title: string; description: string }[],
       },
       {
         id: id(11),
@@ -74,8 +79,40 @@ function freshContent() {
         endDate: null,
         isCurrentJob: true,
         publishStatus: 'draft',
+        extraInfo: '',
+        shortDescription: '',
+        badgeText: '',
+        isOpenByDefault: false,
+        highlights: [] as { id: string; title: string; description: string }[],
       },
     ],
+    socialLinks: [
+      {
+        id: id(20),
+        platformName: 'github',
+        buttonText: 'GitHub',
+        mobileButtonText: 'GH',
+        linkUrl: 'https://github.com/example',
+      },
+    ] as Record<string, unknown>[],
+    sectionTexts: [
+      {
+        view: 'developer',
+        sectionName: 'about',
+        smallHeading: 'About the developer',
+        mainHeading: 'Developer by profession.',
+        paragraphs: ['First paragraph.'],
+        extraDetails: { terminalTitle: 'aravind@portfolio: ~', keptKey: 'kept' },
+      },
+    ] as Record<string, unknown>[],
+    lists: {
+      'about-terminal-commands': [
+        { id: id(30), commandText: 'whoami', outputLines: ['Aravind'], isShownFirst: true },
+        { id: id(31), commandText: 'ls stack', outputLines: ['node'], isShownFirst: false },
+      ],
+      'creator-links': [],
+      'creator-passions': [],
+    } as Record<string, Record<string, unknown>[]>,
     files: [] as Record<string, unknown>[],
     latestPublish: null as Record<string, unknown> | null,
     lastPublishedAt: null as string | null,
@@ -183,7 +220,114 @@ export const handlers = [
     fakeApi.content.skills = fakeApi.content.skills.filter((s) => s.id !== params.id);
     return new HttpResponse(null, { status: 204 });
   }),
-  admin('get', '/work-experience', () => HttpResponse.json({ items: fakeApi.content.jobs })),
+  admin('get', '/work-experience', ({ url }) =>
+    HttpResponse.json({
+      items: fakeApi.content.jobs.filter((job) => job.view === url.searchParams.get('view')),
+    }),
+  ),
+  admin('post', '/work-experience', ({ body }) => {
+    const input = body as Record<string, unknown> & {
+      highlights?: { title: string; description: string }[];
+    };
+    const job = {
+      ...fakeApi.content.jobs[0]!,
+      ...input,
+      id: id(fakeApi.content.nextId++),
+      highlights: (input.highlights ?? []).map((h) => ({ id: id(fakeApi.content.nextId++), ...h })),
+    } as (typeof fakeApi.content.jobs)[number];
+    fakeApi.content.jobs.push(job);
+    return HttpResponse.json(job, { status: 201 });
+  }),
+  admin('put', '/work-experience/reorder', ({ body }) => {
+    const ids = (body as { ids: string[] }).ids;
+    fakeApi.content.jobs.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+    return new HttpResponse(null, { status: 204 });
+  }),
+  admin('get', '/work-experience/:id', ({ params }) => {
+    const job = fakeApi.content.jobs.find((j) => j.id === params.id);
+    return job
+      ? HttpResponse.json(job)
+      : HttpResponse.json({ error: { code: 'NOT_FOUND', message: 'Not found.' } }, { status: 404 });
+  }),
+  admin('patch', '/work-experience/:id', ({ params, body }) => {
+    const job = fakeApi.content.jobs.find((j) => j.id === params.id);
+    if (!job)
+      return HttpResponse.json(
+        { error: { code: 'NOT_FOUND', message: 'Not found.' } },
+        { status: 404 },
+      );
+    const input = body as Record<string, unknown> & {
+      highlights?: { title: string; description: string }[];
+    };
+    Object.assign(job, input, {
+      highlights: (input.highlights ?? job.highlights).map((h) => ({
+        id: id(fakeApi.content.nextId++),
+        ...h,
+      })),
+    });
+    return HttpResponse.json(job);
+  }),
+  admin('delete', '/work-experience/:id', ({ params }) => {
+    fakeApi.content.jobs = fakeApi.content.jobs.filter((j) => j.id !== params.id);
+    return new HttpResponse(null, { status: 204 });
+  }),
+  admin('get', '/social-media-links', () =>
+    HttpResponse.json({ items: fakeApi.content.socialLinks }),
+  ),
+  admin('put', '/social-media-links', ({ body }) => {
+    fakeApi.content.socialLinks = (body as { links: Record<string, unknown>[] }).links.map(
+      (link) => ({
+        id: id(fakeApi.content.nextId++),
+        ...link,
+      }),
+    );
+    return HttpResponse.json({ items: fakeApi.content.socialLinks });
+  }),
+  admin('get', '/section-texts', ({ url }) =>
+    HttpResponse.json({
+      items: fakeApi.content.sectionTexts.filter((t) => t.view === url.searchParams.get('view')),
+    }),
+  ),
+  admin('put', '/section-texts/:view/:sectionName', ({ params, body }) => {
+    const saved = { view: params.view, sectionName: params.sectionName, ...(body as object) };
+    fakeApi.content.sectionTexts = [
+      ...fakeApi.content.sectionTexts.filter(
+        (t) => !(t.view === params.view && t.sectionName === params.sectionName),
+      ),
+      saved,
+    ];
+    return HttpResponse.json(saved);
+  }),
+  ...['about-terminal-commands', 'creator-links', 'creator-passions'].flatMap((resource) => {
+    const rows = () => fakeApi.content.lists[resource]!;
+    return [
+      admin('get', `/${resource}`, () => HttpResponse.json({ items: rows() })),
+      admin('post', `/${resource}`, ({ body }) => {
+        const row = { id: id(fakeApi.content.nextId++), ...(body as object) };
+        rows().push(row);
+        return HttpResponse.json(row, { status: 201 });
+      }),
+      admin('put', `/${resource}/reorder`, ({ body }) => {
+        const ids = (body as { ids: string[] }).ids;
+        rows().sort((a, b) => ids.indexOf(String(a.id)) - ids.indexOf(String(b.id)));
+        return new HttpResponse(null, { status: 204 });
+      }),
+      admin('patch', `/${resource}/:id`, ({ params, body }) => {
+        const row = rows().find((r) => r.id === params.id);
+        if (!row)
+          return HttpResponse.json(
+            { error: { code: 'NOT_FOUND', message: 'Not found.' } },
+            { status: 404 },
+          );
+        Object.assign(row, body);
+        return HttpResponse.json(row);
+      }),
+      admin('delete', `/${resource}/:id`, ({ params }) => {
+        fakeApi.content.lists[resource] = rows().filter((r) => r.id !== params.id);
+        return new HttpResponse(null, { status: 204 });
+      }),
+    ];
+  }),
   admin('get', '/uploaded-files', ({ url }) => {
     const fileType = url.searchParams.get('fileType');
     const items = fakeApi.content.files

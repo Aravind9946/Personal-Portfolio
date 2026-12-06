@@ -10,3 +10,6 @@ export { Spinner } from './Spinner';
 export { SegmentedControl } from './SegmentedControl';
 export { Tag } from './Tag';
 export { ToastProvider, useToast } from './Toast';
+export { ConfirmDialog } from './ConfirmDialog';
+export { Select } from './Select';
+export { Textarea } from './Textarea';

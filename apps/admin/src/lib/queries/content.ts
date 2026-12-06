@@ -5,10 +5,12 @@ import type {
   HeroSection,
   MyProfile,
   Page,
+  SectionText,
   Skill,
   UploadedFile,
   WebsiteSettings,
   WorkExperience,
+  WorkExperienceEntry,
 } from '../types';
 
 /** One query per resource; keys start with the resource name (docs/PLAN.md §9). */
@@ -52,6 +54,23 @@ export const queries = {
     queryOptions({
       queryKey: ['uploaded-files', id],
       queryFn: () => apiFetch<UploadedFile>(`/api/admin/uploaded-files/${id}`),
+    }),
+  sectionTexts: (view: View) =>
+    queryOptions({
+      queryKey: ['section-texts', view],
+      queryFn: async () =>
+        (await apiFetch<{ items: SectionText[] }>(`/api/admin/section-texts?view=${view}`)).items,
+    }),
+  workExperienceEntry: (id: string) =>
+    queryOptions({
+      queryKey: ['work-experience', 'entry', id],
+      queryFn: () => apiFetch<WorkExperienceEntry>(`/api/admin/work-experience/${id}`),
+    }),
+  /** A list without sides (terminal commands, creator links, passions). */
+  list: <Row>(resource: string) =>
+    queryOptions({
+      queryKey: [resource],
+      queryFn: async () => (await apiFetch<{ items: Row[] }>(`/api/admin/${resource}`)).items,
     }),
   latestPublish: queryOptions({
     queryKey: ['publish', 'latest'],

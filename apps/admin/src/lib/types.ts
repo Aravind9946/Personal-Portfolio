@@ -1,4 +1,11 @@
-import type { FileType, PublishStatus, ThemeChoice, View } from '@portfolio/shared';
+import type {
+  CreatorLinkType,
+  FileType,
+  PublishStatus,
+  SectionName,
+  ThemeChoice,
+  View,
+} from '@portfolio/shared';
 
 /** Shapes the admin API returns (database columns in camelCase; docs/PLAN.md §5). */
 
@@ -74,4 +81,50 @@ export interface WorkExperience {
   endDate: string | null;
   isCurrentJob: boolean;
   publishStatus: PublishStatus;
+}
+
+export interface WorkHighlight {
+  id: string;
+  title: string;
+  description: string;
+}
+
+/** One job with everything the entry form edits (GET /work-experience/:id). */
+export interface WorkExperienceEntry extends WorkExperience {
+  extraInfo: string;
+  shortDescription: string;
+  badgeText: string;
+  isOpenByDefault: boolean;
+  highlights: WorkHighlight[];
+}
+
+export interface SectionText {
+  view: View;
+  sectionName: SectionName;
+  smallHeading: string;
+  mainHeading: string;
+  paragraphs: string[];
+  extraDetails: Record<string, string>;
+}
+
+export interface AboutTerminalCommand {
+  id: string;
+  commandText: string;
+  outputLines: string[];
+  isShownFirst: boolean;
+}
+
+export interface CreatorLink {
+  id: string;
+  linkType: CreatorLinkType;
+  title: string;
+  subtitle: string;
+  linkUrl: string;
+}
+
+export interface CreatorPassion {
+  id: string;
+  passionName: string;
+  description: string;
+  isShownFirst: boolean;
 }

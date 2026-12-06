@@ -2,11 +2,12 @@ import { ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { siteUrl } from '../../lib/config';
 import { buttonClasses } from '../ui';
+import { PublishButton } from './PublishButton';
 import { ThemeToggle } from './ThemeToggle';
 
 /**
  * Top of every admin page: title + subtitle on the left; theme toggle, "View site ↗" and
- * page actions (e.g. "Publish changes") on the right (DESIGN.md §4.2).
+ * "Publish changes" on the right (DESIGN.md §4.2). `actions` go before Publish.
  */
 export function PageHeader({
   title,
@@ -35,6 +36,7 @@ export function PageHeader({
           <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
         </a>
         {actions}
+        <PublishButton />
       </div>
     </header>
   );

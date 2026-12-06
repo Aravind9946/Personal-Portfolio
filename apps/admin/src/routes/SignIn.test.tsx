@@ -85,7 +85,9 @@ describe('sign in', () => {
     const { user, location } = renderApp('/sign-in?next=%2Fexperience');
     await user.click(await screen.findByLabelText('Keep me signed in'));
     await fillAndSubmit(user);
-    expect(await screen.findByRole('heading', { name: 'Experience' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Experience' }),
+    ).toBeInTheDocument();
     expect(location().pathname).toBe('/experience');
     expect(sentBody).toMatchObject({ email: 'admin@example.com', rememberMe: true });
   });
