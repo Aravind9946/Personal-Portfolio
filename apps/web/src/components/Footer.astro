@@ -1,0 +1,29 @@
+---
+/** Footer (DESIGN.md §3.8): © year + name · footer text; Back to top · Admin. */
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  footerText: string;
+  adminUrl: string;
+}
+const { name, footerText, adminUrl } = Astro.props;
+const year = new Date().getFullYear();
+const link = 'inline-flex items-center gap-1.5 rounded-sm t-small text-muted transition-colors hover:text-text';
+---
+
+<footer class="border-t border-border">
+  <div
+    class="container-site flex flex-col-reverse items-center gap-4 py-8 text-center md:flex-row md:justify-between md:text-left"
+  >
+    <p class="t-small text-muted">
+      © {year} {name}{footerText && <> · {footerText}</>}
+    </p>
+    <div class="flex items-center gap-6">
+      <a href="#top" class={link}><Icon name="ArrowUp" class="size-3.5" />Back to top</a>
+      <a href={`${adminUrl.replace(/\/+$/, '')}/sign-in`} class={link} rel="nofollow">
+        <Icon name="Lock" class="size-3.5" />Admin
+      </a>
+    </div>
+  </div>
+</footer>

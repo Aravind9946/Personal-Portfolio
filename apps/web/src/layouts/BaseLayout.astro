@@ -1,0 +1,75 @@
+---
+/**
+ * Shared page shell: <head> (SEO, theme before first paint), Nav, content, Footer.
+ * `data-view` picks the side's accent; `data-theme` is set before paint from the visitor's choice,
+ * else the site's default (Settings → "Theme on first visit"; `system` follows the device).
+ */
+import type { PublicContent, View } from '@portfolio/shared';
+import { ClientRouter } from 'astro:transitions';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Seo from '../components/Seo.astro';
+import { isSectionVisible, navLinks, pageMeta, personJsonLd } from '../lib/site';
+import '../styles/global.css';
+
+interface Props {
+  content: PublicContent;
+  view: View;
+}
+const { content, view } = Astro.props;
+const siteUrl = Astro.site?.href ?? 'http://localhost:4321';
+const meta = pageMeta(content, view, siteUrl);
+const defaultTheme = content.websiteSettings?.defaultTheme ?? 'dark';
+const adminUrl = import.meta.env.PUBLIC_ADMIN_URL || 'http://localhost:5173';
+---
+
+<html lang="en" data-view={view} data-theme={defaultTheme === 'light' ? 'light' : 'dark'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline define:vars={{ defaultTheme }}>
+      (() => {
+        const pick = () => {
+          let saved = null;
+          try {
+            saved = localStorage.getItem('theme');
+          } catch {}
+          if (saved === 'dark' || saved === 'light') return saved;
+          if (defaultTheme === 'system') {
+            return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          return defaultTheme === 'light' ? 'light' : 'dark';
+        };
+        document.documentElement.dataset.theme = pick();
+        if (window.__themeKeptAcrossSwaps) return;
+        window.__themeKeptAcrossSwaps = true;
+        document.addEventListener('astro:before-swap', (event) => {
+          event.newDocument.documentElement.dataset.theme = pick();
+        });
+      })();
+    </script>
+    <Seo meta={meta} jsonLd={personJsonLd(content, siteUrl, meta)} />
+    <ClientRouter />
+  </head>
+  <body id="top" class="min-h-dvh bg-bg bg-starfield text-text light:bg-dot-grid">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-sm bg-surface px-4 py-2 t-small text-text focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to content
+    </a>
+    <Nav links={navLinks(content, view)} showContact={isSectionVisible(content, view, 'contact')} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer
+      name={content.myProfile?.fullName || meta.siteName}
+      footerText={content.websiteSettings?.footerText ?? ''}
+      adminUrl={adminUrl}
+    />
+    <script>
+      import '../scripts/theme';
+    </script>
+  </body>
+</html>

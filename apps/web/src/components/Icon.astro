@@ -1,0 +1,17 @@
+---
+/** A Lucide line icon (DESIGN.md §1.6: thin 1.5 px strokes), decorative unless labelled nearby. */
+import * as icons from 'lucide-static';
+
+type IconName = 'Sun' | 'Moon' | 'Lock' | 'ArrowUp' | 'Menu' | 'ArrowRight';
+interface Props {
+  name: IconName;
+  class?: string;
+}
+const { name, class: className = 'size-4' } = Astro.props;
+const svg = icons[name]
+  .replace('stroke-width="2"', 'stroke-width="1.5"')
+  .replace(/\s(width|height)="24"/g, '')
+  .replace('class="', `aria-hidden="true" focusable="false" class="${className} `);
+---
+
+<Fragment set:html={svg} />

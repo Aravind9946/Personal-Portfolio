@@ -1,5 +1,14 @@
 import { CircleAlert, CircleCheck, X } from 'lucide-react';
-import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from 'react';
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { cx } from './cx';
 
 type Tone = 'success' | 'error';
@@ -14,6 +23,15 @@ const ToastContext = createContext<((tone: Tone, message: string) => void) | nul
 /** Small messages after saving or publishing (DESIGN.md §4.4 "save toast"). Gone after 5 s. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  // Timers stop when the Studio unmounts, so no toast updates a page that is gone.
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      pending.forEach(clearTimeout);
+      pending.clear();
+    };
+  }, []);
   const dismiss = useCallback(
     (id: number) => setToasts((all) => all.filter((t) => t.id !== id)),
     [],
@@ -22,7 +40,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     (tone: Tone, message: string) => {
       const id = Date.now() + Math.random();
       setToasts((all) => [...all.slice(-2), { id, tone, message }]);
-      setTimeout(() => dismiss(id), 5000);
+      const timer = setTimeout(() => {
+        timers.current.delete(timer);
+        dismiss(id);
+      }, 5000);
+      timers.current.add(timer);
     },
     [dismiss],
   );

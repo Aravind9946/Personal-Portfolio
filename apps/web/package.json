@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro-check"
+    "typecheck": "astro-check",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
@@ -15,15 +16,20 @@
     "@portfolio/tokens": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.18.2",
+    "lucide-static": "^1.89.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
     "@portfolio/config": "workspace:*",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vite": "~6.4.6",
+    "vitest": "^3.2.7"
   }
 }

@@ -1,0 +1,81 @@
+---
+/**
+ * One page per side (docs/PLAN.md §8): the default side at `/`, the other at `/developer` or
+ * `/creator`. M15 builds the shell; the hero and sections arrive in M16 (Developer) and M17 (Creator).
+ */
+import type { SectionName, View } from '@portfolio/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadContent } from '../lib/content';
+import { defaultViewOf, isSectionVisible, otherView, viewLabels, viewPath, views } from '../lib/site';
+
+export async function getStaticPaths() {
+  const { content } = await loadContent();
+  const defaultView = defaultViewOf(content);
+  return views.map((view) => ({
+    params: { side: view === defaultView ? undefined : view },
+    props: { view },
+  }));
+}
+
+interface Props {
+  view: View;
+}
+const { view } = Astro.props;
+const { content } = await loadContent();
+const defaultView = defaultViewOf(content);
+const viewContent = content.views[view];
+const hero = viewContent.heroSection;
+const other = otherView(view);
+
+/** Page order per side (DESIGN.md §3 / §5); anchors match the nav links. */
+const sections: Record<View, { name: SectionName; id: string }[]> = {
+  developer: [
+    { name: 'about', id: 'about' },
+    { name: 'experience', id: 'experience' },
+    { name: 'skills', id: 'skills' },
+    { name: 'contact', id: 'contact' },
+  ],
+  creator: [
+    { name: 'about', id: 'about' },
+    { name: 'experience', id: 'experience' },
+    { name: 'selected_work', id: 'work' },
+    { name: 'before_after', id: 'before-after' },
+    { name: 'skills', id: 'skills' },
+    { name: 'contact', id: 'contact' },
+  ],
+};
+const shown = sections[view]
+  .filter((section) => isSectionVisible(content, view, section.name))
+  .map((section) => ({
+    ...section,
+    // The before/after block keeps its headings with the showcase itself.
+    text:
+      section.name === 'before_after'
+        ? (viewContent.beforeAfterShowcase ?? undefined)
+        : viewContent.sectionTexts[section.name],
+  }))
+  .filter((section) => section.name !== 'before_after' || section.text);
+---
+
+<BaseLayout content={content} view={view}>
+  <section class="container-site section-y" aria-labelledby="hero-heading">
+    {content.myProfile?.greetingText && <p class="t-eyebrow text-accent-text light:text-accent">{content.myProfile.greetingText}</p>}
+    <h1 id="hero-heading" class="mt-4 t-display text-text">{hero?.headlineText || content.myProfile?.fullName}</h1>
+    {hero?.introParagraph && <p class="mt-6 max-w-2xl t-body text-muted">{hero.introParagraph}</p>}
+    <p class="mt-8">
+      <a href={viewPath(other, defaultView)} class="t-small text-accent-text underline underline-offset-4 light:text-accent">
+        See the {viewLabels[other]} side
+      </a>
+    </p>
+  </section>
+  {
+    shown.map((section) => (
+      <section id={section.id} class="container-site section-y scroll-mt-(--nav-height)" aria-labelledby={`${section.id}-heading`}>
+        {section.text?.smallHeading && <p class="t-eyebrow text-accent-text light:text-accent">{section.text.smallHeading}</p>}
+        <h2 id={`${section.id}-heading`} class="mt-3 t-h2 text-text">
+          {section.text?.mainHeading || section.name}
+        </h2>
+      </section>
+    ))
+  }
+</BaseLayout>

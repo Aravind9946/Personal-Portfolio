@@ -236,6 +236,12 @@ Only **desktop (1440)** and **mobile (390)** are designed. Proposed breakpoints 
 
 Shared chrome: sticky **Nav** → sections → **Footer**. Body has the dark starfield (dark) or dot grid (light).
 
+**Built as (decisions, M15):** the side chosen in Settings ("default view") opens at `/`; the other side is at
+`/developer` or `/creator`, each with its own title, description, canonical link and share image. Theme on first
+visit follows Settings (`system` = the device), then the visitor's choice is remembered on this browser. Nav links
+for hidden sections are left out. The footer's Admin link opens the Studio sign-in page. A "Skip to content" link
+appears on keyboard focus. Below `lg` the nav shows only the logo and the theme button until the phone menu (M18).
+
 ### 3.1 Nav
 
 - **Logo** `✦ ARAVIND` (links to top).

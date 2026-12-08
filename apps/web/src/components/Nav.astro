@@ -1,0 +1,55 @@
+---
+/**
+ * Sticky nav (DESIGN.md §3.1): logo · centred links · theme button · "Connect".
+ * Scroll-spy and the scroll-progress bar come with the animations (M19); the phone menu with M18.
+ */
+import type { NavLink } from '../lib/site';
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  links: NavLink[];
+  showContact: boolean;
+}
+const { links, showContact } = Astro.props;
+const button =
+  'inline-flex h-10 items-center justify-center gap-2 rounded-sm px-4 t-button transition-[filter,transform] active:scale-[0.98] motion-reduce:active:scale-100';
+---
+
+<header
+  class="glass sticky top-0 z-40 border-b border-border"
+  style="height: var(--nav-height)"
+>
+  <nav aria-label="Main" class="container-site flex h-full items-center justify-between gap-6">
+    <a href="#top" class="rounded-sm" aria-label="ARAVIND, back to top"><Logo /></a>
+    <ul class="hidden items-center gap-1 lg:flex">
+      {
+        links.map((link, index) => (
+          <li>
+            <a
+              href={link.href}
+              data-nav-link
+              aria-current={index === 0 ? 'true' : undefined}
+              class="block rounded-full px-4 py-2 t-nav text-muted transition-colors hover:text-text aria-[current]:bg-surface-2 aria-[current]:text-accent-text light:aria-[current]:bg-accent-tint light:aria-[current]:text-accent"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+      {
+        showContact && (
+          <a
+            href="#contact"
+            class={`${button} bg-btn-primary text-btn-fg shadow-btn hover:brightness-105 max-lg:hidden`}
+          >
+            Connect
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</header>

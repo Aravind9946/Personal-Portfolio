@@ -2,3 +2,19 @@
 @import '@portfolio/tokens/fonts.css';
 @import '@portfolio/tokens/tokens.css';
 @import '@portfolio/tokens/theme.css';
+
+/*
+ * Page background (DESIGN.md §3): a still starfield in dark (`--stars` is transparent in light),
+ * the dot grid in light. The twinkle comes with the animations (M19).
+ */
+@utility bg-starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, var(--stars), transparent 60%),
+    radial-gradient(1px 1px at 68% 9%, var(--stars), transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 42%, var(--stars), transparent 60%),
+    radial-gradient(1px 1px at 86% 36%, var(--stars), transparent 60%),
+    radial-gradient(1px 1px at 22% 74%, var(--stars), transparent 60%),
+    radial-gradient(1.5px 1.5px at 57% 81%, var(--stars), transparent 60%),
+    radial-gradient(1px 1px at 93% 88%, var(--stars), transparent 60%);
+  background-size: 480px 480px;
+}

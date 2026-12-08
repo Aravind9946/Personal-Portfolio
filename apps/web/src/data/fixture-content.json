@@ -1,0 +1,1153 @@
+{
+  "websiteSettings": {
+    "websiteTitle": "Aravind",
+    "seoDescription": "",
+    "shareImageId": null,
+    "defaultTheme": "dark",
+    "defaultView": "developer",
+    "contactEmail": "[YOUR EMAIL]",
+    "footerText": "Built with care (and a little AI)",
+    "showOpenToWorkBadge": false,
+    "openToWorkBadgeText": "Open to developer roles",
+    "visibleSections": {
+      "creator.about": true,
+      "creator.skills": true,
+      "creator.contact": true,
+      "developer.about": true,
+      "developer.skills": true,
+      "developer.contact": true,
+      "creator.experience": true,
+      "creator.before_after": true,
+      "developer.experience": true,
+      "creator.selected_work": true
+    }
+  },
+  "socialMediaLinks": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "platformName": "github",
+      "buttonText": "GitHub",
+      "mobileButtonText": "GitHub",
+      "linkUrl": ""
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "platformName": "linkedin",
+      "buttonText": "LinkedIn",
+      "mobileButtonText": "LinkedIn",
+      "linkUrl": ""
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "platformName": "youtube",
+      "buttonText": "YouTube",
+      "mobileButtonText": "YouTube",
+      "linkUrl": ""
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "platformName": "instagram",
+      "buttonText": "Instagram",
+      "mobileButtonText": "Insta",
+      "linkUrl": ""
+    }
+  ],
+  "myProfile": {
+    "fullName": "Aravind",
+    "greetingText": "Hi, I'm Aravind.",
+    "profilePhotoId": null
+  },
+  "views": {
+    "developer": {
+      "heroSection": {
+        "headlineText": "I build with code.",
+        "introParagraph": "A software developer with 2.8 years of building ERP systems, Node.js apps and AI-assisted tools. Fast learner, database-minded, AI-native.",
+        "mainButtonText": "Explore my dev work",
+        "secondButtonText": "Let's connect",
+        "seoPageTitle": "",
+        "seoPageDescription": "A software developer with 2.8 years of building ERP systems, Node.js apps and AI-assisted tools. Fast learner, database-minded, AI-native.",
+        "shareImageId": null,
+        "rotatingWords": [
+          "Node.js developer",
+          "SQL problem-solver",
+          "AI-native builder",
+          "DevOps tinkerer"
+        ],
+        "heroNumbers": [
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "numberValue": "2.8",
+            "numberSuffix": "yrs",
+            "labelText": "Professional experience"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000006",
+            "numberValue": "15",
+            "numberSuffix": "+",
+            "labelText": "Tools & technologies"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000007",
+            "numberValue": "[N]",
+            "numberSuffix": "+",
+            "labelText": "Node.js projects"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000008",
+            "numberValue": "3",
+            "numberSuffix": "",
+            "labelText": "AI assistants, daily"
+          }
+        ]
+      },
+      "sectionTexts": {
+        "about": {
+          "smallHeading": "ABOUT THE DEVELOPER",
+          "mainHeading": "Developer by profession.\nCurious by nature.",
+          "paragraphs": [
+            "I'm a software developer at RealSoft, where I work across the stack of an ERP product: the screens people use every day, and the SQL underneath that keeps them fast and correct. Outside work I build Node.js projects, and that's where I want to grow.",
+            "In the AI era, the language is no longer the limit. I pick up new stacks quickly and use ChatGPT, Claude and Gemini every day, both to ship faster and to build AI features into real products."
+          ],
+          "extraDetails": {
+            "terminalTitle": "aravind@portfolio: ~ (click a command)"
+          }
+        },
+        "experience": {
+          "smallHeading": "EXPERIENCE",
+          "mainHeading": "Where I've been building",
+          "paragraphs": [],
+          "extraDetails": {}
+        },
+        "skills": {
+          "smallHeading": "SKILLS",
+          "mainHeading": "My dev toolkit, always growing",
+          "paragraphs": [],
+          "extraDetails": {}
+        },
+        "contact": {
+          "smallHeading": "CONNECT",
+          "mainHeading": "Code or camera,\nlet's make it\ntogether.",
+          "paragraphs": [],
+          "extraDetails": {
+            "messagePlaceholder": "Tell me about the role, the stack and your team…"
+          }
+        }
+      },
+      "workExperience": [
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "jobTitle": "Software Developer",
+          "companyName": "RealSoft",
+          "companyNote": "Formerly Coral Business Solution",
+          "extraInfo": "ERP software",
+          "shortDescription": "",
+          "badgeText": "",
+          "startDate": null,
+          "endDate": null,
+          "isCurrentJob": true,
+          "isOpenByDefault": true,
+          "highlights": [
+            {
+              "id": "00000000-0000-4000-8000-000000000010",
+              "title": "Front end",
+              "description": "ERP screens and modules in HTML, CSS, JavaScript and jQuery."
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000011",
+              "title": "SQL functions behind APIs",
+              "description": "Writing the database functions the application's APIs call."
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000012",
+              "title": "Complex data work",
+              "description": "Heavy queries, reports and business logic in SQL."
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000013",
+              "title": "Database operations",
+              "description": "Managing DB servers, backups, and querying across two integrated databases."
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "jobTitle": "Independent builder",
+          "companyName": "",
+          "companyNote": "Node.js & AI projects",
+          "extraInfo": "Node.js · AI integrations · DevOps",
+          "shortDescription": "",
+          "badgeText": "",
+          "startDate": null,
+          "endDate": null,
+          "isCurrentJob": true,
+          "isOpenByDefault": false,
+          "highlights": []
+        }
+      ],
+      "skills": {
+        "scrollingRow1": [
+          {
+            "id": "00000000-0000-4000-8000-000000000015",
+            "skillName": "HTML",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000016",
+            "skillName": "CSS",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000017",
+            "skillName": "jQuery",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000018",
+            "skillName": "SQL",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000019",
+            "skillName": "PostgreSQL",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000020",
+            "skillName": "MongoDB",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000021",
+            "skillName": "NoSQL",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000022",
+            "skillName": "GitHub Actions",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000023",
+            "skillName": "Node.js",
+            "description": "My main focus for personal projects and APIs.",
+            "showAsCard": true,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000024",
+            "skillName": "Express",
+            "description": "Routing, middleware and REST services.",
+            "showAsCard": true,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000025",
+            "skillName": "Bun.js",
+            "description": "A fast runtime I use for newer projects.",
+            "showAsCard": true,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000026",
+            "skillName": "JavaScript",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          }
+        ],
+        "scrollingRow2": [
+          {
+            "id": "00000000-0000-4000-8000-000000000027",
+            "skillName": "REST APIs",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000028",
+            "skillName": "Hosting",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000029",
+            "skillName": "ChatGPT",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000030",
+            "skillName": "Claude",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000031",
+            "skillName": "Gemini",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000032",
+            "skillName": "CI/CD",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000033",
+            "skillName": "Deployment",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000034",
+            "skillName": "DB Backups",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          }
+        ],
+        "skillGroups": [
+          {
+            "id": "00000000-0000-4000-8000-000000000035",
+            "groupName": "Backend",
+            "introText": "Where I want to go deepest: APIs and services in JavaScript runtimes.",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000023",
+                "skillName": "Node.js",
+                "description": "My main focus for personal projects and APIs.",
+                "showAsCard": true,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000024",
+                "skillName": "Express",
+                "description": "Routing, middleware and REST services.",
+                "showAsCard": true,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000025",
+                "skillName": "Bun.js",
+                "description": "A fast runtime I use for newer projects.",
+                "showAsCard": true,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000027",
+                "skillName": "REST APIs",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000036",
+            "groupName": "Frontend",
+            "introText": "",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000015",
+                "skillName": "HTML",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000016",
+                "skillName": "CSS",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000017",
+                "skillName": "jQuery",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000026",
+                "skillName": "JavaScript",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000037",
+            "groupName": "Databases",
+            "introText": "",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000018",
+                "skillName": "SQL",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000019",
+                "skillName": "PostgreSQL",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000020",
+                "skillName": "MongoDB",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000021",
+                "skillName": "NoSQL",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000034",
+                "skillName": "DB Backups",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000038",
+            "groupName": "DevOps",
+            "introText": "",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000022",
+                "skillName": "GitHub Actions",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000028",
+                "skillName": "Hosting",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000032",
+                "skillName": "CI/CD",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000033",
+                "skillName": "Deployment",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000039",
+            "groupName": "AI tools",
+            "introText": "",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000029",
+                "skillName": "ChatGPT",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000030",
+                "skillName": "Claude",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000031",
+                "skillName": "Gemini",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "devProjects": [],
+      "creativeWorks": [],
+      "beforeAfterShowcase": null,
+      "aboutTerminalCommands": [
+        {
+          "id": "00000000-0000-4000-8000-000000000040",
+          "commandText": "whoami",
+          "outputLines": [
+            "Aravind — software developer, 2.8 years",
+            "Node.js by choice · SQL by experience"
+          ],
+          "isShownFirst": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000041",
+          "commandText": "cat experience",
+          "outputLines": [],
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000042",
+          "commandText": "ls stack",
+          "outputLines": [],
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000043",
+          "commandText": "ai --tools",
+          "outputLines": [],
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000044",
+          "commandText": "cat goals",
+          "outputLines": [],
+          "isShownFirst": false
+        }
+      ],
+      "creatorLinks": [],
+      "creatorPassions": []
+    },
+    "creator": {
+      "heroSection": {
+        "headlineText": "I tell stories.",
+        "introParagraph": "Singer, actor and filmmaker. I make reels, ads and short films, blend AI shots with real footage for cinematic VFX, and explain science in Malayalam.",
+        "mainButtonText": "Explore my creative work",
+        "secondButtonText": "Let's connect",
+        "seoPageTitle": "",
+        "seoPageDescription": "Singer, actor and filmmaker. I make reels, ads and short films, blend AI shots with real footage for cinematic VFX, and explain science in Malayalam.",
+        "shareImageId": null,
+        "rotatingWords": [
+          "Singer",
+          "Filmmaker",
+          "AI video artist",
+          "Actor"
+        ],
+        "heroNumbers": [
+          {
+            "id": "00000000-0000-4000-8000-000000000045",
+            "numberValue": "[N]",
+            "numberSuffix": "+",
+            "labelText": "Songs posted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000046",
+            "numberValue": "[N]",
+            "numberSuffix": "+",
+            "labelText": "Reels & short films"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000047",
+            "numberValue": "[N]",
+            "numberSuffix": "+",
+            "labelText": "Brands as freelancer"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000048",
+            "numberValue": "1",
+            "numberSuffix": "",
+            "labelText": "Science channel (Malayalam)"
+          }
+        ]
+      },
+      "sectionTexts": {
+        "about": {
+          "smallHeading": "ABOUT THE CREATOR",
+          "mainHeading": "I sing, act, shoot\nand build worlds with AI.",
+          "paragraphs": [
+            "From school and college stages to reels, ads and short films, I've always been making something. Today I blend real footage with AI-generated shots and rich VFX to make videos that feel cinematic.",
+            "I also explain science to people, in Malayalam, through my YouTube channel and blog. Astronomy is the part I never stop looking up at."
+          ],
+          "extraDetails": {
+            "passionsTitle": "Tap a passion",
+            "nowSingingLabel": "Now singing",
+            "nowSingingCredits": "Vocals by Aravind · recorded in BandLab"
+          }
+        },
+        "experience": {
+          "smallHeading": "CREATIVE JOURNEY",
+          "mainHeading": "From festival stages to brand films",
+          "paragraphs": [],
+          "extraDetails": {}
+        },
+        "selected_work": {
+          "smallHeading": "SELECTED WORK",
+          "mainHeading": "Made to be watched",
+          "paragraphs": [],
+          "extraDetails": {}
+        },
+        "skills": {
+          "smallHeading": "CREATIVE TOOLKIT",
+          "mainHeading": "Tools behind the films and music",
+          "paragraphs": [],
+          "extraDetails": {}
+        },
+        "contact": {
+          "smallHeading": "CONNECT",
+          "mainHeading": "Code or camera,\nlet's make it\ntogether.",
+          "paragraphs": [],
+          "extraDetails": {
+            "messagePlaceholder": "Tell me about the creative role and your team…"
+          }
+        }
+      },
+      "workExperience": [
+        {
+          "id": "00000000-0000-4000-8000-000000000049",
+          "jobTitle": "Freelance creator for brands",
+          "companyName": "",
+          "companyNote": "",
+          "extraInfo": "",
+          "shortDescription": "Advertisements, reels, logo launch videos and product videos for multiple companies, from concept to final edit.",
+          "badgeText": "Freelance",
+          "startDate": null,
+          "endDate": null,
+          "isCurrentJob": false,
+          "isOpenByDefault": true,
+          "highlights": []
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000050",
+          "jobTitle": "AI filmmaker & VFX",
+          "companyName": "",
+          "companyNote": "",
+          "extraInfo": "",
+          "shortDescription": "Integrating AI-generated video into real footage to make cinematic films with rich VFX.",
+          "badgeText": "Now",
+          "startDate": null,
+          "endDate": null,
+          "isCurrentJob": false,
+          "isOpenByDefault": true,
+          "highlights": []
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000051",
+          "jobTitle": "Actor & creator in reels",
+          "companyName": "",
+          "companyNote": "",
+          "extraInfo": "",
+          "shortDescription": "Acted in and created many short-story reels; edited many videos along the way.",
+          "badgeText": "Social media",
+          "startDate": null,
+          "endDate": null,
+          "isCurrentJob": false,
+          "isOpenByDefault": true,
+          "highlights": []
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000052",
+          "jobTitle": "Singer on social media",
+          "companyName": "",
+          "companyNote": "",
+          "extraInfo": "",
+          "shortDescription": "Sang many songs and shared them with my audience online.",
+          "badgeText": "Music",
+          "startDate": null,
+          "endDate": null,
+          "isCurrentJob": false,
+          "isOpenByDefault": true,
+          "highlights": []
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000053",
+          "jobTitle": "School & college stages",
+          "companyName": "",
+          "companyNote": "",
+          "extraInfo": "",
+          "shortDescription": "Singing and acting at school and college festivals throughout my education.",
+          "badgeText": "Where it began",
+          "startDate": null,
+          "endDate": null,
+          "isCurrentJob": false,
+          "isOpenByDefault": true,
+          "highlights": []
+        }
+      ],
+      "skills": {
+        "scrollingRow1": [
+          {
+            "id": "00000000-0000-4000-8000-000000000054",
+            "skillName": "Science",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000055",
+            "skillName": "Singing",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000056",
+            "skillName": "Acting",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000057",
+            "skillName": "Reels",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000058",
+            "skillName": "Short films",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000059",
+            "skillName": "Ads",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000060",
+            "skillName": "AI video",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "skillName": "VFX",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000062",
+            "skillName": "Photography",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "warm"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000063",
+            "skillName": "Drawing",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000064",
+            "skillName": "Astronomy",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "normal"
+          }
+        ],
+        "scrollingRow2": [
+          {
+            "id": "00000000-0000-4000-8000-000000000065",
+            "skillName": "Kling",
+            "description": "Cinematic AI video shots.",
+            "showAsCard": true,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000066",
+            "skillName": "Flow",
+            "description": "AI filmmaking scenes.",
+            "showAsCard": true,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000067",
+            "skillName": "Magi",
+            "description": "AI video generation.",
+            "showAsCard": true,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000068",
+            "skillName": "Seedream",
+            "description": "AI image generation.",
+            "showAsCard": true,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000069",
+            "skillName": "ElevenLabs",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000070",
+            "skillName": "BandLab",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000071",
+            "skillName": "CapCut",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000072",
+            "skillName": "GPT",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000073",
+            "skillName": "Gemini",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000074",
+            "skillName": "Claude",
+            "description": "",
+            "showAsCard": false,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000075",
+            "skillName": "Higgsfield",
+            "description": "My hub for AI photo and video generation.",
+            "showAsCard": true,
+            "chipColour": "tinted"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000076",
+            "skillName": "Seedance",
+            "description": "AI video generation.",
+            "showAsCard": true,
+            "chipColour": "tinted"
+          }
+        ],
+        "skillGroups": [
+          {
+            "id": "00000000-0000-4000-8000-000000000077",
+            "groupName": "AI video & image",
+            "introText": "Generating shots and stills on Higgsfield, then blending them into real footage.",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000065",
+                "skillName": "Kling",
+                "description": "Cinematic AI video shots.",
+                "showAsCard": true,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000066",
+                "skillName": "Flow",
+                "description": "AI filmmaking scenes.",
+                "showAsCard": true,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000067",
+                "skillName": "Magi",
+                "description": "AI video generation.",
+                "showAsCard": true,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000068",
+                "skillName": "Seedream",
+                "description": "AI image generation.",
+                "showAsCard": true,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000075",
+                "skillName": "Higgsfield",
+                "description": "My hub for AI photo and video generation.",
+                "showAsCard": true,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000076",
+                "skillName": "Seedance",
+                "description": "AI video generation.",
+                "showAsCard": true,
+                "chipColour": "tinted"
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000078",
+            "groupName": "Voice & music",
+            "introText": "",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000069",
+                "skillName": "ElevenLabs",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000070",
+                "skillName": "BandLab",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "tinted"
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000079",
+            "groupName": "Editing & VFX",
+            "introText": "",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000071",
+                "skillName": "CapCut",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "tinted"
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000080",
+            "groupName": "AI assistants",
+            "introText": "",
+            "skills": [
+              {
+                "id": "00000000-0000-4000-8000-000000000072",
+                "skillName": "GPT",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000073",
+                "skillName": "Gemini",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "tinted"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000074",
+                "skillName": "Claude",
+                "description": "",
+                "showAsCard": false,
+                "chipColour": "tinted"
+              }
+            ]
+          }
+        ]
+      },
+      "devProjects": [],
+      "creativeWorks": [
+        {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "workType": "ad",
+          "title": "[BRAND] product video",
+          "creditsText": "Freelance · concept, shoot, edit",
+          "videoFileId": null,
+          "thumbnailImageId": null,
+          "audioFileId": null,
+          "externalVideoUrl": "",
+          "placeholderColourStart": "#141F4D",
+          "placeholderColourEnd": "#7839E8",
+          "isNowSinging": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000082",
+          "workType": "ad",
+          "title": "[BRAND] logo launch",
+          "creditsText": "Freelance · motion & VFX",
+          "videoFileId": null,
+          "thumbnailImageId": null,
+          "audioFileId": null,
+          "externalVideoUrl": "",
+          "placeholderColourStart": "#121A34",
+          "placeholderColourEnd": "#4D44DF",
+          "isNowSinging": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000083",
+          "workType": "reel",
+          "title": "[REEL TITLE]",
+          "creditsText": "Actor & creator · short story",
+          "videoFileId": null,
+          "thumbnailImageId": null,
+          "audioFileId": null,
+          "externalVideoUrl": "",
+          "placeholderColourStart": "#1F1948",
+          "placeholderColourEnd": "#D42777",
+          "isNowSinging": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000084",
+          "workType": "short_film",
+          "title": "[SHORT FILM TITLE]",
+          "creditsText": "Writer, actor, editor",
+          "videoFileId": null,
+          "thumbnailImageId": null,
+          "audioFileId": null,
+          "externalVideoUrl": "",
+          "placeholderColourStart": "#0F1B33",
+          "placeholderColourEnd": "#397FF1",
+          "isNowSinging": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000085",
+          "workType": "ai_film",
+          "title": "[AI FILM TITLE]",
+          "creditsText": "AI shots + real footage + VFX",
+          "videoFileId": null,
+          "thumbnailImageId": null,
+          "audioFileId": null,
+          "externalVideoUrl": "",
+          "placeholderColourStart": "#472D9B",
+          "placeholderColourEnd": "#08B1D2",
+          "isNowSinging": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000086",
+          "workType": "song",
+          "title": "[SONG TITLE] — cover",
+          "creditsText": "Vocals · BandLab",
+          "videoFileId": null,
+          "thumbnailImageId": null,
+          "audioFileId": null,
+          "externalVideoUrl": "",
+          "placeholderColourStart": "#2D225E",
+          "placeholderColourEnd": "#A252EF",
+          "isNowSinging": true
+        }
+      ],
+      "beforeAfterShowcase": {
+        "smallHeading": "Drag to compare",
+        "mainHeading": "Real footage → cinematic AI + VFX",
+        "description": "I shoot the real scene, generate shots with AI video tools, then composite them into one cinematic film.",
+        "beforeImageId": null,
+        "afterImageId": null,
+        "beforeCaption": "[RAW FOOTAGE]",
+        "afterCaption": "[AI + VFX FINAL]"
+      },
+      "aboutTerminalCommands": [],
+      "creatorLinks": [
+        {
+          "id": "00000000-0000-4000-8000-000000000087",
+          "linkType": "youtube_channel",
+          "title": "[CHANNEL NAME]",
+          "subtitle": "YouTube · science in Malayalam",
+          "linkUrl": ""
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000088",
+          "linkType": "blog",
+          "title": "[BLOG NAME]",
+          "subtitle": "Science blog",
+          "linkUrl": ""
+        }
+      ],
+      "creatorPassions": [
+        {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "passionName": "Singing",
+          "description": "Many songs sung and shared on social media; music is home.",
+          "isShownFirst": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000090",
+          "passionName": "Instruments",
+          "description": "",
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000091",
+          "passionName": "Acting",
+          "description": "",
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000092",
+          "passionName": "Filmmaking",
+          "description": "",
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000093",
+          "passionName": "AI + VFX",
+          "description": "",
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000094",
+          "passionName": "Photography",
+          "description": "",
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000095",
+          "passionName": "Drawing",
+          "description": "",
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000096",
+          "passionName": "Science",
+          "description": "",
+          "isShownFirst": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000097",
+          "passionName": "Astronomy",
+          "description": "",
+          "isShownFirst": false
+        }
+      ]
+    }
+  },
+  "uploadedFiles": {}
+}

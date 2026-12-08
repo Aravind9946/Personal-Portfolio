@@ -1,0 +1,25 @@
+---
+/**
+ * Theme button (DESIGN.md §3.1): ☀ in dark (switches to light), ☾ in light. The click handler and
+ * label live in src/scripts/theme.ts; the icon follows `data-theme` through CSS.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Switch theme"
+  class:list={[
+    'grid size-10 shrink-0 place-items-center rounded-sm border border-border text-text transition-colors hover:border-border-strong max-lg:size-12 max-lg:rounded-md',
+    className,
+  ]}
+>
+  <span class="light:hidden"><Icon name="Sun" class="size-[18px]" /></span>
+  <span class="hidden light:inline"><Icon name="Moon" class="size-[18px]" /></span>
+</button>

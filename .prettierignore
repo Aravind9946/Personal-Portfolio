@@ -7,3 +7,5 @@ coverage
 design
 apps/api/drizzle
 apps/api/uploads
+# Written by apps/api/src/modules/public/web-fixture.test.ts
+apps/web/src/data/fixture-content.json
