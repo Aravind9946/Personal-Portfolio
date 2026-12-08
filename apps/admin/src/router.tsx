@@ -7,14 +7,26 @@ import { sessionQuery } from './lib/queries/session';
 import { safeNextPath } from './lib/safe-next';
 import { About } from './routes/About';
 import { ComingSoon } from './routes/ComingSoon';
+import { CreativeMedia } from './routes/CreativeMedia';
 import { Experience } from './routes/Experience';
 import { ExperienceEntryPage } from './routes/ExperienceEntry';
+import { MediaLibrary } from './routes/MediaLibrary';
 import { Overview } from './routes/Overview';
 import { ProfileHero } from './routes/ProfileHero';
+import { Projects } from './routes/Projects';
 import { SignIn } from './routes/SignIn';
+import { Skills } from './routes/Skills';
 
 /** Pages that exist; the other sidebar links show "Coming soon" until their milestone. */
-const built = new Set<string>(['/', '/profile-and-hero', '/about', '/experience']);
+const built = new Set<string>([
+  '/',
+  '/profile-and-hero',
+  '/about',
+  '/experience',
+  '/skills',
+  '/projects',
+  '/creative-and-media',
+]);
 
 /**
  * Route table. The signed-in area checks the session first and sends visitors to
@@ -56,6 +68,10 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
         { path: 'experience', element: <Experience /> },
         { path: 'experience/new', element: <ExperienceEntryPage /> },
         { path: 'experience/:id', element: <ExperienceEntryPage /> },
+        { path: 'skills', element: <Skills /> },
+        { path: 'projects', element: <Projects /> },
+        { path: 'creative-and-media', element: <CreativeMedia /> },
+        { path: 'media-library', element: <MediaLibrary /> },
         ...navItems
           .filter((item) => !built.has(item.path))
           .map((item) => ({

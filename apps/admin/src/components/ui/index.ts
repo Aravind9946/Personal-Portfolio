@@ -13,3 +13,4 @@ export { ToastProvider, useToast } from './Toast';
 export { ConfirmDialog } from './ConfirmDialog';
 export { Select } from './Select';
 export { Textarea } from './Textarea';
+export { Modal } from './Modal';

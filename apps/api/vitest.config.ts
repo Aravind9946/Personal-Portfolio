@@ -7,5 +7,7 @@ export default defineConfig({
     globalSetup: ['./src/test/global-setup.ts'],
     // Test files share one database, so run them one at a time.
     fileParallelism: false,
+    // Signing in hashes a password on purpose slowly; `pnpm test` also runs the other workspaces.
+    hookTimeout: 30_000,
   },
 });

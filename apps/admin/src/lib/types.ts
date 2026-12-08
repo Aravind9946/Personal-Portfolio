@@ -1,10 +1,12 @@
 import type {
+  ChipColour,
   CreatorLinkType,
   FileType,
   PublishStatus,
   SectionName,
   ThemeChoice,
   View,
+  WorkType,
 } from '@portfolio/shared';
 
 /** Shapes the admin API returns (database columns in camelCase; docs/PLAN.md §5). */
@@ -69,6 +71,57 @@ export interface Skill {
   id: string;
   view: View;
   skillName: string;
+  description?: string;
+  skillGroupId?: string | null;
+  scrollingRow?: 1 | 2 | null;
+  showAsCard?: boolean;
+  chipColour?: ChipColour;
+}
+
+export interface SkillGroup {
+  id: string;
+  view: View;
+  groupName: string;
+  introText: string;
+}
+
+export interface DevProject {
+  id: string;
+  projectTitle: string;
+  urlName: string;
+  shortSummary: string;
+  fullDetails: string;
+  technologiesUsed: string[];
+  sourceCodeUrl: string;
+  liveDemoUrl: string;
+  coverImageId: string | null;
+  isFeatured: boolean;
+  publishStatus: PublishStatus;
+}
+
+export interface CreativeWork {
+  id: string;
+  workType: WorkType;
+  title: string;
+  creditsText: string;
+  videoFileId: string | null;
+  thumbnailImageId: string | null;
+  audioFileId: string | null;
+  externalVideoUrl: string;
+  placeholderColourStart: string | null;
+  placeholderColourEnd: string | null;
+  isNowSinging: boolean;
+  publishStatus: PublishStatus;
+}
+
+export interface BeforeAfterShowcase {
+  smallHeading: string;
+  mainHeading: string;
+  description: string;
+  beforeImageId: string | null;
+  afterImageId: string | null;
+  beforeCaption: string;
+  afterCaption: string;
 }
 
 export interface WorkExperience {

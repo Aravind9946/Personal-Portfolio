@@ -6,7 +6,7 @@ import { apiFetch } from '../../lib/api';
 import { json, queries } from '../../lib/queries/content';
 import type { HeroSection } from '../../lib/types';
 import { FormCard } from '../forms/FormCard';
-import { ImagePicker } from '../forms/ImagePicker';
+import { ImagePicker } from '../forms/MediaPicker';
 import { StringListEditor } from '../forms/StringListEditor';
 import { useSaveForm } from '../forms/use-save-form';
 import { Button, Field, Input, Select, Textarea } from '../ui';

@@ -31,3 +31,16 @@ export function formatCompany(job: WorkExperience): string {
   if (!note) return job.companyName;
   return `${job.companyName} (${note.charAt(0).toLowerCase()}${note.slice(1)})`;
 }
+
+/** 2048 → "2 KB", 5_400_000 → "5.1 MB". */
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  const units = ['KB', 'MB', 'GB'];
+  let value = bytes / 1024;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit += 1;
+  }
+  return `${value >= 10 || Number.isInteger(value) ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
+}

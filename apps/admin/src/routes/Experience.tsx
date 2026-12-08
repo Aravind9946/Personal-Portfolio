@@ -1,7 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { SectionTextForm } from '../components/forms/SectionTextForm';
 import { SortableList } from '../components/forms/SortableList';
+import { UnsavedChangesDialog } from '../components/forms/UnsavedChangesDialog';
+import { useUnsavedChangesGuard } from '../lib/forms';
 import { useView, ViewTabs } from '../components/forms/ViewTabs';
 import { PageHeader } from '../components/layout/PageHeader';
 import { buttonClasses, Card, useToast } from '../components/ui';
@@ -17,6 +21,8 @@ export function Experience() {
   const toast = useToast();
   const query = queries.workExperience(view);
   const { data: jobs = [], isPending } = useQuery(query);
+  const [textDirty, setTextDirty] = useState(false);
+  const blocker = useUnsavedChangesGuard(textDirty);
 
   const reorder = async (next: WorkExperience[]) => {
     const before = jobs;
@@ -48,6 +54,14 @@ export function Experience() {
       <div className="flex justify-end">
         <ViewTabs view={view} onChange={setView} />
       </div>
+      <SectionTextForm
+        key={view}
+        view={view}
+        sectionName="experience"
+        title={view === 'developer' ? 'Experience section' : 'Creative journey section'}
+        onDirtyChange={setTextDirty}
+      />
+      <UnsavedChangesDialog blocker={blocker} />
       <Card>
         <h2 className="t-card-title text-text">
           {view === 'developer' ? 'Experience' : 'Creative journey'}

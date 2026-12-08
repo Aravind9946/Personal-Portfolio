@@ -112,7 +112,30 @@ function freshContent() {
       ],
       'creator-links': [],
       'creator-passions': [],
+      'skill-groups': [
+        { id: id(40), view: 'developer', groupName: 'Backend', introText: 'APIs and services.' },
+      ],
+      'dev-projects': [],
+      'creative-works': [
+        {
+          id: id(50),
+          workType: 'song',
+          title: 'Old cover',
+          creditsText: 'Vocals · BandLab',
+          videoFileId: null,
+          thumbnailImageId: null,
+          audioFileId: null,
+          externalVideoUrl: '',
+          placeholderColourStart: null,
+          placeholderColourEnd: null,
+          isNowSinging: true,
+          publishStatus: 'live',
+        },
+      ],
     } as Record<string, Record<string, unknown>[]>,
+    showcase: null as Record<string, unknown> | null,
+    /** Where each file is used on the site (DELETE answers 409 for these). */
+    fileUsage: {} as Record<string, string[]>,
     files: [] as Record<string, unknown>[],
     latestPublish: null as Record<string, unknown> | null,
     lastPublishedAt: null as string | null,
@@ -216,6 +239,21 @@ export const handlers = [
     fakeApi.content.skills.push(skill);
     return HttpResponse.json(skill, { status: 201 });
   }),
+  admin('put', '/skills/reorder', ({ body }) => {
+    const ids = (body as { ids: string[] }).ids;
+    fakeApi.content.skills.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+    return new HttpResponse(null, { status: 204 });
+  }),
+  admin('patch', '/skills/:id', ({ params, body }) => {
+    const skill = fakeApi.content.skills.find((s) => s.id === params.id);
+    if (!skill)
+      return HttpResponse.json(
+        { error: { code: 'NOT_FOUND', message: 'Not found.' } },
+        { status: 404 },
+      );
+    Object.assign(skill, body);
+    return HttpResponse.json(skill);
+  }),
   admin('delete', '/skills/:id', ({ params }) => {
     fakeApi.content.skills = fakeApi.content.skills.filter((s) => s.id !== params.id);
     return new HttpResponse(null, { status: 204 });
@@ -298,13 +336,29 @@ export const handlers = [
     ];
     return HttpResponse.json(saved);
   }),
-  ...['about-terminal-commands', 'creator-links', 'creator-passions'].flatMap((resource) => {
+  ...[
+    'about-terminal-commands',
+    'creator-links',
+    'creator-passions',
+    'skill-groups',
+    'dev-projects',
+    'creative-works',
+  ].flatMap((resource) => {
     const rows = () => fakeApi.content.lists[resource]!;
+    // Like the API's `exclusiveFlag`: only one "Now singing" work.
+    const keepOneNowSinging = (row: Record<string, unknown>) => {
+      if (resource !== 'creative-works' || row.isNowSinging !== true) return;
+      for (const other of rows()) if (other !== row) other.isNowSinging = false;
+    };
     return [
-      admin('get', `/${resource}`, () => HttpResponse.json({ items: rows() })),
+      admin('get', `/${resource}`, ({ url }) => {
+        const view = url.searchParams.get('view');
+        return HttpResponse.json({ items: rows().filter((row) => !view || row.view === view) });
+      }),
       admin('post', `/${resource}`, ({ body }) => {
         const row = { id: id(fakeApi.content.nextId++), ...(body as object) };
         rows().push(row);
+        keepOneNowSinging(row);
         return HttpResponse.json(row, { status: 201 });
       }),
       admin('put', `/${resource}/reorder`, ({ body }) => {
@@ -320,6 +374,7 @@ export const handlers = [
             { status: 404 },
           );
         Object.assign(row, body);
+        keepOneNowSinging(row);
         return HttpResponse.json(row);
       }),
       admin('delete', `/${resource}/:id`, ({ params }) => {
@@ -330,10 +385,52 @@ export const handlers = [
   }),
   admin('get', '/uploaded-files', ({ url }) => {
     const fileType = url.searchParams.get('fileType');
-    const items = fakeApi.content.files
-      .filter((f) => f.uploadStatus === 'ready' && (!fileType || f.fileType === fileType))
+    const search = url.searchParams.get('search')?.toLowerCase();
+    const limit = Number(url.searchParams.get('limit') ?? 30);
+    const start = Number(url.searchParams.get('cursor') ?? 0);
+    const all = fakeApi.content.files
+      .filter(
+        (f) =>
+          f.uploadStatus === 'ready' &&
+          (!fileType || f.fileType === fileType) &&
+          (!search || String(f.originalFileName).toLowerCase().includes(search)),
+      )
       .reverse();
-    return HttpResponse.json({ items, nextCursor: null });
+    const items = all.slice(start, start + limit);
+    const nextCursor = start + limit < all.length ? String(start + limit) : null;
+    return HttpResponse.json({ items, nextCursor });
+  }),
+  admin('patch', '/uploaded-files/:id', ({ params, body }) => {
+    const file = fakeApi.content.files.find((f) => f.id === params.id);
+    if (!file)
+      return HttpResponse.json(
+        { error: { code: 'NOT_FOUND', message: 'Not found.' } },
+        { status: 404 },
+      );
+    Object.assign(file, body);
+    return HttpResponse.json(file);
+  }),
+  admin('delete', '/uploaded-files/:id', ({ params }) => {
+    const usedIn = fakeApi.content.fileUsage[params.id!] ?? [];
+    if (usedIn.length > 0) {
+      return HttpResponse.json(
+        {
+          error: {
+            code: 'FILE_IN_USE',
+            message: 'This file is used on the website.',
+            fields: { usedIn },
+          },
+        },
+        { status: 409 },
+      );
+    }
+    fakeApi.content.files = fakeApi.content.files.filter((f) => f.id !== params.id);
+    return new HttpResponse(null, { status: 204 });
+  }),
+  admin('get', '/before-after-showcase', () => HttpResponse.json(fakeApi.content.showcase)),
+  admin('put', '/before-after-showcase', ({ body }) => {
+    fakeApi.content.showcase = body as Record<string, unknown>;
+    return HttpResponse.json(body as Record<string, unknown>);
   }),
   admin('get', '/uploaded-files/:id', ({ params }) => {
     const file = fakeApi.content.files.find((f) => f.id === params.id);
@@ -408,3 +505,29 @@ export const handlers = [
 ];
 
 export const server = setupServer(...handlers);
+
+/** Puts a ready file in the fake library and returns it. */
+export function addReadyFile(
+  originalFileName: string,
+  fileType: 'image' | 'video' | 'audio' = 'image',
+  extra: Record<string, unknown> = {},
+) {
+  const fileId = id(fakeApi.content.nextId++);
+  const fileFormat = { image: 'image/png', video: 'video/mp4', audio: 'audio/mpeg' }[fileType];
+  const file = {
+    id: fileId,
+    fileType,
+    fileFormat,
+    originalFileName,
+    fileSizeBytes: 2048,
+    widthPx: fileType === 'image' ? 1200 : null,
+    heightPx: fileType === 'image' ? 800 : null,
+    altText: '',
+    uploadStatus: 'ready',
+    url: `http://localhost:4000/media/${fileId}`,
+    createdAt: '2026-12-01T10:00:00.000Z',
+    ...extra,
+  };
+  fakeApi.content.files.push(file);
+  return file;
+}

@@ -5,7 +5,7 @@ import { apiFetch } from '../../lib/api';
 import { json, queries } from '../../lib/queries/content';
 import type { MyProfile } from '../../lib/types';
 import { FormCard } from '../forms/FormCard';
-import { ImagePicker } from '../forms/ImagePicker';
+import { ImagePicker } from '../forms/MediaPicker';
 import { useSaveForm } from '../forms/use-save-form';
 import { Field, Input } from '../ui';
 

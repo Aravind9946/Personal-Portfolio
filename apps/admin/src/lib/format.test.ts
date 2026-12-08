@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCompany, formatPeriod, formatPublishedAt } from './format';
+import { formatBytes, formatCompany, formatPeriod, formatPublishedAt } from './format';
 import type { WorkExperience } from './types';
 
 const job = (change: Partial<WorkExperience>): WorkExperience => ({
@@ -51,5 +51,15 @@ describe('formatCompany', () => {
       'Node.js & AI projects',
     );
     expect(formatCompany(job({ companyName: 'Acme' }))).toBe('Acme');
+  });
+});
+
+describe('formatBytes', () => {
+  it('uses the largest unit that fits', () => {
+    expect(formatBytes(512)).toBe('512 B');
+    expect(formatBytes(2048)).toBe('2 KB');
+    expect(formatBytes(1536)).toBe('1.5 KB');
+    expect(formatBytes(5.4 * 1024 * 1024)).toBe('5.4 MB');
+    expect(formatBytes(25 * 1024 * 1024)).toBe('25 MB');
   });
 });

@@ -60,7 +60,7 @@ describe('admin shell', () => {
     await user.click(await screen.findByRole('button', { name: 'Open menu' }));
     const drawer = screen.getByRole('dialog', { name: 'Menu' });
     await user.click(within(drawer).getByRole('link', { name: 'Skills' }));
-    expect(await screen.findByRole('heading', { name: 'Skills' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Skills' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument();
   });
 });

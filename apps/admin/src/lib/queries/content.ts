@@ -66,11 +66,13 @@ export const queries = {
       queryKey: ['work-experience', 'entry', id],
       queryFn: () => apiFetch<WorkExperienceEntry>(`/api/admin/work-experience/${id}`),
     }),
-  /** A list without sides (terminal commands, creator links, passions). */
-  list: <Row>(resource: string) =>
+  /** An ordered list (`GET /api/admin/<resource>`), per side when `view` is given. */
+  list: <Row>(resource: string, view?: View) =>
     queryOptions({
-      queryKey: [resource],
-      queryFn: async () => (await apiFetch<{ items: Row[] }>(`/api/admin/${resource}`)).items,
+      queryKey: view ? [resource, view] : [resource],
+      queryFn: async () =>
+        (await apiFetch<{ items: Row[] }>(`/api/admin/${resource}${view ? `?view=${view}` : ''}`))
+          .items,
     }),
   latestPublish: queryOptions({
     queryKey: ['publish', 'latest'],

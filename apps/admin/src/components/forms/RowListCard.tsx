@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus } from 'lucide-react';
+import type { View } from '@portfolio/shared';
+import { ChevronDown, Plus } from 'lucide-react';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { apiFetch } from '../../lib/api';
 import { json, queries } from '../../lib/queries/content';
@@ -11,6 +12,8 @@ export interface RowFormProps<Row> {
   /** `null` while adding a new item. */
   row: Row | null;
   resource: string;
+  /** The side the list belongs to, for lists kept per side. */
+  view?: View;
   onSaved: () => void;
   onCancel: () => void;
   onDelete: () => void;
@@ -20,6 +23,7 @@ export interface RowFormProps<Row> {
 /**
  * A card listing the items of one resource (`/api/admin/<resource>`): each item is edited in
  * place, dragged to reorder (saved at once), deleted after a confirm, or added at the end.
+ * With `summary`, items show one line each and open to edit (for long lists).
  */
 export function RowListCard<Row extends { id: string }>({
   title,
@@ -31,6 +35,9 @@ export function RowListCard<Row extends { id: string }>({
   itemName,
   renderForm,
   onDirtyChange,
+  view,
+  summary,
+  emptyText = 'Nothing here yet.',
 }: {
   title: string;
   description?: string;
@@ -42,10 +49,13 @@ export function RowListCard<Row extends { id: string }>({
   itemName: (row: Row) => string;
   renderForm: (props: RowFormProps<Row>) => ReactNode;
   onDirtyChange: (dirty: boolean) => void;
+  view?: View;
+  summary?: (row: Row) => ReactNode;
+  emptyText?: string;
 }) {
   const queryClient = useQueryClient();
   const toast = useToast();
-  const query = queries.list<Row>(resource);
+  const query = queries.list<Row>(resource, view);
   const { data: rows = [], isPending } = useQuery(query);
   const [adding, setAdding] = useState(false);
   const [deleting, setDeleting] = useState<Row | null>(null);
@@ -93,6 +103,7 @@ export function RowListCard<Row extends { id: string }>({
   const formProps = (row: Row | null): RowFormProps<Row> => ({
     row,
     resource,
+    view,
     onSaved: () => {
       if (!row) setAdding(false);
       void queryClient.invalidateQueries({ queryKey: query.queryKey });
@@ -110,7 +121,7 @@ export function RowListCard<Row extends { id: string }>({
           {description && <p className="mt-1 t-small text-muted">{description}</p>}
         </div>
         {!isPending && rows.length === 0 && !adding && (
-          <p className="t-body-sm text-muted">Nothing here yet.</p>
+          <p className="t-body-sm text-muted">{emptyText}</p>
         )}
         {rows.length > 0 && (
           <SortableList
@@ -119,7 +130,15 @@ export function RowListCard<Row extends { id: string }>({
             itemName={itemName}
             onReorder={(next) => void reorder(next)}
           >
-            {(row) => renderForm(formProps(row))}
+            {(row) =>
+              summary ? (
+                <CollapsibleRow title={itemName(row)} summary={summary(row)}>
+                  {renderForm(formProps(row))}
+                </CollapsibleRow>
+              ) : (
+                renderForm(formProps(row))
+              )
+            }
           </SortableList>
         )}
         {adding && (
@@ -149,5 +168,47 @@ export function RowListCard<Row extends { id: string }>({
         onCancel={() => setDeleting(null)}
       />
     </Card>
+  );
+}
+
+/** One line with an Edit toggle; the form stays mounted once opened so edits aren't lost. */
+function CollapsibleRow({
+  title,
+  summary,
+  children,
+}: {
+  title: string;
+  summary: ReactNode;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">{summary}</div>
+        <Button
+          variant="ghost"
+          aria-expanded={open}
+          aria-label={`Edit ${title}`}
+          onClick={() => {
+            setOpen(!open);
+            setOpened(true);
+          }}
+        >
+          Edit
+          <ChevronDown
+            aria-hidden="true"
+            className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`}
+            strokeWidth={1.5}
+          />
+        </Button>
+      </div>
+      {opened && (
+        <div hidden={!open} className="border-t border-border pt-3">
+          {children}
+        </div>
+      )}
+    </div>
   );
 }
