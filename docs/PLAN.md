@@ -659,8 +659,15 @@ Jobs (Node 22, pnpm via `pnpm/action-setup`, cache by store):
 
 1. `lint` → `pnpm lint` (eslint + prettier --check)
 2. `typecheck` → `pnpm typecheck` (tsc -b / astro check)
-3. `test` → service `postgres:16` (health-checked), `DATABASE_URL` pointing at it, `pnpm db:migrate && pnpm test`
-4. `build` → `pnpm build` (web build uses a **fixture content JSON** via `CONTENT_SOURCE=fixture`, so CI doesn't need a running API)
+3. `test` → service `postgres:16-alpine` (health-checked, throwaway, trust auth), `TEST_DATABASE_URL` pointing at it,
+   `pnpm test` (the API tests migrate it once per run)
+4. `build` → `pnpm build` (no `PUBLIC_API_URL`, so the web build uses the seed **fixture content JSON** and CI doesn't
+   need a running API)
+5. `audit` → `pnpm audit --prod`, allowed to fail (report only)
+
+**Built as (M20):** shared setup steps live in `.github/actions/setup` (pnpm from `packageManager`, Node from
+`.nvmrc`, pnpm store cache, `pnpm install --frozen-lockfile`). Read-only token; a newer run on the same branch
+cancels the older one. No secrets are needed.
 
 ## 14. Deployment plan (prep only)
 
