@@ -1,0 +1,46 @@
+---
+/** Developer About (DESIGN.md §3.3): text (7 cols) + terminal (5 cols); stacked on smaller screens. */
+import type { PublicContent } from '@portfolio/shared';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { Terminal } from '../../islands/Terminal';
+
+interface Props {
+  content: PublicContent;
+}
+const side = Astro.props.content.views.developer;
+const text = side.sectionTexts.about;
+// Commands without output stay hidden until output is added in the Studio.
+const commands = side.aboutTerminalCommands
+  .filter((command) => command.outputLines.some((line) => line.trim()))
+  .map(({ id, commandText, outputLines }) => ({ id, commandText, outputLines }));
+const first = side.aboutTerminalCommands.find(
+  (command) => command.isShownFirst && commands.some((c) => c.id === command.id),
+);
+---
+
+<section id="about" aria-labelledby="about-heading" class="section-y scroll-mt-(--nav-height)">
+  <div class="container-site grid items-start gap-10 lg:grid-cols-12 lg:gap-6">
+    <div class="lg:col-span-7 lg:pr-10">
+      <SectionHeading
+        id="about-heading"
+        smallHeading={text?.smallHeading}
+        mainHeading={text?.mainHeading || 'About'}
+      />
+      <div class="mt-6 flex flex-col gap-4 md:mt-10">
+        {text?.paragraphs.map((paragraph) => <p class="t-body text-muted">{paragraph}</p>)}
+      </div>
+    </div>
+    {
+      commands.length > 0 && (
+        <div class="lg:col-span-5">
+          <Terminal
+            client:visible
+            title={text?.extraDetails.terminalTitle || 'aravind@portfolio: ~'}
+            commands={commands}
+            firstCommandId={first?.id}
+          />
+        </div>
+      )
+    }
+  </div>
+</section>

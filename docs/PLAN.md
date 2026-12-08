@@ -417,7 +417,7 @@ rules. One admin row only; sign-up is disabled, and the admin is created by `pnp
 | chip_colour    | enum (`normal`, `tinted`, `warm`) | Chip style (tinted = violet tool chips, warm = Ember)              |
 | display_order  | int                               |                                                                    |
 
-#### `dev_projects`: Developer projects (section pending Q5)
+#### `dev_projects`: Developer projects (Projects section, Q5: added in M16)
 
 | Column            | Type                  | What it stores                                  |
 | ----------------- | --------------------- | ----------------------------------------------- |
@@ -567,7 +567,7 @@ Pagination: cursor-based (`?cursor=&limit=` ≤ 50) → `{ items, nextCursor }`.
 | Profile & hero › Rotating words                   | `hero_rotating_words.word_text`                                            | "Right now:" ticker                                                                                              |
 | Profile & hero › Intro, button texts              | `hero_section.intro_paragraph`, `.main_button_text`, `.second_button_text` | Hero paragraph + buttons                                                                                         |
 | Profile & hero › Numbers                          | `hero_numbers.*`                                                           | Hero number boxes (auto values: years from the current job's `start_date`, number of skills, number of projects) |
-| Overview › "Open to developer roles" toggle       | `website_settings.show_open_to_work_badge`, `.open_to_work_badge_text`     | Badge in Developer hero (placement pending Q8)                                                                   |
+| Overview › "Open to developer roles" toggle       | `website_settings.show_open_to_work_badge`, `.open_to_work_badge_text`     | Pill above the greeting in the Developer hero (Q8)                                                               |
 | About › headings and paragraphs                   | `section_texts` (`section_name = 'about'`)                                 | About small heading / big heading / paragraphs                                                                   |
 | About › Terminal commands                         | `about_terminal_commands.*`                                                | Terminal widget chips + outputs                                                                                  |
 | About › Channel/blog cards, Passions, Now singing | `creator_links.*`, `creator_passions.*`, `creative_works.is_now_singing`   | Creator About link cards, "Tap a passion", "Now singing"                                                         |
@@ -575,7 +575,7 @@ Pagination: cursor-based (`?cursor=&limit=` ≤ 50) → `{ items, nextCursor }`.
 | Experience (creator)                              | `work_experience` (`view = 'creator'`)                                     | Creator "From festival stages to brand films" journey                                                            |
 | Skills (developer) / tags on Overview             | `skills`, `skill_groups` (`view = 'developer'`)                            | Moving chip rows + Skills tabs/cards; "Skills listed" number                                                     |
 | Skills (creator)                                  | `skills`, `skill_groups` (`view = 'creator'`)                              | Creative toolkit chip rows + tabs                                                                                |
-| Projects                                          | `dev_projects.*`                                                           | Dev projects section (Q5) + "[N]+ Node.js projects" number                                                       |
+| Projects                                          | `dev_projects.*`                                                           | Developer Projects section (Q5) + "[N]+ Node.js projects" number                                                 |
 | Creative & media › Works                          | `creative_works.*`                                                         | "Made to be watched" gallery and filters                                                                         |
 | Creative & media › Compare                        | `before_after_showcase.*`                                                  | Before/after card                                                                                                |
 | Media library                                     | `uploaded_files.*`                                                         | Source of every image/video/audio above                                                                          |

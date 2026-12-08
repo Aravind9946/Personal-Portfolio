@@ -242,6 +242,25 @@ visit follows Settings (`system` = the device), then the visitor's choice is rem
 for hidden sections are left out. The footer's Admin link opens the Studio sign-in page. A "Skip to content" link
 appears on keyboard focus. Below `lg` the nav shows only the logo and the theme button until the phone menu (M18).
 
+**Built as (decisions, M16, Developer side):**
+
+- **Projects section (Q5: yes):** after Experience, eyebrow `PROJECTS`, h2 `Things I've built` (editable in Studio →
+  Projects). Cards like Selected work: 16:10 cover (or an accent gradient), title, summary, technology tags,
+  `Source code ↗` / `Live demo ↗`. Featured first. Left out (with its nav link) while there are no projects.
+- **Open-to-work badge (Q8):** pill with a green dot above the greeting, Developer hero only, when switched on.
+- **Headline gradient:** Developer = the last two words ("with code."); Creator = the whole line.
+- **"Explore my dev work"** scrolls to the first section after the hero; "Let's connect" to Contact.
+- **Side switch** is two links (`aria-current="page"`): each side is its own page.
+- **Terminal:** commands without output are hidden until output is added in the Studio.
+- **Experience:** "Show details" only when an entry has a description or highlights; meta line =
+  company note · extra info · `Mon YYYY — Present` (dates left out until set).
+- **Skills tabs:** skills marked "show as card" get a card; the group's other skills follow as chips.
+- **Contact states (agreed):** sending = spinner + "Sending…"; sent = "Thanks, your message is on its way." /
+  "I'll reply to {email} soon." + "Send another message"; failed = red alert with the API's message, else
+  "Couldn't send your message. Please try again, or email me directly." Social buttons appear once they have a link;
+  the email is a mailto link once it is a real address.
+- Rolling words, count-up, marquee drift, typing and the self-drawing rail come with the animations (M19).
+
 ### 3.1 Nav
 
 - **Logo** `✦ ARAVIND` (links to top).

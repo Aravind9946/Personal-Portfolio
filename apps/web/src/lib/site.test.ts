@@ -6,6 +6,7 @@ import {
   navLinks,
   pageMeta,
   personJsonLd,
+  shownSections,
   viewPath,
 } from './site';
 
@@ -43,6 +44,50 @@ describe('navLinks', () => {
       'Toolkit #skills',
       'Contact #contact',
     ]);
+  });
+
+  it('adds Projects once there is a project, and keeps before/after out of the nav', () => {
+    const content = fixtureContent();
+    content.views.developer.devProjects = [
+      {
+        id: '00000000-0000-4000-8000-00000000aa01',
+        projectTitle: 'Invoice API',
+        urlName: 'invoice-api',
+        shortSummary: '',
+        fullDetails: '',
+        technologiesUsed: [],
+        sourceCodeUrl: '',
+        liveDemoUrl: '',
+        coverImageId: null,
+        isFeatured: false,
+      },
+    ];
+    expect(navLinks(content, 'developer').map((link) => link.href)).toEqual([
+      '#top',
+      '#about',
+      '#experience',
+      '#projects',
+      '#skills',
+      '#contact',
+    ]);
+    content.views.creator.beforeAfterShowcase = {
+      smallHeading: 'Drag to compare',
+      mainHeading: 'Real footage → cinematic AI + VFX',
+      description: '',
+      beforeImageId: null,
+      afterImageId: null,
+      beforeCaption: '',
+      afterCaption: '',
+    };
+    expect(shownSections(content, 'creator').map((section) => section.id)).toContain(
+      'before-after',
+    );
+    expect(navLinks(content, 'creator').map((link) => link.href)).not.toContain('#before-after');
+  });
+
+  it('leaves out sections that have nothing to show', () => {
+    const ids = shownSections(fixtureContent(), 'developer').map((section) => section.id);
+    expect(ids).toEqual(['about', 'experience', 'skills', 'contact']);
   });
 
   it('leaves out hidden sections', () => {

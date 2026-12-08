@@ -1,4 +1,4 @@
-import type { PublicContent, PublicFile, View } from '@portfolio/shared';
+import type { PublicContent, PublicFile, SectionName, View } from '@portfolio/shared';
 
 export const views = ['developer', 'creator'] as const satisfies readonly View[];
 
@@ -30,29 +30,51 @@ export interface NavLink {
   href: string;
 }
 
-/** Nav links per side (DESIGN.md §3.1); hidden sections are left out. */
-const navSections: Record<View, { label: string; section: string | null; id: string }[]> = {
+/** Page order per side (DESIGN.md §3); `id` is the anchor, `navLabel` the nav link. */
+export const pageSections: Record<
+  View,
+  { name: SectionName; id: string; navLabel: string | null }[]
+> = {
   developer: [
-    { label: 'Home', section: null, id: 'top' },
-    { label: 'About', section: 'about', id: 'about' },
-    { label: 'Experience', section: 'experience', id: 'experience' },
-    { label: 'Skills', section: 'skills', id: 'skills' },
-    { label: 'Contact', section: 'contact', id: 'contact' },
+    { name: 'about', id: 'about', navLabel: 'About' },
+    { name: 'experience', id: 'experience', navLabel: 'Experience' },
+    { name: 'projects', id: 'projects', navLabel: 'Projects' },
+    { name: 'skills', id: 'skills', navLabel: 'Skills' },
+    { name: 'contact', id: 'contact', navLabel: 'Contact' },
   ],
   creator: [
-    { label: 'Home', section: null, id: 'top' },
-    { label: 'About', section: 'about', id: 'about' },
-    { label: 'Journey', section: 'experience', id: 'experience' },
-    { label: 'Work', section: 'selected_work', id: 'work' },
-    { label: 'Toolkit', section: 'skills', id: 'skills' },
-    { label: 'Contact', section: 'contact', id: 'contact' },
+    { name: 'about', id: 'about', navLabel: 'About' },
+    { name: 'experience', id: 'experience', navLabel: 'Journey' },
+    { name: 'selected_work', id: 'work', navLabel: 'Work' },
+    { name: 'before_after', id: 'before-after', navLabel: null },
+    { name: 'skills', id: 'skills', navLabel: 'Toolkit' },
+    { name: 'contact', id: 'contact', navLabel: 'Contact' },
   ],
 };
 
+/** Sections that need rows to make sense stay out until there is something to show. */
+function hasContent(content: PublicContent, view: View, section: SectionName): boolean {
+  const side = content.views[view];
+  if (section === 'projects') return side.devProjects.length > 0;
+  if (section === 'before_after') return side.beforeAfterShowcase !== null;
+  return true;
+}
+
+/** The sections a side's page shows, in order: switched on in Settings and with content. */
+export function shownSections(content: PublicContent, view: View) {
+  return pageSections[view].filter(
+    (section) =>
+      isSectionVisible(content, view, section.name) && hasContent(content, view, section.name),
+  );
+}
+
 export function navLinks(content: PublicContent, view: View): NavLink[] {
-  return navSections[view]
-    .filter((link) => link.section === null || isSectionVisible(content, view, link.section))
-    .map((link) => ({ label: link.label, href: `#${link.id}` }));
+  return [
+    { label: 'Home', href: '#top' },
+    ...shownSections(content, view).flatMap((section) =>
+      section.navLabel ? [{ label: section.navLabel, href: `#${section.id}` }] : [],
+    ),
+  ];
 }
 
 export interface PageMeta {

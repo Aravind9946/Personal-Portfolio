@@ -71,7 +71,7 @@ describe('seedDatabase', () => {
 
   it('has the expected number of rows per list', async () => {
     const count = async (table: Parameters<typeof db.$count>[0]) => db.$count(table);
-    expect(await count(schema.sectionTexts)).toBe(9);
+    expect(await count(schema.sectionTexts)).toBe(10);
     expect(await count(schema.heroNumbers)).toBe(8);
     expect(await count(schema.workExperience)).toBe(7);
     expect(await count(schema.creatorPassions)).toBe(9);

@@ -2,7 +2,16 @@
 /** A Lucide line icon (DESIGN.md §1.6: thin 1.5 px strokes), decorative unless labelled nearby. */
 import * as icons from 'lucide-static';
 
-type IconName = 'Sun' | 'Moon' | 'Lock' | 'ArrowUp' | 'Menu' | 'ArrowRight';
+type IconName =
+  | 'Sun'
+  | 'Moon'
+  | 'Lock'
+  | 'ArrowUp'
+  | 'Menu'
+  | 'ArrowRight'
+  | 'ArrowUpRight'
+  | 'ChevronDown'
+  | 'Mail';
 interface Props {
   name: IconName;
   class?: string;

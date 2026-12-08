@@ -1,0 +1,46 @@
+---
+/**
+ * Two full-bleed chip rows (DESIGN.md §3.6). The rows are decorative (`aria-hidden`); a visually
+ * hidden list carries the names. The drift (opposite directions, pause on hover) comes in M19;
+ * each row is doubled now so the loop can run seamlessly later.
+ */
+import type { PublicViewContent } from '@portfolio/shared';
+import { chipColourClass } from '../lib/ui';
+
+type Skill = PublicViewContent['skills']['scrollingRow1'][number];
+interface Props {
+  rows: Skill[][];
+  label: string;
+}
+const rows = Astro.props.rows.filter((row) => row.length > 0);
+const names = [...new Set(rows.flat().map((skill) => skill.skillName))];
+---
+
+{
+  rows.length > 0 && (
+    <div class="flex flex-col gap-3">
+      <ul class="sr-only" aria-label={Astro.props.label}>
+        {names.map((name) => (
+          <li>{name}</li>
+        ))}
+      </ul>
+      {rows.map((row, index) => (
+        <div
+          aria-hidden="true"
+          class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          data-marquee={index % 2 === 0 ? 'left' : 'right'}
+        >
+          <div class:list={['flex w-max gap-3', index % 2 === 1 && '-translate-x-1/4']} data-marquee-track>
+            {[...row, ...row].map((skill) => (
+              <span
+                class={`shrink-0 rounded-full border px-5 py-3 t-chip text-[16px] ${chipColourClass[skill.chipColour]}`}
+              >
+                {skill.skillName}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}

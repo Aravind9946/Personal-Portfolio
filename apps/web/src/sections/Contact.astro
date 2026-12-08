@@ -1,0 +1,95 @@
+---
+/**
+ * Contact (DESIGN.md §3.7), the same on both sides: one large card with glows and a faint dot grid.
+ * Left: heading, email, social buttons. Right: the form (island, posts to the API).
+ */
+import type { PublicContent, View } from '@portfolio/shared';
+import SectionHeading from '../components/SectionHeading.astro';
+import { ContactForm } from '../islands/ContactForm';
+import { buttonClass } from '../lib/ui';
+
+interface Props {
+  content: PublicContent;
+  view: View;
+}
+const { content, view } = Astro.props;
+const text = content.views[view].sectionTexts.contact;
+const email = content.websiteSettings?.contactEmail ?? '';
+const isRealEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+const socials = content.socialMediaLinks.filter((link) => /^https?:\/\//i.test(link.linkUrl));
+const placeholders = {
+  developer: content.views.developer.sectionTexts.contact?.extraDetails.messagePlaceholder ?? '',
+  creator: content.views.creator.sectionTexts.contact?.extraDetails.messagePlaceholder ?? '',
+};
+const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:4000';
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="section-y scroll-mt-(--nav-height)">
+  <div class="container-site">
+    <div
+      class="relative isolate overflow-clip rounded-xl border border-border bg-surface p-6 shadow-lg md:p-12"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <div class="absolute inset-0 bg-dot-grid opacity-60"></div>
+        <div
+          class="absolute -top-40 -left-40 size-[480px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--hero-glow)_35%,transparent),transparent)]"
+        >
+        </div>
+        <div
+          class="absolute -right-40 -bottom-48 size-[420px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--hero-glow)_18%,transparent),transparent)]"
+        >
+        </div>
+      </div>
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            id="contact-heading"
+            smallHeading={text?.smallHeading}
+            mainHeading={text?.mainHeading || 'Contact'}
+          />
+          {
+            email &&
+              (isRealEmail ? (
+                <a
+                  href={`mailto:${email}`}
+                  class="mt-6 inline-block rounded-sm t-body font-medium text-accent-text underline-offset-4 hover:underline"
+                >
+                  {email}
+                </a>
+              ) : (
+                <p class="mt-6 t-body font-medium text-accent-text">{email}</p>
+              ))
+          }
+          {
+            socials.length > 0 && (
+              <ul class="mt-6 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
+                {socials.map((link) => (
+                  <li>
+                    <a
+                      href={link.linkUrl}
+                      target="_blank"
+                      rel="noopener me"
+                      class={`${buttonClass.secondary} h-11 w-full px-4 sm:w-auto`}
+                    >
+                      <span class="max-sm:hidden">{link.buttonText}</span>
+                      <span class="sm:hidden">{link.mobileButtonText || link.buttonText}</span>
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+        <div class="lg:col-span-7">
+          <ContactForm
+            client:visible
+            apiUrl={apiUrl}
+            defaultSide={view}
+            placeholders={placeholders}
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

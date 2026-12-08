@@ -1,0 +1,88 @@
+---
+/**
+ * Developer Projects (added for design question 5): cards laid out like the Creator's Selected work.
+ * Cover image or an accent gradient, title, summary, technologies, source / live links.
+ * Featured projects come first; the section is left out while there are no projects.
+ */
+import type { PublicContent } from '@portfolio/shared';
+import Icon from '../../components/Icon.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { fileOf } from '../../lib/site';
+
+interface Props {
+  content: PublicContent;
+}
+const { content } = Astro.props;
+const side = content.views.developer;
+const text = side.sectionTexts.projects;
+const projects = [...side.devProjects]
+  .sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured))
+  .map((project) => ({ ...project, cover: fileOf(content, project.coverImageId) }));
+const isWebLink = (url: string) => /^https?:\/\//i.test(url);
+const link =
+  'inline-flex items-center gap-1.5 rounded-sm t-small font-medium text-accent-text transition-colors hover:text-text';
+---
+
+<section id="projects" aria-labelledby="projects-heading" class="section-y scroll-mt-(--nav-height)">
+  <div class="container-site">
+    <SectionHeading
+      id="projects-heading"
+      smallHeading={text?.smallHeading}
+      mainHeading={text?.mainHeading || 'Projects'}
+    />
+    <ul class="mt-6 grid gap-4 md:mt-10 md:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project) => (
+          <li class="flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-md">
+            <div class="aspect-[16/10] bg-surface-2">
+              {project.cover ? (
+                <img
+                  src={project.cover.url}
+                  alt={project.cover.altText}
+                  width={project.cover.widthPx ?? 800}
+                  height={project.cover.heightPx ?? 500}
+                  loading="lazy"
+                  class="size-full object-cover"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  class="size-full bg-[linear-gradient(135deg,var(--surface-2),color-mix(in_srgb,var(--accent)_55%,var(--surface-2)))]"
+                />
+              )}
+            </div>
+            <div class="flex flex-1 flex-col gap-3 p-5 md:p-6">
+              <h3 class="t-card-title text-text">{project.projectTitle}</h3>
+              {project.shortSummary && <p class="t-body-sm text-muted">{project.shortSummary}</p>}
+              {project.technologiesUsed.length > 0 && (
+                <ul class="flex flex-wrap gap-1.5" aria-label="Technologies">
+                  {project.technologiesUsed.map((tech) => (
+                    <li class="rounded-xs bg-accent-tint px-2 py-1 t-small text-accent-text">{tech}</li>
+                  ))}
+                </ul>
+              )}
+              {(isWebLink(project.sourceCodeUrl) || isWebLink(project.liveDemoUrl)) && (
+                <p class="mt-auto flex gap-5 pt-2">
+                  {isWebLink(project.sourceCodeUrl) && (
+                    <a href={project.sourceCodeUrl} class={link} target="_blank" rel="noopener">
+                      Source code
+                      <Icon name="ArrowUpRight" class="size-3.5" />
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )}
+                  {isWebLink(project.liveDemoUrl) && (
+                    <a href={project.liveDemoUrl} class={link} target="_blank" rel="noopener">
+                      Live demo
+                      <Icon name="ArrowUpRight" class="size-3.5" />
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )}
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

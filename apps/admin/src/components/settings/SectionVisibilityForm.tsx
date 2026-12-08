@@ -13,6 +13,7 @@ const sections = {
   developer: [
     ['about', 'About'],
     ['experience', 'Experience'],
+    ['projects', 'Projects'],
     ['skills', 'Skills'],
     ['contact', 'Contact'],
   ],

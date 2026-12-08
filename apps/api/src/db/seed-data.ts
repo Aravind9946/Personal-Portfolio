@@ -35,6 +35,7 @@ export const websiteSettingsSeed: New<typeof websiteSettings> = {
   visibleSections: {
     'developer.about': true,
     'developer.experience': true,
+    'developer.projects': true,
     'developer.skills': true,
     'developer.contact': true,
     'creator.about': true,
@@ -137,6 +138,12 @@ export const sectionTextsSeed: New<typeof sectionTexts>[] = [
     sectionName: 'experience',
     smallHeading: 'EXPERIENCE',
     mainHeading: "Where I've been building",
+  },
+  {
+    view: 'developer',
+    sectionName: 'projects',
+    smallHeading: 'PROJECTS',
+    mainHeading: "Things I've built",
   },
   {
     view: 'creator',

@@ -1,4 +1,5 @@
 import { RowListCard } from '../components/forms/RowListCard';
+import { SectionTextForm } from '../components/forms/SectionTextForm';
 import { StatusText } from '../components/forms/StatusSelect';
 import { UnsavedChangesDialog } from '../components/forms/UnsavedChangesDialog';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -7,7 +8,7 @@ import { useUnsavedChangesGuard } from '../lib/forms';
 import type { DevProject } from '../lib/types';
 import { useDirtyForms } from '../lib/use-dirty-forms';
 
-/** Projects (DESIGN.md §4.4): developer projects. The public section is still to be designed. */
+/** Projects (DESIGN.md §4.4): the Developer side's Projects section and its cards. */
 export function Projects() {
   const { anyDirty, report } = useDirtyForms();
   const blocker = useUnsavedChangesGuard(anyDirty);
@@ -15,6 +16,12 @@ export function Projects() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title="Projects" />
+      <SectionTextForm
+        view="developer"
+        sectionName="projects"
+        title="Projects section"
+        onDirtyChange={report('text')}
+      />
       <RowListCard<DevProject>
         title="Developer projects"
         resource="dev-projects"

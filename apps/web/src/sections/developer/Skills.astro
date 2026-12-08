@@ -1,0 +1,34 @@
+---
+/** Developer Skills (DESIGN.md §3.6): two drifting chip rows, then the tabbed skills panel. */
+import type { PublicContent } from '@portfolio/shared';
+import Marquee from '../../components/Marquee.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { SkillTabs } from '../../islands/SkillTabs';
+
+interface Props {
+  content: PublicContent;
+}
+const side = Astro.props.content.views.developer;
+const text = side.sectionTexts.skills;
+const groups = side.skills.skillGroups.filter((group) => group.skills.length > 0);
+---
+
+<section id="skills" aria-labelledby="skills-heading" class="section-y scroll-mt-(--nav-height)">
+  <div class="container-site">
+    <SectionHeading
+      id="skills-heading"
+      smallHeading={text?.smallHeading}
+      mainHeading={text?.mainHeading || 'Skills'}
+    />
+  </div>
+  <div class="mt-6 md:mt-10">
+    <Marquee rows={[side.skills.scrollingRow1, side.skills.scrollingRow2]} label="Skills" />
+  </div>
+  {
+    groups.length > 0 && (
+      <div class="container-site mt-10">
+        <SkillTabs client:visible groups={groups} label="Skill groups" />
+      </div>
+    )
+  }
+</section>

@@ -33,6 +33,7 @@ export type AutoCalculateFrom = (typeof autoCalculateFromValues)[number];
 export const sectionNameValues = [
   'about',
   'experience',
+  'projects',
   'skills',
   'selected_work',
   'before_after',

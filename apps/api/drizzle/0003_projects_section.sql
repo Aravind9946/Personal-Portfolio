@@ -1,0 +1,1 @@
+ALTER TYPE "public"."section_name" ADD VALUE 'projects' BEFORE 'skills';

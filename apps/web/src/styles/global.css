@@ -18,3 +18,35 @@
     radial-gradient(1px 1px at 93% 88%, var(--stars), transparent 60%);
   background-size: 480px 480px;
 }
+
+/*
+ * Hero horizon (DESIGN.md §3.2): a huge circle whose top edge is a glowing rim, spanning past both
+ * edges. Breathing / rising / dimming come with the animations (M19) via `[data-horizon]`.
+ */
+.horizon-arc {
+  position: absolute;
+  left: 50%;
+  top: 140px;
+  width: 2400px;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 9999px;
+  border-top: 1px solid color-mix(in srgb, var(--hero-rim) 60%, transparent);
+  background: radial-gradient(
+    ellipse 50% 18% at 50% 0%,
+    color-mix(in srgb, var(--hero-glow) 22%, transparent),
+    transparent 100%
+  );
+  box-shadow: 0 -24px 140px color-mix(in srgb, var(--hero-glow) 30%, transparent);
+}
+@media (width < 48rem) {
+  .horizon-arc {
+    top: 110px;
+    width: 1400px;
+  }
+}
+
+/* Experience timeline rail: accent line fading out at the bottom. */
+.timeline-rail {
+  background: linear-gradient(to bottom, var(--timeline-line), transparent);
+}

@@ -17,6 +17,7 @@
       "developer.skills": true,
       "developer.contact": true,
       "creator.experience": true,
+      "developer.projects": true,
       "creator.before_after": true,
       "developer.experience": true,
       "creator.selected_work": true
@@ -115,6 +116,12 @@
         "experience": {
           "smallHeading": "EXPERIENCE",
           "mainHeading": "Where I've been building",
+          "paragraphs": [],
+          "extraDetails": {}
+        },
+        "projects": {
+          "smallHeading": "PROJECTS",
+          "mainHeading": "Things I've built",
           "paragraphs": [],
           "extraDetails": {}
         },
