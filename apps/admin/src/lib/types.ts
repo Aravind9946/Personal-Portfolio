@@ -1,5 +1,7 @@
 import type {
   ChipColour,
+  ReadStatus,
+  ReasonForContact,
   CreatorLinkType,
   FileType,
   PublishStatus,
@@ -180,4 +182,16 @@ export interface CreatorPassion {
   passionName: string;
   description: string;
   isShownFirst: boolean;
+}
+
+export interface ContactMessage {
+  id: string;
+  senderName: string;
+  senderEmail: string;
+  reasonForContact: ReasonForContact;
+  interestedIn: View;
+  messageText: string;
+  readStatus: ReadStatus;
+  senderBrowser: string | null;
+  receivedAt: string;
 }

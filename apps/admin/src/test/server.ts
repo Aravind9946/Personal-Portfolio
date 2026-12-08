@@ -134,6 +134,7 @@ function freshContent() {
       ],
     } as Record<string, Record<string, unknown>[]>,
     showcase: null as Record<string, unknown> | null,
+    messages: [] as Record<string, unknown>[],
     /** Where each file is used on the site (DELETE answers 409 for these). */
     fileUsage: {} as Record<string, string[]>,
     files: [] as Record<string, unknown>[],
@@ -148,12 +149,15 @@ export const fakeApi = {
   signedIn: false,
   newMessages: 0,
   admin: { id: id(99), name: 'Aravind', email: 'admin@example.com' },
+  /** Made-up password the fake change-password endpoint expects. */
+  adminPassword: 'current-test-value',
   content: freshContent(),
   /** Requests the app made: `METHOD /path` → body. */
   calls: [] as { method: string; path: string; body: unknown }[],
   reset() {
     this.signedIn = false;
     this.newMessages = 0;
+    this.adminPassword = 'current-test-value';
     this.content = freshContent();
     this.calls = [];
   },
@@ -196,6 +200,26 @@ export const handlers = [
         : null,
     ),
   ),
+  http.post('*/api/auth/change-password', async ({ request }) => {
+    const body = (await request.json()) as Record<string, unknown>;
+    fakeApi.calls.push({ method: 'POST', path: '/api/auth/change-password', body });
+    if (body.currentPassword !== fakeApi.adminPassword) {
+      return HttpResponse.json(
+        { code: 'INVALID_PASSWORD', message: 'Invalid password' },
+        { status: 400 },
+      );
+    }
+    fakeApi.adminPassword = String(body.newPassword);
+    return HttpResponse.json({ token: null, user: fakeApi.admin });
+  }),
+  http.post('*/api/auth/revoke-other-sessions', () => {
+    fakeApi.calls.push({
+      method: 'POST',
+      path: '/api/auth/revoke-other-sessions',
+      body: undefined,
+    });
+    return HttpResponse.json({ status: true });
+  }),
   http.post('*/api/auth/sign-out', () => {
     fakeApi.signedIn = false;
     return HttpResponse.json({ success: true });
@@ -205,7 +229,8 @@ export const handlers = [
     HttpResponse.json({
       numberOfSkills: fakeApi.content.skills.length,
       numberOfFiles: fakeApi.content.files.length,
-      newMessages: fakeApi.newMessages,
+      newMessages:
+        fakeApi.newMessages + fakeApi.content.messages.filter((m) => m.readStatus === 'new').length,
       lastPublishedAt: fakeApi.content.lastPublishedAt,
     }),
   ),
@@ -427,6 +452,32 @@ export const handlers = [
     fakeApi.content.files = fakeApi.content.files.filter((f) => f.id !== params.id);
     return new HttpResponse(null, { status: 204 });
   }),
+  admin('get', '/contact-form-messages', ({ url }) => {
+    const readStatus = url.searchParams.get('readStatus');
+    const limit = Number(url.searchParams.get('limit') ?? 20);
+    const start = Number(url.searchParams.get('cursor') ?? 0);
+    const all = [...fakeApi.content.messages]
+      .filter((m) => !readStatus || m.readStatus === readStatus)
+      .sort((a, b) => String(b.receivedAt).localeCompare(String(a.receivedAt)));
+    return HttpResponse.json({
+      items: all.slice(start, start + limit),
+      nextCursor: start + limit < all.length ? String(start + limit) : null,
+    });
+  }),
+  admin('patch', '/contact-form-messages/:id', ({ params, body }) => {
+    const message = fakeApi.content.messages.find((m) => m.id === params.id);
+    if (!message)
+      return HttpResponse.json(
+        { error: { code: 'NOT_FOUND', message: 'Message not found.' } },
+        { status: 404 },
+      );
+    Object.assign(message, body);
+    return HttpResponse.json(message);
+  }),
+  admin('delete', '/contact-form-messages/:id', ({ params }) => {
+    fakeApi.content.messages = fakeApi.content.messages.filter((m) => m.id !== params.id);
+    return new HttpResponse(null, { status: 204 });
+  }),
   admin('get', '/before-after-showcase', () => HttpResponse.json(fakeApi.content.showcase)),
   admin('put', '/before-after-showcase', ({ body }) => {
     fakeApi.content.showcase = body as Record<string, unknown>;
@@ -530,4 +581,22 @@ export function addReadyFile(
   };
   fakeApi.content.files.push(file);
   return file;
+}
+
+/** Puts a contact-form message in the fake inbox and returns it. */
+export function addMessage(change: Record<string, unknown> = {}) {
+  const message = {
+    id: id(fakeApi.content.nextId++),
+    senderName: 'Priya',
+    senderEmail: 'priya@example.com',
+    reasonForContact: 'job_opportunity',
+    interestedIn: 'developer',
+    messageText: 'We are hiring a Node.js developer.\nAre you interested?',
+    readStatus: 'new',
+    senderBrowser: 'Firefox on Windows',
+    receivedAt: '2026-12-05T09:30:00.000Z',
+    ...change,
+  };
+  fakeApi.content.messages.push(message);
+  return message;
 }

@@ -4,18 +4,17 @@ import { errorBody } from './errors';
 /** Sign-in: 5 attempts per 15 minutes, per IP and per email (docs/PLAN.md §10). */
 export const loginLimit = { windowMs: 15 * 60 * 1000, limit: 5 } as const;
 
-/** Per-IP limiter for `POST /api/auth/sign-in/email`. A new store per app instance. */
-export function signInLimiter() {
+/**
+ * Per-IP limiter for the routes that check the password (`POST /api/auth/sign-in/email`,
+ * `POST /api/auth/change-password`). A new store per app instance and route.
+ */
+export function signInLimiter(message = 'Too many sign-in attempts. Try again in 15 minutes.') {
   return rateLimit({
     ...loginLimit,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     handler: (_req, res) => {
-      res
-        .status(429)
-        .json(
-          errorBody('TOO_MANY_REQUESTS', 'Too many sign-in attempts. Try again in 15 minutes.'),
-        );
+      res.status(429).json(errorBody('TOO_MANY_REQUESTS', message));
     },
   });
 }

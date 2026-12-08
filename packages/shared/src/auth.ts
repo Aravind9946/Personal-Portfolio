@@ -8,3 +8,28 @@ export const signInSchema = z.object({
   rememberMe: z.boolean(),
 });
 export type SignInInput = z.infer<typeof signInSchema>;
+
+/** Matches the API's Better Auth `minPasswordLength`. */
+export const minPasswordLength = 12;
+
+/** Settings → Change password. Better Auth's `/change-password` checks the current password. */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Enter your current password.').max(256),
+    newPassword: z
+      .string()
+      .min(minPasswordLength, `Use at least ${minPasswordLength} characters.`)
+      .max(128, 'Use at most 128 characters.'),
+    confirmPassword: z.string(),
+    /** Sign out every other browser at the same time. */
+    signOutOtherBrowsers: z.boolean(),
+  })
+  .refine((value) => value.newPassword === value.confirmPassword, {
+    message: "The passwords don't match.",
+    path: ['confirmPassword'],
+  })
+  .refine((value) => value.newPassword !== value.currentPassword, {
+    message: 'Choose a password you are not using now.',
+    path: ['newPassword'],
+  });
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;

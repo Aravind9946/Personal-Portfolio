@@ -436,6 +436,22 @@ are listed with proposed contents derived from the public site.
 **States to add everywhere:** loading skeletons, empty states ("No messages yet"), inline field errors,
 save toast (success/error), unsaved-changes guard, confirm modal for deletes.
 
+**Built as (decisions, M12–M14):**
+
+- Every card is its own form with `Discard` / `Save changes` (shown active once something changed); success toast `Saved.`.
+  Per-side pages use the `</> Developer` / `✦ Creator` switch, kept in the URL (`?view=creator`).
+- Leaving a page or switching sides with unsaved changes asks `Leave without saving?` / `Your changes on this page haven't been saved.` / `Leave page`.
+- Lists are edited in place, dragged by a grip handle to reorder (saved at once), and deleted after `Delete this {item}?`.
+  Long lists (skills, projects, works) show one line per item with an `Edit` toggle.
+- File fields: preview, `Upload image|video|audio` / `Replace`, `Choose from library`, `Remove`.
+- Media library page (`/media-library`, linked from the Overview card title and Creative & media): filter All · Images · Videos · Audio,
+  search by file name, `Load more`, details dialog with alt text; deleting a file the site uses lists where instead.
+- Messages: filter All · New · Read · Archived; opening a new message marks it read; drawer actions `Reply by email` (mailto),
+  `Mark as unread`, `Archive` / `Move to inbox`, `Delete`. Reason and side use the contact form's chip labels (§3.7).
+- Settings: Site (title, search description, share image, footer, theme and side on first visit), Sections (show/hide per side),
+  Password (current, new twice, 12+ characters, option to sign out other browsers), `Sign out everywhere else`.
+- Loading: grey pulsing placeholders (no pulse with reduced motion). A page whose data can't load shows `This page couldn't load` + `Try again` inside the shell.
+
 ---
 
 ## 5. Reusable components

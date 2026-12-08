@@ -13,12 +13,15 @@ export function Modal({
   onClose,
   children,
   wide = false,
+  placement = 'center',
 }: {
   open: boolean;
   title: string;
   onClose: () => void;
   children: ReactNode;
   wide?: boolean;
+  /** `right`: a full-height sheet from the right edge (detail drawers). */
+  placement?: 'center' | 'right';
 }) {
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -39,7 +42,12 @@ export function Modal({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center p-4">
+    <div
+      className={cx(
+        'fixed inset-0 z-50 grid',
+        placement === 'right' ? 'justify-items-end' : 'place-items-center p-4',
+      )}
+    >
       <div aria-hidden="true" className="absolute inset-0 bg-bg/70" onClick={onClose} />
       <div
         ref={panel}
@@ -48,8 +56,10 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cx(
-          'relative flex max-h-[85dvh] w-full flex-col rounded-lg border border-border bg-surface shadow-lg outline-none',
-          wide ? 'max-w-3xl' : 'max-w-md',
+          'relative flex w-full flex-col border border-border bg-surface shadow-lg outline-none',
+          placement === 'right'
+            ? 'h-dvh max-w-lg border-y-0 border-r-0'
+            : cx('max-h-[85dvh] rounded-lg', wide ? 'max-w-3xl' : 'max-w-md'),
         )}
       >
         <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">

@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from 'react';
-import { Button, Card } from '../ui';
+import { Button, Card, Skeleton } from '../ui';
 
 /**
  * A card that is one form: title, fields, and Save / Discard at the bottom
@@ -15,6 +15,7 @@ export function FormCard({
   onDiscard,
   error,
   saveLabel = 'Save changes',
+  loading = false,
 }: {
   title: string;
   description?: string;
@@ -25,6 +26,7 @@ export function FormCard({
   onDiscard: () => void;
   error?: string | null;
   saveLabel?: string;
+  loading?: boolean;
 }) {
   return (
     <Card>
@@ -33,7 +35,17 @@ export function FormCard({
           <h2 className="t-card-title text-text">{title}</h2>
           {description && <p className="mt-1 t-small text-muted">{description}</p>}
         </div>
-        {children}
+        {loading && (
+          <div role="status" aria-label={`Loading ${title}`} className="flex flex-col gap-3">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-12" />
+            <Skeleton className="h-12" />
+          </div>
+        )}
+        {/* Kept mounted while loading so the fields are registered once. */}
+        <div hidden={loading} className="flex flex-col gap-4">
+          {children}
+        </div>
         {error && (
           <p
             role="alert"

@@ -25,6 +25,10 @@ export function createQueryClient(getRouter: () => Router | undefined) {
       queries: {
         retry: (count, error) => !(error instanceof ApiError && error.status < 500) && count < 2,
         refetchOnWindowFocus: false,
+        // Nothing to show at all: let the page's error screen take over. A 401 goes to sign-in
+        // instead, and a failed refetch keeps the data already on screen.
+        throwOnError: (error, query) =>
+          !(error instanceof ApiError && error.status === 401) && query.state.data === undefined,
       },
     },
   });

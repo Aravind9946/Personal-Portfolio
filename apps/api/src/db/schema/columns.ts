@@ -8,7 +8,8 @@ export const standardColumns = {
   updatedAt: timestamp('updated_at', { withTimezone: true })
     .notNull()
     .defaultNow()
-    .$onUpdate(() => new Date()),
+    // The database clock, like the default: the API and the database may not agree on the time.
+    .$onUpdate(() => sql`now()`),
 };
 
 /** Lists the admin can reorder. Lower = shown first. */

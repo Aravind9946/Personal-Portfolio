@@ -24,6 +24,8 @@ export function RowForm({
   error?: string | null;
   onCancel: () => void;
   onDelete: () => void;
+  /** Accepted from useSaveForm's props; rows always have their values. */
+  loading?: boolean;
 }) {
   return (
     <form noValidate onSubmit={onSubmit} aria-label={label} className="flex flex-col gap-3">

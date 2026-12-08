@@ -37,7 +37,12 @@ export function ExperienceEntryPage() {
   const { id } = useParams();
   const [params] = useSearchParams();
   const isNew = id === undefined;
-  const { data, isError } = useQuery({ ...queries.workExperienceEntry(id ?? ''), enabled: !isNew });
+  const { data, isError } = useQuery({
+    ...queries.workExperienceEntry(id ?? ''),
+    enabled: !isNew,
+    // A deleted entry gets its own message below.
+    throwOnError: false,
+  });
 
   if (!isNew && isError) {
     return (

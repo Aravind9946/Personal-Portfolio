@@ -44,3 +44,27 @@ export function formatBytes(bytes: number): string {
   }
   return `${value >= 10 || Number.isInteger(value) ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
 }
+
+/** Inbox date: "14:05" today, "5 Dec" this year, "5 Dec 2025" before. */
+export function formatReceivedAt(iso: string, now = new Date()): string {
+  const date = new Date(iso);
+  if (dayStart(date).getTime() === dayStart(now).getTime()) {
+    return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    ...(date.getFullYear() !== now.getFullYear() && { year: 'numeric' }),
+  });
+}
+
+/** Drawer date: "5 Dec 2026, 14:05". */
+export function formatDateTime(iso: string): string {
+  return new Date(iso).toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}

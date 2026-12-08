@@ -167,3 +167,83 @@ describe('requireAdmin', () => {
     expect(after.status).toBe(401);
   });
 });
+
+describe('change password (Settings)', () => {
+  const changePassword = (cookie: string, body: Record<string, unknown>) =>
+    request(ctx.app)
+      .post('/api/auth/change-password')
+      .set('Origin', testAdminOrigin)
+      .set('Cookie', cookie)
+      .send(body);
+
+  it('needs the current password', async () => {
+    const cookie = cookieFrom(await signIn({ email, password }));
+    const res = await changePassword(cookie, {
+      currentPassword: `${password}-wrong`,
+      newPassword: randomTestPassword(),
+    });
+    expect(res.status).toBe(400);
+    expect((await signIn({ email, password })).status).toBe(200);
+  });
+
+  it('refuses a new password under 12 characters', async () => {
+    const cookie = cookieFrom(await signIn({ email, password }));
+    const res = await changePassword(cookie, { currentPassword: password, newPassword: 'short-1' });
+    expect(res.status).toBe(400);
+  });
+
+  it('changes it and can sign out every other browser', async () => {
+    const other = cookieFrom(await signIn({ email, password }));
+    const here = cookieFrom(await signIn({ email, password }));
+    const newPassword = randomTestPassword();
+
+    const res = await changePassword(here, {
+      currentPassword: password,
+      newPassword,
+      revokeOtherSessions: true,
+    });
+    expect(res.status).toBe(200);
+
+    expect((await signIn({ email, password })).status).toBe(401);
+    expect((await signIn({ email, password: newPassword })).status).toBe(200);
+    const otherBrowser = await request(ctx.app).get('/api/admin/me').set('Cookie', other);
+    expect(otherBrowser.status).toBe(401);
+    // Better Auth gives this browser a fresh session cookie.
+    const fresh = cookieFrom(res);
+    const thisBrowser = await request(ctx.app)
+      .get('/api/admin/me')
+      .set('Cookie', fresh || here);
+    expect(thisBrowser.status).toBe(200);
+  });
+
+  it('is limited to 5 tries per 15 minutes per IP', async () => {
+    const cookie = cookieFrom(await signIn({ email, password }));
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      await changePassword(cookie, {
+        currentPassword: 'wrong-guess',
+        newPassword: randomTestPassword(),
+      });
+    }
+    const blocked = await changePassword(cookie, {
+      currentPassword: password,
+      newPassword: randomTestPassword(),
+    });
+    expect(blocked.status).toBe(429);
+    expect(blocked.body.error.message).toBe('Too many password attempts. Try again in 15 minutes.');
+  });
+});
+
+describe('sign out everywhere else (Settings)', () => {
+  it('ends the other sessions and keeps this one', async () => {
+    const other = cookieFrom(await signIn({ email, password }));
+    const here = cookieFrom(await signIn({ email, password }));
+    const res = await request(ctx.app)
+      .post('/api/auth/revoke-other-sessions')
+      .set('Origin', testAdminOrigin)
+      .set('Cookie', here)
+      .send({});
+    expect(res.status).toBe(200);
+    expect((await request(ctx.app).get('/api/admin/me').set('Cookie', other)).status).toBe(401);
+    expect((await request(ctx.app).get('/api/admin/me').set('Cookie', here)).status).toBe(200);
+  });
+});

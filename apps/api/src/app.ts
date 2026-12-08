@@ -62,6 +62,11 @@ export function createApp(options: AppOptions): Express {
   // Sign-up is closed: the single admin is created by the create-admin script.
   app.all('/api/auth/sign-up/*path', notFound);
   app.post('/api/auth/sign-in/email', signInLimiter());
+  // A stolen session must not be able to guess the current password either.
+  app.post(
+    '/api/auth/change-password',
+    signInLimiter('Too many password attempts. Try again in 15 minutes.'),
+  );
   // Better Auth reads the raw request body itself, so express.json() comes after this line.
   app.all('/api/auth/*path', toNodeHandler(auth));
 

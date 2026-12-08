@@ -14,11 +14,16 @@ export function useSaveForm<Schema extends z.ZodType<FieldValues, FieldValues>>(
   values,
   save,
   onDirtyChange,
+  successMessage = 'Saved.',
+  clearAfterSave = false,
 }: {
   schema: Schema;
   values: z.input<Schema> | undefined;
   save: (data: z.output<Schema>) => Promise<unknown>;
   onDirtyChange?: (dirty: boolean) => void;
+  successMessage?: string;
+  /** Go back to `values` after saving instead of keeping what was saved (password forms). */
+  clearAfterSave?: boolean;
 }) {
   const toast = useToast();
   const [formError, setFormError] = useState<string | null>(null);
@@ -41,9 +46,9 @@ export function useSaveForm<Schema extends z.ZodType<FieldValues, FieldValues>>(
     setFormError(null);
     try {
       await save(data);
-      lastSaved.current = structuredClone(form.getValues());
+      if (!clearAfterSave) lastSaved.current = structuredClone(form.getValues());
       form.reset(lastSaved.current, { keepDirtyValues: false });
-      toast.success('Saved.');
+      toast.success(successMessage);
     } catch (error) {
       setFormError(applyServerErrors(error, form.setError));
     }
@@ -55,6 +60,8 @@ export function useSaveForm<Schema extends z.ZodType<FieldValues, FieldValues>>(
     cardProps: {
       onSubmit: (event: React.FormEvent) => void onSubmit(event),
       dirty: isDirty,
+      /** Nothing to show yet (the saved values are still loading). */
+      loading: values === undefined,
       saving: isSubmitting,
       onDiscard: () => {
         setFormError(null);

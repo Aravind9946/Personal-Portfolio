@@ -42,6 +42,8 @@ export function MediaPicker({
   const { data: file } = useQuery({
     ...queries.uploadedFile(value ?? ''),
     enabled: Boolean(value),
+    // A missing file just shows no preview.
+    throwOnError: false,
   });
   const busy = uploads.length > 0;
   const Icon = icons[fileType];
@@ -146,7 +148,11 @@ function LibraryChooser({
   onClose: () => void;
   onChoose: (id: string) => void;
 }) {
-  const { data, isPending } = useQuery({ ...queries.uploadedFiles(fileType, 50), enabled: open });
+  const { data, isPending } = useQuery({
+    ...queries.uploadedFiles(fileType, 50),
+    enabled: open,
+    throwOnError: false,
+  });
   return (
     <Modal open={open} title={title} onClose={onClose} wide>
       {isPending ? (
