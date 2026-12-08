@@ -7,13 +7,15 @@ type SkillGroup = PublicViewContent['skills']['skillGroups'][number];
 interface Props {
   groups: SkillGroup[];
   label: string;
+  /** Desktop card columns: 3 (Developer) or 4 (Creator: "4 + 2 wide", DESIGN.md §2). */
+  columns?: 3 | 4;
 }
 
 /**
  * Skills panel (DESIGN.md §3.6): one tab per group (ARIA tabs: arrows, Home, End). Skills marked
  * "show as card" get a card with their description; the rest of the group shows as chips.
  */
-export function SkillTabs({ groups, label }: Props) {
+export function SkillTabs({ groups, label, columns = 3 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const baseId = useId();
@@ -78,9 +80,14 @@ export function SkillTabs({ groups, label }: Props) {
       >
         {group.introText && <p className="t-body-sm text-muted">{group.introText}</p>}
         {cards.length > 0 && (
-          <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-            {cards.map((skill) => (
-              <li key={skill.id} className={tileClass}>
+          <ul
+            className={`mt-5 grid grid-cols-2 gap-3 md:gap-4 ${columns === 4 ? 'lg:grid-cols-4' : 'md:grid-cols-3'}`}
+          >
+            {cards.map((skill, index) => (
+              <li
+                key={skill.id}
+                className={`${tileClass} ${columns === 4 && cards.length % 4 === 2 && index >= cards.length - 2 ? 'lg:col-span-2' : ''}`}
+              >
                 <h3 className="t-h4 text-text">{skill.skillName}</h3>
                 {skill.description && (
                   <p className="mt-1 t-body-sm text-muted">{skill.description}</p>

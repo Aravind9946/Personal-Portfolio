@@ -1,0 +1,36 @@
+---
+/** Selected work (DESIGN.md §3.5): heading with the filter beside it (desktop), then the gallery. */
+import type { PublicContent } from '@portfolio/shared';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { WorkGallery } from '../../islands/WorkGallery';
+import { galleryItem } from '../../lib/media';
+
+interface Props {
+  content: PublicContent;
+  /** The compare card follows straight after: keep the gap to it small. */
+  compareFollows?: boolean;
+}
+const { content, compareFollows = false } = Astro.props;
+const side = content.views.creator;
+const text = side.sectionTexts.selected_work;
+const items = side.creativeWorks.map((work) => galleryItem(content, work));
+---
+
+<section
+  id="work"
+  aria-labelledby="work-heading"
+  class:list={[
+    'scroll-mt-(--nav-height)',
+    compareFollows ? 'pt-[72px] pb-10 md:pt-32 md:pb-12' : 'section-y',
+  ]}
+>
+  <div class="container-site">
+    <WorkGallery client:visible items={items}>
+      <SectionHeading
+        id="work-heading"
+        smallHeading={text?.smallHeading}
+        mainHeading={text?.mainHeading || 'Selected work'}
+      />
+    </WorkGallery>
+  </div>
+</section>

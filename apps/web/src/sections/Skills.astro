@@ -1,0 +1,45 @@
+---
+/**
+ * Skills (Developer) / Creative toolkit (Creator), DESIGN.md §3.6: two drifting chip rows, then the
+ * tabbed panel. The Creator side lays its cards out 4 across (+ 2 wide).
+ */
+import type { PublicContent, View } from '@portfolio/shared';
+import Marquee from '../components/Marquee.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { SkillTabs } from '../islands/SkillTabs';
+
+interface Props {
+  content: PublicContent;
+  view: View;
+}
+const { content, view } = Astro.props;
+const side = content.views[view];
+const text = side.sectionTexts.skills;
+const groups = side.skills.skillGroups.filter((group) => group.skills.length > 0);
+const label = view === 'developer' ? 'Skills' : 'Creative toolkit';
+---
+
+<section id="skills" aria-labelledby="skills-heading" class="section-y scroll-mt-(--nav-height)">
+  <div class="container-site">
+    <SectionHeading
+      id="skills-heading"
+      smallHeading={text?.smallHeading}
+      mainHeading={text?.mainHeading || label}
+    />
+  </div>
+  <div class="mt-6 md:mt-10">
+    <Marquee rows={[side.skills.scrollingRow1, side.skills.scrollingRow2]} label={label} />
+  </div>
+  {
+    groups.length > 0 && (
+      <div class="container-site mt-10">
+        <SkillTabs
+          client:visible
+          groups={groups}
+          label={view === 'developer' ? 'Skill groups' : 'Toolkit groups'}
+          columns={view === 'developer' ? 3 : 4}
+        />
+      </div>
+    )
+  }
+</section>

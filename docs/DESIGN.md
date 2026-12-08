@@ -261,6 +261,20 @@ appears on keyboard focus. Below `lg` the nav shows only the logo and the theme 
   the email is a mailto link once it is a real address.
 - Rolling words, count-up, marquee drift, typing and the self-drawing rail come with the animations (M19).
 
+**Built as (decisions, M17, Creator side):**
+
+- **Work playback (Q10):** uploaded videos (and songs with only an audio file) play in a lightbox; YouTube links play
+  in the same lightbox through `youtube-nocookie.com`, loaded only after the click; other links (Instagram…) open in
+  a new tab. Cards with nothing to play show no play button. Lightbox closes with ×, Esc or a click outside.
+- **Now singing (Q11):** plays the uploaded audio of the work marked "Now singing", with a progress bar; with no
+  audio but a link, the button opens the link in a new tab; with neither, the button is greyed out.
+- **Gallery filter:** only types that have works are offered (Films = short films + AI films).
+- **Tap a passion:** every passion is a chip; passions without a description show just the bold name.
+- **Channel / blog cards** become links once they have a URL.
+- **Compare card** is its own section after the gallery (Settings → "Before / after"); one native range drives both
+  the handle on the picture and the slider below. Without images it uses the §1.3 placeholders.
+- **Toolkit cards:** 4 across, the last two wide when there are 4 + 2.
+
 ### 3.1 Nav
 
 - **Logo** `✦ ARAVIND` (links to top).

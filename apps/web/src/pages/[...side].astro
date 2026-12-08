@@ -1,10 +1,9 @@
 ---
 /**
  * One page per side (docs/PLAN.md §8): the default side at `/`, the other at `/developer` or
- * `/creator`. Developer sections: M16. Creator sections arrive in M17 (headings only until then).
+ * `/creator`. Sections follow `pageSections` (lib/site.ts) and the Settings switches.
  */
 import type { View } from '@portfolio/shared';
-import SectionHeading from '../components/SectionHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadContent } from '../lib/content';
 import { defaultViewOf, shownSections, views } from '../lib/site';
@@ -13,7 +12,11 @@ import Hero from '../sections/Hero.astro';
 import DevAbout from '../sections/developer/About.astro';
 import DevExperience from '../sections/developer/Experience.astro';
 import DevProjects from '../sections/developer/Projects.astro';
-import DevSkills from '../sections/developer/Skills.astro';
+import Skills from '../sections/Skills.astro';
+import CreatorAbout from '../sections/creator/About.astro';
+import BeforeAfter from '../sections/creator/BeforeAfter.astro';
+import Journey from '../sections/creator/Journey.astro';
+import Work from '../sections/creator/Work.astro';
 
 export async function getStaticPaths() {
   const { content } = await loadContent();
@@ -30,41 +33,33 @@ interface Props {
 const { view } = Astro.props;
 const { content } = await loadContent();
 const sections = shownSections(content, view);
-const developerSections = {
-  about: DevAbout,
-  experience: DevExperience,
-  projects: DevProjects,
-  skills: DevSkills,
-} as const;
+const compareFollows = sections.some((section) => section.name === 'before_after');
 ---
 
 <BaseLayout content={content} view={view}>
   <Hero content={content} view={view} />
   {
     sections.map((section) => {
-      if (section.name === 'contact') return <Contact content={content} view={view} />;
-      if (view === 'developer' && section.name in developerSections) {
-        const Section = developerSections[section.name as keyof typeof developerSections];
-        return <Section content={content} />;
+      switch (section.name) {
+        case 'about':
+          return view === 'developer' ? <DevAbout content={content} /> : <CreatorAbout content={content} />;
+        case 'experience':
+          return view === 'developer' ? (
+            <DevExperience content={content} />
+          ) : (
+            <Journey content={content} />
+          );
+        case 'projects':
+          return <DevProjects content={content} />;
+        case 'selected_work':
+          return <Work content={content} compareFollows={compareFollows} />;
+        case 'before_after':
+          return <BeforeAfter content={content} />;
+        case 'skills':
+          return <Skills content={content} view={view} />;
+        case 'contact':
+          return <Contact content={content} view={view} />;
       }
-      const text =
-        section.name === 'before_after'
-          ? content.views[view].beforeAfterShowcase
-          : content.views[view].sectionTexts[section.name];
-      return (
-        <section
-          id={section.id}
-          aria-labelledby={`${section.id}-heading`}
-          class="section-y scroll-mt-(--nav-height)"
-        >
-          <SectionHeading
-            class="container-site"
-            id={`${section.id}-heading`}
-            smallHeading={text?.smallHeading}
-            mainHeading={text?.mainHeading || section.name}
-          />
-        </section>
-      );
     })
   }
 </BaseLayout>

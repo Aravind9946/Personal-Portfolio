@@ -1,0 +1,49 @@
+---
+/** Compare card (DESIGN.md §3.5): text left, before/after slider right; stacked below `lg`. */
+import type { PublicContent } from '@portfolio/shared';
+import { CompareSlider } from '../../islands/CompareSlider';
+import { fileOf } from '../../lib/site';
+
+interface Props {
+  content: PublicContent;
+}
+const { content } = Astro.props;
+const showcase = content.views.creator.beforeAfterShowcase;
+const image = (id: string | null | undefined) => {
+  const file = fileOf(content, id);
+  return file ? { url: file.url, alt: file.altText } : null;
+};
+---
+
+{
+  showcase && (
+    <section
+      id="before-after"
+      aria-labelledby="before-after-heading"
+      class="scroll-mt-(--nav-height)"
+    >
+      <div class="container-site">
+        <div class="grid items-center gap-8 rounded-lg border border-border bg-surface p-5 shadow-md md:p-8 lg:grid-cols-2 lg:gap-12">
+          <div>
+            {showcase.smallHeading && (
+              <p class="t-eyebrow text-accent-text">{showcase.smallHeading}</p>
+            )}
+            <h2 id="before-after-heading" class="mt-3 t-h3 text-text">
+              {showcase.mainHeading}
+            </h2>
+            {showcase.description && (
+              <p class="mt-3 t-body-sm text-muted">{showcase.description}</p>
+            )}
+          </div>
+          <CompareSlider
+            client:visible
+            before={image(showcase.beforeImageId)}
+            after={image(showcase.afterImageId)}
+            beforeCaption={showcase.beforeCaption}
+            afterCaption={showcase.afterCaption}
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
