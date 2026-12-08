@@ -61,7 +61,7 @@ export function Terminal({ title, commands, firstCommandId }: Props) {
         role="radiogroup"
         aria-label="Terminal commands"
         aria-controls={outputId}
-        className="flex gap-2 border-t border-border px-4 py-3 max-md:overflow-x-auto md:flex-wrap"
+        className="flex gap-2 border-t border-border px-4 py-3 max-md:overflow-x-auto max-md:[scrollbar-width:none] md:flex-wrap"
       >
         {commands.map((command) => {
           const checked = command.id === selected.id;

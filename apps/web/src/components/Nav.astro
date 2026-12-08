@@ -1,26 +1,32 @@
 ---
 /**
- * Sticky nav (DESIGN.md §3.1): logo · centred links · theme button · "Connect".
- * Scroll-spy and the scroll-progress bar come with the animations (M19); the phone menu with M18.
+ * Sticky nav (DESIGN.md §3.1 / §2): logo · centred links · theme button · "Connect" on desktop;
+ * logo · theme · menu button below `lg`, opening a panel under the bar (agreed in M18).
+ * Scroll-spy and the scroll-progress bar come with the animations (M19).
  */
+import type { View } from '@portfolio/shared';
 import type { NavLink } from '../lib/site';
+import { buttonClass } from '../lib/ui';
+import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import SideSwitch from './SideSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   links: NavLink[];
   showContact: boolean;
+  view: View;
+  defaultView: View;
 }
-const { links, showContact } = Astro.props;
-const button =
-  'inline-flex h-10 items-center justify-center gap-2 rounded-sm px-4 t-button transition-[filter,transform] active:scale-[0.98] motion-reduce:active:scale-100';
+const { links, showContact, view, defaultView } = Astro.props;
 ---
 
-<header
-  class="glass sticky top-0 z-40 border-b border-border"
-  style="height: var(--nav-height)"
->
-  <nav aria-label="Main" class="container-site flex h-full items-center justify-between gap-6">
+<header class="glass sticky top-0 z-40 border-b border-border" data-site-header>
+  <nav
+    aria-label="Main"
+    class="container-site flex items-center justify-between gap-6"
+    style="height: var(--nav-height)"
+  >
     <a href="#top" class="rounded-sm" aria-label="ARAVIND, back to top"><Logo /></a>
     <ul class="hidden items-center gap-1 lg:flex">
       {
@@ -30,7 +36,7 @@ const button =
               href={link.href}
               data-nav-link
               aria-current={index === 0 ? 'true' : undefined}
-              class="block rounded-full px-4 py-2 t-nav text-muted transition-colors hover:text-text aria-[current]:bg-surface-2 aria-[current]:text-accent-text light:aria-[current]:bg-accent-tint light:aria-[current]:text-accent"
+              class="block rounded-full px-4 py-2 t-nav text-muted transition-colors hover:text-text aria-[current]:bg-surface-2 aria-[current]:text-accent-text light:aria-[current]:bg-accent-tint"
             >
               {link.label}
             </a>
@@ -42,14 +48,64 @@ const button =
       <ThemeToggle />
       {
         showContact && (
-          <a
-            href="#contact"
-            class={`${button} bg-btn-primary text-btn-fg shadow-btn hover:brightness-105 max-lg:hidden`}
-          >
+          <a href="#contact" class={`${buttonClass.primary} h-10 px-4 max-lg:hidden`}>
+            Connect
+          </a>
+        )
+      }
+      <button
+        type="button"
+        class="group grid size-12 place-items-center rounded-md bg-btn-primary text-btn-fg shadow-btn transition-[filter] hover:brightness-105 lg:hidden"
+        aria-expanded="false"
+        aria-controls="site-menu"
+        aria-label="Open menu"
+        data-menu-button
+      >
+        <span class="group-aria-expanded:hidden"><Icon name="Menu" class="size-5" /></span>
+        <span class="hidden group-aria-expanded:inline"><Icon name="X" class="size-5" /></span>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="site-menu"
+    hidden
+    data-menu-panel
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto border-b border-border bg-surface shadow-lg lg:hidden"
+  >
+    <div class="container-site flex flex-col gap-6 py-6">
+      <ul class="flex flex-col gap-1" aria-label="Sections">
+        {
+          links.map((link, index) => (
+            <li>
+              <a
+                href={link.href}
+                data-nav-link
+                data-menu-link
+                aria-current={index === 0 ? 'true' : undefined}
+                class="block rounded-md px-4 py-3 t-h3 text-muted transition-colors hover:text-text aria-[current]:bg-surface-2 aria-[current]:text-accent-text light:aria-[current]:bg-accent-tint"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <SideSwitch view={view} defaultView={defaultView} fullWidth />
+      {
+        showContact && (
+          <a href="#contact" data-menu-link class={`${buttonClass.primary} w-full`}>
             Connect
           </a>
         )
       }
     </div>
-  </nav>
+  </div>
 </header>
+<div hidden data-menu-backdrop class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+
+<script>
+  import { setUpMobileMenu } from '../scripts/mobile-menu';
+
+  document.addEventListener('astro:page-load', () => setUpMobileMenu());
+</script>

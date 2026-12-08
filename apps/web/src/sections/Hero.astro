@@ -6,7 +6,8 @@
  */
 import type { PublicContent, View } from '@portfolio/shared';
 import { splitHeadline } from '../lib/format';
-import { defaultViewOf, fileOf, shownSections, viewPath } from '../lib/site';
+import SideSwitch from '../components/SideSwitch.astro';
+import { defaultViewOf, fileOf, shownSections } from '../lib/site';
 import { buttonClass } from '../lib/ui';
 
 interface Props {
@@ -27,11 +28,6 @@ const nextSection = sections.find((section) => section.name !== 'contact') ?? se
 const showContact = sections.some((section) => section.name === 'contact');
 const showBadge = view === 'developer' && settings?.showOpenToWorkBadge && settings.openToWorkBadgeText;
 
-const sides = (['developer', 'creator'] as const).map((side) => ({
-  side,
-  href: viewPath(side, defaultView),
-  current: side === view,
-}));
 ---
 
 <section aria-labelledby="hero-heading" class="relative isolate overflow-clip">
@@ -62,27 +58,7 @@ const sides = (['developer', 'creator'] as const).map((side) => ({
       }
     </div>
 
-    <nav aria-label="Side of the site" class="mt-8">
-      <ul class="relative flex rounded-full border border-border bg-surface p-1">
-        {
-          sides.map(({ side, href, current }) => (
-            <li>
-              <a
-                href={href}
-                aria-current={current ? 'page' : undefined}
-                data-side-link={side}
-                class="flex h-10 items-center gap-2 rounded-full px-5 t-nav text-muted transition-colors hover:text-text aria-[current]:bg-pill aria-[current]:text-pill-fg"
-              >
-                <span aria-hidden="true" class="font-mono">
-                  {side === 'developer' ? '</>' : '✦'}
-                </span>
-                {side === 'developer' ? 'Developer' : 'Creator'}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <SideSwitch view={view} defaultView={defaultView} class="mt-8" />
 
     {
       showBadge && (

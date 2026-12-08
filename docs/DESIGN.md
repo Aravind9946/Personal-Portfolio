@@ -275,6 +275,16 @@ appears on keyboard focus. Below `lg` the nav shows only the logo and the theme 
   the handle on the picture and the slider below. Without images it uses the §1.3 placeholders.
 - **Toolkit cards:** 4 across, the last two wide when there are 4 + 2.
 
+**Built as (decisions, M18, responsive):**
+
+- **Phone / tablet menu (below `lg`):** the filled menu button (48 px, r 14) opens a solid panel under the nav bar:
+  large section links (active one with the accent pill), the Developer / Creator switch at full width, and a
+  full-width "Connect". The page behind dims and stops scrolling. Esc (focus back on the button), the backdrop, a
+  link, tabbing out of the nav or widening past `lg` close it; the button reads "Open menu" / "Close menu" (☰ / ×).
+- **Gallery filter** sits beside the heading from `lg`; below that it goes under the heading.
+- Horizontally swiped rows (terminal commands, skill tabs, gallery) hide their scrollbars.
+- The About paragraph shortened on phones in the mock is content, so it isn't cut automatically.
+
 ### 3.1 Nav
 
 - **Logo** `✦ ARAVIND` (links to top).

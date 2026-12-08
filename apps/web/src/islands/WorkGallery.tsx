@@ -34,13 +34,13 @@ export function WorkGallery({ items, children }: Props) {
 
   return (
     <div>
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         {children}
         {filters.length > 2 && (
           <div
             role="radiogroup"
             aria-label="Filter work"
-            className="flex gap-1 overflow-x-auto max-md:-mx-(--gutter) max-md:px-(--gutter) md:inline-flex md:rounded-full md:border md:border-border md:bg-surface md:p-1"
+            className="flex shrink-0 gap-1 overflow-x-auto [scrollbar-width:none] max-md:-mx-(--gutter) max-md:px-(--gutter) md:inline-flex md:rounded-full md:border md:border-border md:bg-surface md:p-1"
           >
             {filters.map((label) => (
               <button
@@ -59,7 +59,7 @@ export function WorkGallery({ items, children }: Props) {
       </div>
 
       <ul
-        className="mt-6 flex snap-x snap-mandatory gap-4 md:mt-10 overflow-x-auto pb-2 max-md:-mx-(--gutter) max-md:px-(--gutter) md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3"
+        className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] md:mt-10 max-md:-mx-(--gutter) max-md:px-(--gutter) md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3"
         aria-label="Selected work"
       >
         {shown.map((item) => (

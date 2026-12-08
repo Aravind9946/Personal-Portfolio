@@ -1,0 +1,41 @@
+---
+/** Developer / Creator switch (DESIGN.md §3.2): two links, the current side as the selected pill. */
+import type { View } from '@portfolio/shared';
+import { viewPath } from '../lib/site';
+
+interface Props {
+  view: View;
+  defaultView: View;
+  class?: string;
+  /** Stretch both halves to fill the width (phone menu). */
+  fullWidth?: boolean;
+}
+const { view, defaultView, class: className = '', fullWidth = false } = Astro.props;
+const sides = (['developer', 'creator'] as const).map((side) => ({
+  side,
+  href: viewPath(side, defaultView),
+  current: side === view,
+}));
+---
+
+<nav aria-label="Side of the site" class={className}>
+  <ul class:list={['relative flex rounded-full border border-border bg-surface p-1', fullWidth && 'w-full']}>
+    {
+      sides.map(({ side, href, current }) => (
+        <li class:list={[fullWidth && 'flex-1']}>
+          <a
+            href={href}
+            aria-current={current ? 'page' : undefined}
+            data-side-link={side}
+            class="flex h-10 items-center justify-center gap-2 rounded-full px-5 t-nav text-muted transition-colors hover:text-text aria-[current]:bg-pill aria-[current]:text-pill-fg"
+          >
+            <span aria-hidden="true" class="font-mono">
+              {side === 'developer' ? '</>' : '✦'}
+            </span>
+            {side === 'developer' ? 'Developer' : 'Creator'}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

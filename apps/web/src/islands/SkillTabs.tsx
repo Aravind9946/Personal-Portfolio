@@ -35,7 +35,7 @@ export function SkillTabs({ groups, label, columns = 3 }: Props) {
       <div
         role="tablist"
         aria-label={label}
-        className="-mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) pb-1 md:mx-0 md:flex-wrap md:px-0"
+        className="-mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0"
       >
         {groups.map((item, index) => {
           const selected = index === selectedIndex;
