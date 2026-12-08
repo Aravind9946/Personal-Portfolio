@@ -9,6 +9,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import { NowSinging } from '../../islands/NowSinging';
 import { Passions } from '../../islands/Passions';
 import { fileOf } from '../../lib/site';
+import { liftClass } from '../../lib/ui';
 
 interface Props {
   content: PublicContent;
@@ -40,12 +41,12 @@ const tile =
         smallHeading={text?.smallHeading}
         mainHeading={text?.mainHeading || 'About'}
       />
-      <div class="mt-6 flex flex-col gap-4 md:mt-10">
+      <div class="mt-6 flex flex-col gap-4 md:mt-10" data-reveal>
         {text?.paragraphs.map((paragraph) => <p class="t-body text-muted">{paragraph}</p>)}
       </div>
       {
         side.creatorLinks.length > 0 && (
-          <ul class="mt-8 grid grid-cols-2 gap-3">
+          <ul class="mt-8 grid grid-cols-2 gap-3" data-reveal>
             {side.creatorLinks.map((link) => {
               const inner = (
                 <>
@@ -65,7 +66,8 @@ const tile =
                       href={link.linkUrl}
                       target="_blank"
                       rel="noopener"
-                      class={`${tile} hover:border-border-strong`}
+                      class={`${tile} ${liftClass}`}
+                      data-halo
                     >
                       {inner}
                       <span class="sr-only">(opens in a new tab)</span>
@@ -80,7 +82,7 @@ const tile =
         )
       }
     </div>
-    <div class="flex min-w-0 flex-col gap-4 lg:col-span-5">
+    <div class="flex min-w-0 flex-col gap-4 lg:col-span-5" data-reveal>
       {
         song && (
           <NowSinging

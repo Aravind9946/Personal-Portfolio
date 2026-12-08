@@ -52,7 +52,12 @@ const adminUrl = import.meta.env.PUBLIC_ADMIN_URL || 'http://localhost:5173';
     <Seo meta={meta} jsonLd={personJsonLd(content, siteUrl, meta)} />
     <ClientRouter />
   </head>
-  <body id="top" class="min-h-dvh bg-bg bg-starfield text-text light:bg-dot-grid">
+  <body id="top" class="min-h-dvh bg-starfield text-text light:bg-dot-grid">
+    <div
+      aria-hidden="true"
+      class="stars-twinkle pointer-events-none fixed inset-0 -z-10 bg-starfield opacity-0 [background-position:240px_160px]"
+    >
+    </div>
     <a
       href="#main"
       class="sr-only z-50 rounded-sm bg-surface px-4 py-2 t-small text-text focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -75,6 +80,10 @@ const adminUrl = import.meta.env.PUBLIC_ADMIN_URL || 'http://localhost:5173';
     />
     <script>
       import '../scripts/theme';
+      import { startMotion, stopMotion } from '../motion/init';
+
+      document.addEventListener('astro:page-load', startMotion);
+      document.addEventListener('astro:before-swap', stopMotion);
     </script>
   </body>
 </html>

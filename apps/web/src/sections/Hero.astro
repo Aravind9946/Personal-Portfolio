@@ -58,7 +58,7 @@ const showBadge = view === 'developer' && settings?.showOpenToWorkBadge && setti
       }
     </div>
 
-    <SideSwitch view={view} defaultView={defaultView} class="mt-8" />
+    <SideSwitch view={view} defaultView={defaultView} class="mt-8" morph />
 
     {
       showBadge && (
@@ -82,10 +82,12 @@ const showBadge = view === 'developer' && settings?.showOpenToWorkBadge && setti
         <p class="mt-6 t-lead text-muted">
           Right now:{' '}
           <span
-            class="font-semibold text-accent-text"
+            class="inline-block overflow-hidden align-bottom font-semibold text-accent-text"
             data-rotating-words={JSON.stringify(words)}
           >
-            {words[0]}
+            <span class="inline-block" data-rotating-word>
+              {words[0]}
+            </span>
           </span>
         </p>
       )

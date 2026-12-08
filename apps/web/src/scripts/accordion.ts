@@ -1,3 +1,5 @@
+import { animatePanel } from '../motion/accordion';
+
 /**
  * Experience cards: "Show details" / "Hide details" toggle the panel, the card outline and the
  * timeline dot. Works with server-rendered markup (`data-accordion-*`); idempotent per page load.
@@ -15,7 +17,7 @@ export function toggle(button: HTMLButtonElement) {
   const item = button.closest('[data-accordion-item]');
   const panel = document.getElementById(button.getAttribute('aria-controls') ?? '');
   button.setAttribute('aria-expanded', String(open));
-  if (panel) panel.hidden = !open;
+  if (panel) animatePanel(panel, open);
   const card = item?.querySelector('[data-accordion-card]');
   card?.classList.toggle('border-border-strong', open);
   card?.classList.toggle('border-border', !open);

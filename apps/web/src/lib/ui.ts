@@ -10,6 +10,10 @@ export const buttonClass = {
 /** Glass card with a hairline (dark: glow on hover, light: soft shadow). */
 export const cardClass = 'rounded-lg border border-border bg-surface shadow-md';
 
+/** Hover lift (DESIGN.md §1.5): −2 px + one shadow step + brighter border; no movement when reduced. */
+export const liftClass =
+  'transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-hover motion-reduce:hover:translate-y-0';
+
 /** Nested tile inside a card (experience highlights, skill cards). */
 export const tileClass = 'rounded-md border border-border bg-surface-2 p-4 md:p-5';
 

@@ -2,6 +2,8 @@
  * Theme button behaviour. The first paint is handled by the inline script in BaseLayout, which
  * also keeps the theme across page swaps; this file only switches it and keeps labels right.
  */
+import { withThemeTransition } from '../motion/theme-transition';
+
 const storageKey = 'theme';
 
 const current = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
@@ -17,13 +19,15 @@ document.addEventListener('click', (event) => {
   const button = (event.target as Element | null)?.closest('[data-theme-toggle]');
   if (!button) return;
   const next = current() === 'light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = next;
+  withThemeTransition(() => {
+    document.documentElement.dataset.theme = next;
+    syncLabels();
+  });
   try {
     localStorage.setItem(storageKey, next);
   } catch {
     // Private mode: the choice lasts for this page only.
   }
-  syncLabels();
 });
 
 document.addEventListener('astro:page-load', syncLabels);

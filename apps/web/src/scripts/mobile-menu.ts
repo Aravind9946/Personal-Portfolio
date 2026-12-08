@@ -21,6 +21,7 @@ export function setUpMobileMenu(root: Document = document) {
     panel.hidden = true;
     if (backdrop) backdrop.hidden = true;
     root.documentElement.style.removeProperty('overflow');
+    document.dispatchEvent(new CustomEvent('site-menu:toggle', { detail: { open: false } }));
     if (returnFocus) button.focus();
   };
 
@@ -30,6 +31,7 @@ export function setUpMobileMenu(root: Document = document) {
     panel.hidden = false;
     if (backdrop) backdrop.hidden = false;
     root.documentElement.style.overflow = 'hidden';
+    document.dispatchEvent(new CustomEvent('site-menu:toggle', { detail: { open: true } }));
     panel.querySelector<HTMLElement>('a, button')?.focus();
   };
 

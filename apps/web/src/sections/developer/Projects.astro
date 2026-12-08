@@ -8,6 +8,7 @@ import type { PublicContent } from '@portfolio/shared';
 import Icon from '../../components/Icon.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { fileOf } from '../../lib/site';
+import { liftClass } from '../../lib/ui';
 
 interface Props {
   content: PublicContent;
@@ -33,7 +34,11 @@ const link =
     <ul class="mt-6 grid gap-4 md:mt-10 md:grid-cols-2 lg:grid-cols-3">
       {
         projects.map((project) => (
-          <li class="flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-md">
+          <li
+            class={`flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-md ${liftClass}`}
+            data-reveal
+            data-halo
+          >
             <div class="aspect-[16/10] bg-surface-2">
               {project.cover ? (
                 <img

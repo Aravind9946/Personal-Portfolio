@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { useTypewriter } from '../motion/typewriter';
 
 export interface TerminalCommand {
   id: string;
@@ -13,14 +14,27 @@ interface Props {
 }
 
 /**
- * About terminal (DESIGN.md §3.3): pick a command chip to print its output. The typing effect and
- * blinking cursor come with the animations (M19); without them the output appears at once.
+ * About terminal (DESIGN.md §3.3): pick a command chip to "type" it and print its output. The first
+ * command shows at once; with reduced motion every command does.
  */
 export function Terminal({ title, commands, firstCommandId }: Props) {
   const [selectedId, setSelectedId] = useState(firstCommandId ?? commands[0]?.id);
+  const [picked, setPicked] = useState(false);
   const selected = commands.find((command) => command.id === selectedId) ?? commands[0];
   const outputId = useId();
+  const { typed, done } = useTypewriter(selected?.commandText ?? '', picked);
   if (!selected) return null;
+  const choose = (id: string) => {
+    setPicked(true);
+    setSelectedId(id);
+  };
+  const cursor = (
+    <span
+      aria-hidden="true"
+      className="inline-block h-[1.1em] w-[0.6em] translate-y-[0.2em] bg-text"
+      data-cursor
+    />
+  );
   const tapTitle = title.replace(/\bclick\b/, 'tap');
 
   return (
@@ -44,18 +58,20 @@ export function Terminal({ title, commands, firstCommandId }: Props) {
       >
         <p>
           <span className="text-term-prompt">➜</span> <span className="text-accent-text">~</span>{' '}
-          <span className="text-text">{selected.commandText}</span>
+          <span className="text-text">{typed}</span>
+          {!done && cursor}
         </p>
-        {selected.outputLines.map((line, index) => (
-          <p key={index}>{line}</p>
-        ))}
-        <p aria-hidden="true">
-          <span className="text-term-prompt">➜</span> <span className="text-accent-text">~</span>{' '}
-          <span
-            className="inline-block h-[1.1em] w-[0.6em] translate-y-[0.2em] bg-text"
-            data-cursor
-          />
-        </p>
+        {done && (
+          <>
+            {selected.outputLines.map((line, index) => (
+              <p key={index}>{line}</p>
+            ))}
+            <p aria-hidden="true">
+              <span className="text-term-prompt">➜</span>{' '}
+              <span className="text-accent-text">~</span> {cursor}
+            </p>
+          </>
+        )}
       </div>
       <div
         role="radiogroup"
@@ -72,14 +88,14 @@ export function Terminal({ title, commands, firstCommandId }: Props) {
               role="radio"
               aria-checked={checked}
               tabIndex={checked ? 0 : -1}
-              onClick={() => setSelectedId(command.id)}
+              onClick={() => choose(command.id)}
               onKeyDown={(event) => {
                 const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
                 if (!step) return;
                 event.preventDefault();
                 const index = commands.findIndex((c) => c.id === selected.id);
                 const next = commands[(index + step + commands.length) % commands.length]!;
-                setSelectedId(next.id);
+                choose(next.id);
                 const group = event.currentTarget.parentElement;
                 group?.querySelectorAll('button')[commands.indexOf(next)]?.focus();
               }}

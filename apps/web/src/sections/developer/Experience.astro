@@ -8,7 +8,7 @@ import type { PublicContent } from '@portfolio/shared';
 import Icon from '../../components/Icon.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { experienceMeta, experienceTitle } from '../../lib/format';
-import { tileClass } from '../../lib/ui';
+import { liftClass, tileClass } from '../../lib/ui';
 
 interface Props {
   content: PublicContent;
@@ -44,7 +44,7 @@ const entries = side.workExperience.map((entry) => ({
           const open = entry.hasDetails && entry.isOpenByDefault;
           const detailsId = `experience-${entry.id}`;
           return (
-            <li class="relative" data-accordion-item>
+            <li class="relative" data-accordion-item data-reveal>
               <span
                 aria-hidden="true"
                 data-timeline-dot
@@ -55,10 +55,12 @@ const entries = side.workExperience.map((entry) => ({
               />
               <article
                 class:list={[
-                  'rounded-lg border bg-surface p-5 shadow-md transition-colors md:p-7',
+                  'rounded-lg border bg-surface p-5 shadow-md md:p-7',
+                  liftClass,
                   open ? 'border-border-strong' : 'border-border',
                 ]}
                 data-accordion-card
+                data-halo
               >
                 <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                   <div>
@@ -82,7 +84,7 @@ const entries = side.workExperience.map((entry) => ({
                   )}
                 </div>
                 {entry.hasDetails && (
-                  <div id={detailsId} hidden={!open} data-accordion-panel>
+                  <div id={detailsId} hidden={!open} class="overflow-hidden" data-accordion-panel>
                     {entry.shortDescription && (
                       <p class="mt-5 t-body-sm text-muted">{entry.shortDescription}</p>
                     )}

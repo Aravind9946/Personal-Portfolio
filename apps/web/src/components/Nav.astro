@@ -22,6 +22,11 @@ const { links, showContact, view, defaultView } = Astro.props;
 ---
 
 <header class="glass sticky top-0 z-40 border-b border-border" data-site-header>
+  <span
+    aria-hidden="true"
+    data-scroll-progress
+    class="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 bg-accent"
+    style="transform: scaleX(0); transform-origin: left center"></span>
   <nav
     aria-label="Main"
     class="container-site flex items-center justify-between gap-6"

@@ -30,9 +30,10 @@ const names = [...new Set(rows.flat().map((skill) => skill.skillName))];
           class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
           data-marquee={index % 2 === 0 ? 'left' : 'right'}
         >
-          <div class:list={['flex w-max gap-3', index % 2 === 1 && '-translate-x-1/4']} data-marquee-track>
-            {[...row, ...row].map((skill) => (
+          <div class="flex w-max gap-3" data-marquee-track>
+            {[...row, ...row].map((skill, chipIndex) => (
               <span
+                data-marquee-copy={chipIndex >= row.length ? '' : undefined}
                 class={`shrink-0 rounded-full border px-5 py-3 t-chip text-[16px] ${chipColourClass[skill.chipColour]}`}
               >
                 {skill.skillName}

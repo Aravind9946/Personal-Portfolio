@@ -26,13 +26,13 @@ const first = side.aboutTerminalCommands.find(
         smallHeading={text?.smallHeading}
         mainHeading={text?.mainHeading || 'About'}
       />
-      <div class="mt-6 flex flex-col gap-4 md:mt-10">
+      <div class="mt-6 flex flex-col gap-4 md:mt-10" data-reveal>
         {text?.paragraphs.map((paragraph) => <p class="t-body text-muted">{paragraph}</p>)}
       </div>
     </div>
     {
       commands.length > 0 && (
-        <div class="min-w-0 lg:col-span-5">
+        <div class="min-w-0 lg:col-span-5" data-reveal>
           <Terminal
             client:visible
             title={text?.extraDetails.terminalTitle || 'aravind@portfolio: ~'}

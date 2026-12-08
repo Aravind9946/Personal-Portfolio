@@ -9,8 +9,10 @@ interface Props {
   class?: string;
   /** Stretch both halves to fill the width (phone menu). */
   fullWidth?: boolean;
+  /** The selected pill slides to the other side on the page swap (hero only: names must be unique). */
+  morph?: boolean;
 }
-const { view, defaultView, class: className = '', fullWidth = false } = Astro.props;
+const { view, defaultView, class: className = '', fullWidth = false, morph = false } = Astro.props;
 const sides = (['developer', 'creator'] as const).map((side) => ({
   side,
   href: viewPath(side, defaultView),
@@ -27,6 +29,7 @@ const sides = (['developer', 'creator'] as const).map((side) => ({
             href={href}
             aria-current={current ? 'page' : undefined}
             data-side-link={side}
+            transition:name={morph && current ? 'side-switch-pill' : undefined}
             class="flex h-10 items-center justify-center gap-2 rounded-full px-5 t-nav text-muted transition-colors hover:text-text aria-[current]:bg-pill aria-[current]:text-pill-fg"
           >
             <span aria-hidden="true" class="font-mono">

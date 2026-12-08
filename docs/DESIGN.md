@@ -430,6 +430,17 @@ Hairline on top. `© 2026 Aravind · Built with care (and a little AI)` · `↑ 
 | **Buttons**              | primary: glow intensifies on hover; press scale .98                                                                                                                                           | no scale                |
 | Smooth scroll            | Lenis for the page; anchor links glide                                                                                                                                                        | native scroll           |
 
+**Built as (decisions, M19, motion):** all motion lives in `apps/web/src/motion/` and starts on `astro:page-load`,
+stops on `astro:before-swap`. One `gsap.matchMedia()` with a motion branch and a reduced branch (reveals become a
+0.2 s fade; numbers, words, marquee rows and the timeline rail show their final state). Elements that reveal carry
+`data-reveal`; cards that get the halo carry `data-halo`. Lenis runs on GSAP's ticker; in-page `#` links are
+handled by our own click handler so they glide (Lenis honours each section's scroll margin) and the address bar still
+updates; Lenis pauses while the phone menu is open. Scroll progress and scroll-spy run in both branches. Theme switch
+cross-fades with the View Transition API where the browser has it (instant otherwise). Switching sides morphs the
+side-switch pill with Astro's view transition (`side-switch-pill`). Gallery filter re-layout uses GSAP Flip. Terminal
+types only commands the visitor clicks. Twinkle, cursor blink and equaliser bars are CSS animations under
+`prefers-reduced-motion: no-preference`.
+
 ---
 
 ## 4. Admin panel ("ARAVIND Studio")

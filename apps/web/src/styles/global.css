@@ -2,6 +2,7 @@
 @import '@portfolio/tokens/fonts.css';
 @import '@portfolio/tokens/tokens.css';
 @import '@portfolio/tokens/theme.css';
+@import '../motion/motion.css';
 
 /*
  * Page background (DESIGN.md §3): a still starfield in dark (`--stars` is transparent in light),
@@ -37,7 +38,8 @@
     color-mix(in srgb, var(--hero-glow) 22%, transparent),
     transparent 100%
   );
-  box-shadow: 0 -24px 140px color-mix(in srgb, var(--hero-glow) 30%, transparent);
+  box-shadow: 0 -24px 140px
+    color-mix(in srgb, var(--hero-glow) var(--horizon-glow, 30%), transparent);
 }
 @media (width < 48rem) {
   .horizon-arc {

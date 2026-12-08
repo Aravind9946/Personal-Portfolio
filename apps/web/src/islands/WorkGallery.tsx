@@ -1,5 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { useFlip } from '../motion/use-flip';
 import { type GalleryItem, workFilters, workTypeLabels } from '../lib/media';
+import { liftClass } from '../lib/ui';
 
 interface Props {
   items: GalleryItem[];
@@ -17,6 +19,8 @@ type Filter = 'All' | (typeof workFilters)[number]['label'];
 export function WorkGallery({ items, children }: Props) {
   const [filter, setFilter] = useState<Filter>('All');
   const [open, setOpen] = useState<GalleryItem | null>(null);
+  const grid = useRef<HTMLUListElement>(null);
+  const flip = useFlip(grid, filter);
   const filters: Filter[] = [
     'All',
     ...workFilters
@@ -48,7 +52,11 @@ export function WorkGallery({ items, children }: Props) {
                 type="button"
                 role="radio"
                 aria-checked={filter === label}
-                onClick={() => setFilter(label)}
+                onClick={() => {
+                  if (label === filter) return;
+                  flip.capture();
+                  setFilter(label);
+                }}
                 className="h-9 shrink-0 rounded-full border border-border px-4 t-nav text-muted transition-colors hover:text-text aria-checked:border-transparent aria-checked:bg-pill aria-checked:text-pill-fg md:border-transparent"
               >
                 {label}
@@ -59,11 +67,16 @@ export function WorkGallery({ items, children }: Props) {
       </div>
 
       <ul
+        ref={grid}
         className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] md:mt-10 max-md:-mx-(--gutter) max-md:px-(--gutter) md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3"
         aria-label="Selected work"
       >
         {shown.map((item) => (
-          <li key={item.id} className="w-[80%] shrink-0 snap-start md:w-auto">
+          <li
+            key={item.id}
+            data-flip-id={item.id}
+            className="w-[80%] shrink-0 snap-start md:w-auto"
+          >
             <WorkCard item={item} onOpen={() => setOpen(item)} />
           </li>
         ))}
@@ -116,12 +129,11 @@ function WorkCard({ item, onOpen }: { item: GalleryItem; onOpen: () => void }) {
       {item.creditsText && <p className="mt-1 t-small text-subtle">{item.creditsText}</p>}
     </div>
   );
-  const card =
-    'group block h-full overflow-hidden rounded-lg border border-border bg-surface text-left shadow-md transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-hover motion-reduce:hover:translate-y-0';
+  const card = `group block h-full overflow-hidden rounded-lg border border-border bg-surface text-left shadow-md ${liftClass}`;
 
   if (playback.kind === 'link') {
     return (
-      <a href={playback.url} target="_blank" rel="noopener" className={card}>
+      <a href={playback.url} target="_blank" rel="noopener" className={card} data-halo>
         {media}
         {body}
         <span className="sr-only">(opens in a new tab)</span>
@@ -130,14 +142,20 @@ function WorkCard({ item, onOpen }: { item: GalleryItem; onOpen: () => void }) {
   }
   if (playback.kind === 'none') {
     return (
-      <div className={card}>
+      <div className={card} data-halo>
         {media}
         {body}
       </div>
     );
   }
   return (
-    <button type="button" onClick={onOpen} className={`${card} w-full`} aria-haspopup="dialog">
+    <button
+      type="button"
+      onClick={onOpen}
+      className={`${card} w-full`}
+      aria-haspopup="dialog"
+      data-halo
+    >
       {media}
       {body}
       <span className="sr-only">Play</span>
