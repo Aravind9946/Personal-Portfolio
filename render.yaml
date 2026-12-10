@@ -1,0 +1,61 @@
+# Render Blueprint for the API (docs/DEPLOY.md). Values marked `sync: false` are typed into the
+# Render dashboard when the Blueprint is created; they are never stored in this file.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: node
+    plan: free
+    # Pick the region closest to the Neon database (Render's default is oregon).
+    # region: oregon
+    # Node version comes from .nvmrc; pnpm version from package.json ("packageManager").
+    # The last step applies migrations through Neon's direct (unpooled) connection; the running app
+    # uses the pooled one. The free plan has no pre-deploy step; on a paid plan, move it to
+    # preDeployCommand.
+    buildCommand: >-
+      corepack enable &&
+      pnpm install --frozen-lockfile &&
+      pnpm --filter @portfolio/api build &&
+      DATABASE_URL="$DIRECT_DATABASE_URL" pnpm --filter @portfolio/api db:migrate
+    startCommand: node apps/api/dist/index.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/shared/**
+        - pnpm-lock.yaml
+        - render.yaml
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render's proxy sits in front of the app.
+      - key: TRUST_PROXY
+        value: '1'
+      - key: STORAGE_DRIVER
+        value: r2
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MEDIA_PUBLIC_BASE_URL
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: DEPLOY_HOOK_URL
+        sync: false

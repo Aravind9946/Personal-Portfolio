@@ -17,6 +17,8 @@ afterEach(() => {
   cleanup();
   server.resetHandlers();
   fakeApi.reset();
+  // Node-environment tests (no DOM) stop here.
+  if (typeof document === 'undefined') return;
   localStorage.clear();
   document.documentElement.dataset.theme = 'dark';
 });

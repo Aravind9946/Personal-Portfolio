@@ -680,6 +680,12 @@ cancels the older one. No secrets are needed.
 | media   | Cloudflare R2 + custom domain                               | CORS on bucket: PUT from the admin origin only                                                                      |
 | domains | `example.com` (web), `admin.example.com`, `api.example.com` | domain TBD                                                                                                          |
 
+**Built as (M21):** step-by-step setup in [DEPLOY.md](./DEPLOY.md). The Studio is on Cloudflare Pages too; a Pages
+Function (`apps/admin/functions/api/[[path]].ts`, setting `API_ORIGIN`) forwards `/api/*` to the API. The API is a
+Render Blueprint (`render.yaml`, free plan): migrations run at the end of the build through Neon's direct connection
+(`DIRECT_DATABASE_URL`), since the free plan has no pre-deploy step. The site's `_headers` (CSP with hashes of each
+inline script) is written after every build; the Studio's is static.
+
 ---
 
 ## 15. Build order (milestones)

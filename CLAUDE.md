@@ -2,6 +2,7 @@
 
 Personal portfolio (public site) + "Studio" admin panel to manage its content.
 Design source of truth: [docs/DESIGN.md](docs/DESIGN.md). Technical plan and milestones: [docs/PLAN.md](docs/PLAN.md).
+Production setup and security headers: [docs/DEPLOY.md](docs/DEPLOY.md).
 Original design PDFs: `/design` (read-only).
 
 ## Rules (always)
@@ -39,7 +40,7 @@ apps/api        Express: src/{db/schema,modules/<resource>,middleware,storage,sc
 packages/shared zod schemas & types
 packages/tokens tokens.css, theme.css
 packages/config tsconfig / eslint / prettier presets
-docs/           DESIGN.md, PLAN.md
+docs/           DESIGN.md, PLAN.md, DEPLOY.md
 design/         source PDFs (do not modify)
 ```
 

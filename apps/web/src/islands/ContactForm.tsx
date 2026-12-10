@@ -9,8 +9,12 @@ import {
 } from '@portfolio/shared';
 import { type ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 import { reasonLabels, sideLabels } from '../lib/contact-labels';
 import { buttonClass } from '../lib/ui';
+
+// zod's speed-up probes `new Function`, which the Content-Security-Policy forbids (docs/DEPLOY.md).
+z.config({ jitless: true });
 
 interface Props {
   /** API base URL (`PUBLIC_API_URL`); the form posts to `/api/public/contact`. */
