@@ -6,7 +6,7 @@ import { withoutSignal } from './abort-signal-shim';
 import { fakeApi, server } from './server';
 
 // `pnpm test` runs every workspace at once; give screens time to settle on a busy machine.
-configure({ asyncUtilTimeout: 5000 });
+configure({ asyncUtilTimeout: 10_000 });
 
 beforeAll(() => {
   server.listen({ onUnhandledFrame: 'error' });

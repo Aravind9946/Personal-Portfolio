@@ -54,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: pnpm test
+      - run: pnpm -r --workspace-concurrency=1 --if-present run test
 
   build:
     runs-on: ubuntu-latest
