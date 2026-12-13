@@ -167,7 +167,9 @@ describe('Media library card', () => {
   it('uploads a file: start, send the bytes, finish, then lists it', async () => {
     const { user } = await openOverview();
     await user.upload(await screen.findByLabelText('Upload files'), png('portrait-hero.png'));
-    expect(await screen.findByText('portrait-hero.png')).toBeInTheDocument();
+        expect(
+      await screen.findByText('portrait-hero.png', { selector: 'figcaption' }),
+    ).toBeInTheDocument();
     expect(callsTo('POST', '/uploaded-files')[0]?.body).toEqual({
       originalFileName: 'portrait-hero.png',
       fileFormat: 'image/png',
